@@ -30,7 +30,7 @@ $$
 B_R = M\,\mathrm{diag}(1-\mathbf{p}), \tag{1}
 $$
 
-where each column of $M$ sums to one, so that $M$ is the transition matrix of a Markov chain on angle and $p = \sum_k w_k p_k/\sum_k w_k$ is the escape probability of light with uniform radiance.
+where each column of $M$ sums to one, so that $M$ is the transition matrix of a Markov chain on angle and $p = \sum_k w_k p_k/\sum_k w_k$ is the escape probability of light with uniform radiance. The vector $\mathbf{p}$ and the matrix $B_R$ are the azimuthally averaged transmission and reflection parts of the bidirectional scattering distribution function (BSDF) of the structure, which is obtained by ray tracing.
 
 The launch vector $\mathbf{v}^{(0)}$ contains the power that the emitter couples into each bin, summed over azimuth and polarization and normalized to unity. The device reflects the returned light with its angle-resolved reflectance $R(\theta)$ and, unless stated otherwise, keeps its angle. If $\mathbf{v}^{(j)}$ denotes the light that meets the structure for the $(j+1)$th time, then
 
@@ -140,7 +140,7 @@ This distinction is not specific to OLEDs. Figure 2(c) shows the LEE of a slab w
 
 ### 3.2 Reduced model and structure map
 
-Figure 3(a) compares the reduced model with the full series of Eq. (2) for 342 cases, comprising 38 structures, three devices, and three wavelengths. With $m = 1-\lambda_2$ and reciprocal spreading, the mean absolute error was 0.30 pp and the largest error was 3.0 pp, without any concentration in a particular device or wavelength, as shown in Fig. 3(b). For comparison, the FR model erred by up to 60 pp for the planar interface, and a reduced model with isotropic spreading erred by up to 10.5 pp for shallow wavy surfaces. In addition, direct ray tracing in the polar and azimuthal angles agreed with the full series to within 0.6 pp (Note S3).
+Figure 3(a) compares the reduced model with the full series of Eq. (2) for 342 cases, comprising 38 structures, three devices, and three wavelengths. With $m = 1-\lambda_2$ and reciprocal spreading, the mean absolute error was 0.30 pp and the largest error was 3.0 pp, without any concentration in a particular device or wavelength, as shown in Fig. 3(b). For comparison, the FR model erred by up to 60 pp for the planar interface, and a reduced model with isotropic spreading erred by up to 10.5 pp for shallow wavy surfaces. In addition, multi-pass ray tracing without the azimuthal average of the BSDF agreed with the full series to within 0.6 pp (Note S3).
 
 Figure 3(c) shows the limits of the reduced model, which we tested on 21 additional structures chosen after the model had been fixed. The model fails when the chain is reducible, i.e., when a set of angles is closed under reflection and $\lambda_2$ exceeds 0.999. This is the case for cones, pyramids, and prisms with a side angle of 45°, where near-normal light is retroreflected and the errors were about 20 pp. For the pyramids and prisms, this failure was predicted from $M$ before the series was evaluated. A second diagnostic, comparing $\lambda_2$ with the relaxation rate weighted by the first returned light, $\lambda_{\mathrm{eff}}$, identified the cones with a side angle of 60° but was not reliable in the prospective test. For the remaining faceted structures, the error reached 7.5 pp, whereas the full matrix has none of these restrictions.
 
