@@ -64,13 +64,11 @@ for xc in 25.4 - np.array([4.7, 8.6898, 12.6796, 16.6694, 20.6592]):
     a.add_patch(FancyBboxPatch((xc - 1.3919, 4.5618 - 1.3919), 2 * 1.3919, 9.9263 + 2 * 1.3919, boxstyle='round,pad=0,rounding_size=1.3919', fc='#c9c9c4', ec='#8a8a85', lw=0.4))
 a.add_patch(Rectangle((1.7, 25.4 - 1.7497 - 4.57), 22.0, 4.57, fc='#c9c9c4', ec='#8a8a85', lw=0.4))
 px, py = 12.7, 14.4882
-a.add_patch(Rectangle((px - 5, py - 5), 10, 10, fill=False, ec='k', ls='--', lw=0.7))
 a.add_patch(Rectangle((px - 1.5, py - 1.5), 3, 3, fill=False, ec=C['hemisphere'], lw=1.2))
 a.add_patch(Circle((px, py), 1.0, color='#f2b134'))
 kw = dict(fontsize=6.4, va='center', arrowprops=dict(arrowstyle='-', lw=0.5, shrinkA=1, shrinkB=0))
-a.annotate('3 mm lens patch', (px + 1.5, py + 0.9), (26.6, 19.5), color=C['hemisphere'], ha='left', **kw)
+a.annotate('3 mm MLA patch', (px + 1.5, py + 0.9), (26.6, 19.5), color=C['hemisphere'], ha='left', **kw)
 a.annotate('Pixel, $r$ = 1 mm', (px + 0.7, py - 0.3), (26.6, 14.4), ha='left', **kw)
-a.annotate('10 mm patch\n(model only)', (px + 5, py - 4.0), (26.6, 8.6), ha='left', **kw)
 a.annotate('ITO', (1.0, 23.0), (-1.2, 23.0), ha='right', **kw); a.annotate('Al', (4.74, 6.0), (-1.2, 6.0), ha='right', **kw)
 a.plot([0, 25.4], [-0.9, -0.9], color='k', lw=0.6); a.text(12.7, -1.5, '25.4 mm', fontsize=6.4, ha='center', va='top')
 FS.label(a, 'a', x=0.0, y=1.0)
@@ -114,11 +112,10 @@ for i, nm in enumerate(names):
         v = (PE_O if em == 'orange' else PE_G)[nm]                       # per device (orange) or per scan (green)
         vs = v if (em == 'orange' or len(PEDEV_G[nm]) == 1) else PEDEV_G[nm]  # statistics as in Table 2: over devices, or over scans for a single device
         m_, sd_ = mean_sd(d, i + dx, vs, em, C[nm])
-        if nm != 'bare': d.plot(i + dx, P10[em][nm]['PE'], 'D', ms=3.8, mfc='white', mec='k', mew=0.8, zorder=2)
         rows_d.append([em, nm, lo, hi, P10[em][nm]['PE'] if nm != 'bare' else None, m_, sd_, len(vs)] + list(v))
 d.axhline(1, color='k', lw=0.6, ls=':'); d.set_xticks(range(3)); d.set_xticklabels(['Bare', 'Freeform\nMLA', 'Hemispherical\nMLA'], fontsize=7); d.set_xlim(-0.55, 2.55); d.tick_params(axis='x', which='both', top=False, length=0)
 d.set_ylim(0.55, 1.3); d.set_ylabel('Angular factor'); FS.label(d, 'd')
-sheets.append(('d_angular_factor', ['emitter', 'structure', 'sim3_min', 'sim3_max', 'sim10', 'measured_mean', 'measured_sd', 'n', 'individual devices or scans...'], rows_d))
+sheets.append(('d_angular_factor', ['emitter', 'structure', 'sim3_min', 'sim3_max', 'sim10 (not plotted)', 'measured_mean', 'measured_sd', 'n', 'individual devices or scans...'], rows_d))
 # (e) lens/bare ratios of on-axis (Lambertian-equivalent) and total EQE
 # Lens-glass loss (lens_loss_test.py): transmission 0.925 per crossing of the oil-coupled interface, fitted to the total EQE of the
 # orange hemispherical devices; the other three device groups are predictions.  f = EQE with loss / lossless EQE; pf = lossless / lossy angular factor.
@@ -147,8 +144,7 @@ sheets.append(('e_ratios', ['emitter', 'structure', 'quantity', 'lossless_min', 
 # legend cell
 lg.axis('off')
 lg.legend(handles=[Patch(fc=C[k], ec='none', label=LAB[k]) for k in ('bare', 'hemisphere', 'freeform')] +
-                  [Patch(fc='#b9b9b9', ec='none', alpha=0.6, label='Model range, 3 mm patch, in (b), (c)'), Patch(fc='#dcdcdc', ec='k', lw=0.7, label='Model range, 3 mm patch, in (d)'),
-                   Line2D([], [], ls='none', marker='D', ms=3.8, mfc='white', mec='k', mew=0.8, label='Model, 10 mm patch, in (d)'),
+                  [Patch(fc='#b9b9b9', ec='none', alpha=0.6, label='Model range, in (b), (c)'), Patch(fc='#dcdcdc', ec='k', lw=0.7, label='Model range, in (d)'),
                    Patch(fc='none', ec='#6a6a6a', lw=0.8, ls=(0, (2.5, 1.6)), label='Lossless model, in (e)'), Patch(fc='#dcdcdc', ec='k', lw=0.7, label='Model with lens-glass loss, in (e)'),
                    Line2D([], [], ls='none', marker='o', ms=3.6, color='#4d4d4d', label='Measured, orange emitter (mean ± s.d.)'), Line2D([], [], ls='none', marker='^', ms=3.6, mfc='white', color='#4d4d4d', mew=0.9, label='Measured, green emitter (mean ± s.d.)')],
           loc='center left', bbox_to_anchor=(-0.06, 0.5), fontsize=6.6, labelspacing=0.32, handlelength=1.1)
