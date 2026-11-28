@@ -1,4 +1,4 @@
-# Reflective and transmissive angular mixing affect substrate light extraction differently in organic light-emitting diodes
+# Reciprocity-based analysis of reflective and transmissive angular mixing for substrate light extraction in organic light-emitting diodes
 
 **Authors** — [TBD]
 
