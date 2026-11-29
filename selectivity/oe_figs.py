@@ -117,7 +117,7 @@ g2 = gs[1].subgridspec(1, 2, wspace=0.34)
 ae = fig.add_subplot(g2[0]); p_h, V, pb_h, pm_h = passes('MLA hemi_total'); cm = plt.cm.Blues; rows_e = []
 for k in range(11): rows_e.append([k, float(V[k].sum())] + (V[k] / V[k].sum() * 100).tolist())
 for k, shade in ((0, 0.3), (1, 0.45), (2, 0.6), (4, 0.78), (10, 1.0)):
-    ae.plot(thc, V[k] / V[k].sum() * 100, color=cm(shade), lw=1.3, label=rf'$k$ = {k}')
+    ae.plot(thc, V[k] / V[k].sum() * 100, color=cm(shade), lw=1.3, label=rf'$j$ = {k}')
 ae.legend(loc='upper left', fontsize=7, handlelength=1.3)
 ae.set_xlim(0, 90); ae.set_ylim(0, 5.8); ae.set_xticks([0, 30, 60, 90]); ae.set_xlabel(r'Incident angle $\theta_i$ (°)'); ae.set_ylabel('Share of incident power (% per degree)')
 FS.label(ae, 'e')
@@ -129,7 +129,7 @@ for nm, lab, xo in (('scatter g0.8_t1.0', 'Scattering layer', 12.0), ('W_slope1.
     rows_f.append([nm, pb_, pm_] + pk.tolist())
 af.plot([-0.6, 10.8], [1, 1], color='k', lw=0.8, ls=':', label='Fully randomized'); af.plot([10.8, 10.8], [0, 1.22], color='k', lw=0.6)
 af.text(12.0, 1.08, PMIX + r'$/p$', fontsize=7, ha='center', va='bottom')
-af.set_xlim(-0.6, 13.2); af.set_ylim(0, 1.72); af.set_xticks(range(0, 11, 2)); af.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2]); af.set_xlabel(r'Pass $k$'); af.set_ylabel(r'Escape probability at pass $k$ / $p$')
+af.set_xlim(-0.6, 13.2); af.set_ylim(0, 1.72); af.set_xticks(range(0, 11, 2)); af.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2]); af.set_xlabel(r'Encounter $j$'); af.set_ylabel(r'Escape probability at encounter $j$ / $p$')
 af.legend(fontsize=6.2, loc='upper left', ncol=2, labelspacing=0.25, handlelength=1.3, columnspacing=0.6, handletextpad=0.35, borderaxespad=0.3); FS.label(af, 'f')
 FS.save(fig, f'{OUT}/fig1_mixing_concept'); plt.close(fig)
 save_xlsx('fig1_mixing_concept', sh + [('e_pass_resolved', ['pass k', 'total incident power (first pass = 1)'] + [f'share (%/deg) at {t:.1f} deg' for t in thc], rows_e), ('f_escape_per_pass', ['structure', 'p', 'p_mix'] + [f'p_k (k={k})' for k in range(11)], rows_f)])
@@ -234,7 +234,6 @@ ae.axhline(0, color='k', lw=0.6); ae.set_xticks(range(len(xt))); ae.set_xticklab
 for b in (2.5, 5.5): ae.axvline(b, color='#b0b0b0', lw=0.6)
 ae.set_ylabel('Reduced model $-$ full series (pp)'); ae.set_xlabel('Device and wavelength (nm)'); FS.label(ae, 'b')
 ac = fig.add_subplot(gs2[1, 0]); CM = json.load(open('data/cutoff_modes.json'))['modes']; rows_c = []; PCOL = '#b8860b'
-ac.axvspan(0.35, 0.62, color='#ececec', lw=0); ac.text(0.485, 24.0, 'Gap > 0.35', fontsize=6.6, ha='center', va='top', color='#4d4d4d')
 for nm, m in CM.items():
     if nm == 'planar': continue
     blind = nm.startswith('blind:'); c = LIB[nm][0] if not blind else None

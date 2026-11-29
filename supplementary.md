@@ -8,7 +8,7 @@ References of the main text are cited as "main ref. n".
 
 ## Note S1. Model details and numerical checks
 
-**Angular cutoff.** Bins near 90° carry almost no étendue but can return light at their own angle, and a few such states can dominate $\lambda_2$ without affecting the extraction. The spectral quantities ($\lambda_2$, $N_{\mathrm{mix}}$, $p_\infty$) are therefore evaluated on $\theta < 85°$, which excludes 0.76% of the étendue. $M$ is formed by dividing each column of this sub-block of $B_R$ by its sum, and $p_\infty$ is taken from the sub-block without this renormalization. All other quantities use the full range. Moving the cutoff between 80° and 90° changes the mean error of the reduced model by less than 0.3 pp.
+**Angular cutoff.** Bins near 90° carry almost no étendue but can return light at their own angle, and a few such states can dominate $\lambda_2$ without affecting the extraction. The spectral quantities ($\lambda_2$, $N_{\mathrm{mix}}$, $p_\infty$) are therefore evaluated on $\theta < 85°$, which excludes 0.76% of the étendue. $M$ is formed by dividing each column of this sub-block of $B_R$ by its sum, and $p_\infty$ is taken from the sub-block without this renormalization. All other quantities use the full range. Moving the cutoff between 80° and 90° changes the mean error of the reduced model by less than 0.3 pp. The absolute value of $\xi$ depends on the cutoff; for the hemispherical MLA it is 0.65, 0.47, and 0.31 at 80°, 85°, and 90°.
 
 **Complete reciprocal mixing.** For $B_R(i\to r) = (1-p_i)[(1-m)\delta_{ir} + m q_r]$, detailed balance requires $w_i(1-p_i)q_r = w_r(1-p_r)q_i$, i.e., $q \propto w(1-p)$. With this $q$, $p_{\mathrm{mix}} = \sum_r q_r p_r = (p - \langle p^2\rangle)/(1-p) = p - \sigma_p^2/(1-p)$, where $\langle\cdot\rangle$ is the étendue-weighted mean. The rank-one kernel gives $(I-\mathbf{u}\mathbf{v}^{\mathsf T})^{-1} = I + \mathbf{u}\mathbf{v}^{\mathsf T}/(1-\mathbf{v}^{\mathsf T}\mathbf{u})$ with $u_k = R_k q_k$ and $\mathbf{v} = \mathbf{1}-\mathbf{p}$, which is main-text Eq. (7).
 
@@ -93,7 +93,7 @@ References of the main text are cited as "main ref. n".
 | Wavy, rms slope ≤ 0.4 | 18 | 1.40 | 2.99 | 5.40 | 10.51 | 8.66 | 21.73 |
 | All | 342 | 0.30 | 2.99 | 0.81 | 10.51 | 3.93 | 59.89 |
 
-**Ray tracing without the azimuthal average.** Rays were launched with the first-pass distribution (Al device, 550 nm), traced through the height field and, when returned, absorbed with probability $1-R(\theta)$ or reflected specularly at a new lateral position ($10^6$ rays per case). Nine structures were chosen after the reduced model had been fixed (Table S4). Without the two cone arrays, the reduced model has a mean error of 0.48 pp and a maximum of 3.3 pp over three devices and three wavelengths.
+**Ray tracing without the azimuthal average.** Rays were launched with the first-pass distribution (Al device, 550 nm), traced through the height field and, when returned, absorbed with probability $1-R(\theta)$ or reflected specularly at a new lateral position ($10^6$ rays per case). Nine structures were chosen after the reduced model had been fixed (Table S4). Without the two cone arrays, the reduced model has a mean error of 0.48 pp and a maximum of 3.3 pp over three devices and three wavelengths. For the 45° and 60° cones, the maximum errors over these nine cases are 20 and 14 pp.
 
 **Table S4.** Multi-pass ray tracing and out-of-sample structures (Al device, 550 nm; reduced and fully randomized models minus full series).
 
@@ -120,6 +120,8 @@ References of the main text are cited as "main ref. n".
 ## Note S4. Reflective and transmissive mixing
 
 **Device kernel.** Energy conservation fixes the column sums of the device kernel, $\sum_j D(i\to j) = R_i$, and reciprocity requires $w_i D(i\to j) = w_j D(j\to i)$. A rank-one kernel $a_i b_j$ satisfies the second condition only if $b_j \propto w_j a_j$, and the first then gives $a_i \propto R_i$, which is main-text Eq. (8). For the three stacks of this work, $|p_D - p| < 0.008$ for all structures. As a counterexample, a top-emitting microcavity with a 20 nm Ag cathode absorbs most strongly inside the escape cone (reflectance 0.63 inside and 0.92 outside), which gives $p_D$ = 0.316 against $p$ = 0.355.
+
+**Scattering volumes.** Non-absorbing Henyey–Greenstein volumes with $g$ = 0.9 and $\tau^*$ = 0.5 under the planar face reach $\eta_{\mathrm{sta}}$ = 0.764, 0.923, and 0.959 in the Al, Ag, and low-loss devices at 550 nm. The planar interface gives 0.384, 0.356, and 0.664, and an ideal lossless randomizer gives 0.798, 0.937, and 0.962, so the volumes recover 92%, 97%, and 99% of the difference. Under the hemispherical MLA, a volume with $g$ = 0.8 gives 0.792 at $\tau^*$ = 0.25 (0.792 without the volume) and 0.734 at $\tau^*$ = 1.
 
 **Gain by device and wavelength.** Table S5 gives the gain from complete mixing by the structure. It is large only when the cavity launches light into angles that the hemispherical MLA transmits poorly (Al and Ag at 500 nm, low loss at 600 nm).
 
@@ -192,8 +194,6 @@ References of the main text are cited as "main ref. n".
 | Spectral weighting, 400–700 nm | Reflective mixing: at most 1.1, 1.4, and 2.2 (Al, Ag, low loss). Mixing at the device: 1.1–3.3 for lens arrays (Al) | Table S5 |
 | First pass not matched to $p(\theta)$, 500 nm | Reflective mixing: 5.7–6.4 (Al) and 8.4–9.4 (Ag) for the hemispherical MLA | Table S5 |
 | Exit medium with $n$ = 1.5–3.5 (slab, $R$ = 0.90) | Textured faces within 1.1 of the fully randomized model at $n \ge 2.4$; mixing at the exit face at most 2.0 | Table S6 |
-| Finite substrate (25 mm, absorbing edges) | Reflective mixing: −5.2 to +0.8. Transmissive mixing: −1.0 to +22.7 (six structures, three devices) | — |
-| Partly diffuse electrode (diffuse fraction 0–1) | Gain nearly linear in the diffuse fraction, at most 2.3 | — |
 | Numerical parameters, bin width, and reciprocity residual | $\eta_{\mathrm{sta}}$ changes by at most 0.34, $N_{\mathrm{mix}}$ by at most 0.24 | Note S1 |
 | Separate s and p channels | Complete-mixing gain changes by at most 0.4 | Note S1 |
 | Ray tracing without the azimuthal average | Within 0.6 of the full series | Table S4 |
@@ -205,7 +205,7 @@ References of the main text are cited as "main ref. n".
 
 **Radiance-ordered bound.** In one encounter, the power that a passive structure can transmit into air is bounded by the power obtained when the étendue of the escape cone, $1/n^2$ in units of $w$, is filled with the brightest internal radiance first (main ref. 32). For uniform radiance the bound is 0.439, and with the first-pass radiance of the Al device at 550 nm it is 0.540.
 
-**Freeform benchmark.** An axisymmetric freeform MLA with 13 variables (a seven-point spline profile, the height scale, and the thicknesses of the two transport layers) was compared with a hemispherical MLA with 3 variables on the Al platform, using LightTools ray tracing validated against fabricated devices (main refs. 8 and 9). The total EQE and the EQE in four polar bands were optimized separately, and each optimum was re-evaluated three times at 50,000 rays and 151 wavelengths (Table S9). Ratios below unity are search failures, because the hemisphere lies in the freeform design space.
+**Freeform benchmark.** An axisymmetric freeform MLA with 13 variables (a seven-point spline profile, the height scale, and the thicknesses of the two transport layers) was compared with a hemispherical MLA with 3 variables on the Al platform, using LightTools ray tracing validated against fabricated devices (main refs. 8 and 9). The total EQE and the EQE in four polar bands were optimized separately, and each optimum was re-evaluated three times at 50,000 rays and 151 wavelengths (Table S9). Ratios below unity are search failures, because the hemisphere lies in the freeform design space, and the gains are therefore the best of two to four searches.
 
 **Table S9.** Freeform versus hemisphere (Al platform, LightTools). $G_j$: ratio of the best freeform EQE to the best hemispherical EQE. Last column: range of this ratio over independent searches, with the number of searches in parentheses.
 

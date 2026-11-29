@@ -45,7 +45,7 @@ function pngSize(f) {
 const SYM = {
   '\\times': '×', '\\approx': '≈', '\\ge': '≥', '\\geq': '≥',
   '\\le': '≤', '\\leq': '≤', '\\pm': '±', '\\sim': '~',
-  '\\lesssim': '≲', '\\infty': '∞', '\\rightarrow': '→',
+  '\\int': '∫', '\\lesssim': '≲', '\\infty': '∞', '\\rightarrow': '→',
   '\\eta': 'η', '\\theta': 'θ', '\\lambda': 'λ', '\\mu': 'μ',
   '\\phi': 'φ', '\\gamma': 'γ', '\\Delta': 'Δ', '\\sigma': 'σ',
   '\\in': '∈', '\\cdot': '·', '\\mid': '|', '\\circ': '°',
