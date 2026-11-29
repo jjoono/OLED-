@@ -32,8 +32,7 @@ const FIGS = {
   '3': 'figures_oe/fig3_reduced_model.png',
   '4': 'figures_oe/fig4_structure_map.png',
   '5': 'figures_oe/fig5_experiment.png',
-  'S1': 'figures_oe/figS11_device_inputs.png', 'S2': 'figures_oe/figS_model_comparison.png', 'S3': 'figures_oe/figS_finite_size.png',
-  'S4': 'figures_oe/fig5_bound_window.png', 'S5': 'figures_oe/fig6_hemisphere_benchmark.png',
+  'S1': 'figures_oe/figS11_device_inputs.png',
 };
 
 // ---------- PNG size from IHDR ----------

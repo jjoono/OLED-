@@ -23,10 +23,6 @@ FIGFILES = {
     '4': 'figures/fig4_structure_map.pdf',
     '5': 'figures/fig5_experiment.pdf',
     'S1': 'figures/figS11_device_inputs.pdf',
-    'S2': 'figures/figS_model_comparison.pdf',
-    'S3': 'figures/figS_finite_size.pdf',
-    'S4': 'figures/fig5_bound_window.pdf',
-    'S5': 'figures/fig6_hemisphere_benchmark.pdf',
 }
 # source of every figure PDF (copied into oe_submission/figures/ on each run)
 import shutil

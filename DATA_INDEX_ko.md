@@ -1,6 +1,6 @@
 # 그림·표별 원자료 안내 (Optics Express 투고본)
 
-2026-11-22 기준. 본문과 Supplement 1의 모든 그림·표가 어떤 파일에서 나왔는지 정리한다. 그림에 실제로 찍힌 값은 `Figure_source_data.xlsx`에 패널별 시트로 들어 있고(본문 Table 1–2 포함, 총 55개 시트), 각 시트의 출처는 그 파일의 `README` 시트에 적혀 있다.
+2026-11-22 기준. 본문과 Supplement 1의 모든 그림·표가 어떤 파일에서 나왔는지 정리한다. 그림에 실제로 찍힌 값은 `Figure_source_data.xlsx`에 패널별 시트로 들어 있고(본문 Table 1–2 포함, 총 26개 시트), 각 시트의 출처는 그 파일의 `README` 시트에 적혀 있다.
 
 - 저장소에 있는 것: 그림 원자료 워크북(`Figure_source_data.xlsx`, `figures_oe/*.xlsx`), 반환 행렬(`multipass_reset/**/*.npz`), 소자·렌즈 모델 결과(`labdev/*.json`, `labdev/kernel*.npz`), LightTools 캠페인 기록(루트의 `*.mat`), 모든 스크립트.
 - 저장소에 없는 것: `selectivity/data/`(구조 라이브러리 평가 결과, .gitignore 대상)와 측정 원자료. 이 둘은 별도 묶음 `OE_raw_data.zip`으로 전달한다. `selectivity/data/`는 아래 "다시 만드는 순서"로 재생성할 수 있다.
@@ -27,42 +27,24 @@
 |---|---|---|---|
 | Table 1 | 혼합 위치별 탈출 확률과 평면 계면의 $\eta_{\mathrm{sta}}$ | 시트 `Table1`, `selectivity/data/placement.json` | `selectivity/placement.py` |
 | Table 2 | 제작 소자의 각도 인자(모델 범위, 측정) | 시트 `Table2`, `Fig5d_angular_factor` | `labdev/fig_experiment.py`, `labdev/gonio_az.py` |
-| (구 Table 3) | 견고성 점검 요약은 Supplement 1의 Table S13으로 옮김 | 각 행의 출처는 표의 Source 열 | 아래 SI 표 항목 참조 |
+| (구 Table 3) | 견고성 점검 요약은 Supplement 1의 Table S8로 옮김 | 각 행의 출처는 표의 Source 열 | 아래 SI 표 항목 참조 |
 
-## Supplement 1의 그림
+## Supplement 1의 그림과 표
 
-| 그림 | 내용 | 원자료 시트 | 계산 결과 파일 | 스크립트 |
-|---|---|---|---|---|
-| Fig. S1 | 소자 입력(첫 패스 휘도, 반사율) | `FigS1_device_inputs` | `selectivity/data/devices.npz` | `selectivity/fig_devices.py` |
-| Fig. S2 | 더 단순한 모델 대 전체 급수 | `FigS2a_…`, `FigS2b_…`, `FigS2c_…` | 구조 라이브러리 | `selectivity/oe_figs.py` |
-| Fig. S3 | 유한 기판 | `FigS3a_size`, `FigS3b_pixel`, `FigS3c_mixing_gain` | `selectivity/data/finite_size.json` | `selectivity/finite_size.py`, `selectivity/fig_finite_size.py` |
-| Fig. S4 | 휘도 순서 상한, 출력의 각도 구성 | `FigS4a_first_pass`, `FigS4b_composition` | 구조 라이브러리 | `selectivity/oe_figs.py` |
-| Fig. S5 | 자유형 대 반구 벤치마크 | `FigS5a_profiles`, `FigS5b_best_EQE`, `FigS5c_searches` | 루트의 LightTools 캠페인 기록(`*.mat`) | `make_figures.py` |
-
-## Supplement 1의 표
-
-| 표 | 내용 | 계산 결과 파일 | 스크립트 |
+| 항목 | 내용 | 계산 결과 파일 | 스크립트 |
 |---|---|---|---|
-| Table S1 | 각도 절단에 따른 축약 모델 오차 | `selectivity/data/cutoff_modes.json` | `selectivity/cutoff_modes.py` |
-| Table S2 | 몬테카를로 불확도 | `multipass_reset/random_sweep_unc/*.npz`, `selectivity/data/uncertainty.json` | `selectivity/unc_analysis.py` |
-| Table S3 | 소자 적층 | `selectivity/data/devices.npz` | `selectivity/fig_devices.py`, `selectivity/run_devices.py` |
-| Table S4, S5 | 38개 구조, 종류별 오차 | `figures_oe/fig4_structure_map.xlsx`, `fig3_reduced_model.xlsx` | `selectivity/oe_figs.py` |
-| Table S6 | 직접 광선추적, 표본 외 구조 | `multipass_reset/blind/*.npz`, `results.json` | `multipass_reset/direct_blind.py`, `blind_table.py` |
-| Table S7 | 이완 속도와 사전 시험 | `selectivity/data/cutoff_modes.json`, `prospective_predictions.json`, `prospective_results.json` | `selectivity/cutoff_modes.py`, `multipass_reset/prospective.py`, `selectivity/prospective_test.py` |
-| Table S8 | HG 부피 | `selectivity/data/scatter_volume.json` | `selectivity/scatter_volume.py` |
-| Table S9 | 소자·파장별 완전 혼합 이득 | `selectivity/data/mixing_gain_by_condition.json`, `mixing_gain_spectral.json` | `selectivity/make_note_s12.py` |
-| Table S10 | 스펙트럼 가중, 혼합 위치 세 가지 | `selectivity/data/spectral_placement.json` | `selectivity/spectral_placement.py` |
-| Table S11 | 텍스처 출사면 슬랩 | `selectivity/data/highindex.json`, `multipass_reset/highindex/*.npz` | `multipass_reset/run_highindex.py`, `selectivity/highindex_slabs.py` |
-| Table S12 | 광 포획 점검 | `selectivity/data/solar_trapping.json` | `multipass_reset/solar_trapping.py` |
-| Table S13 | 견고성 요약 | 각 행의 출처는 표의 Source 열 | — |
-| Table S14 | 자유형 대 반구 | LightTools 캠페인 기록(루트 `*.mat`) | `make_supp_figures_and_data.py` |
-| Table S15, S16 | 측정 소자(주황, 녹색) | 측정 원자료(별도 묶음) | 요약값은 `labdev/fig_experiment.py` 상단 |
-| Table S17 | 렌즈 소자 EQE 차이의 원인 후보 | `labdev/lens_loss_test.json`, `labdev/layout_variants*.json` | `labdev/lens_loss_test.py`, `labdev/layout_variants.py` |
-| Table S18 | 렌즈 패치 폭 | `labdev/layout_sweep.json` | `labdev/layout_sweep.py` |
+| Fig. S1 | 소자 입력(첫 패스 휘도, 반사율). 시트 `FigS1_device_inputs` | `selectivity/data/devices.npz` | `selectivity/fig_devices.py` |
+| Table S1 | 소자 적층 | `selectivity/data/devices.npz` | `selectivity/run_devices.py` |
+| Table S2, S3 | 38개 구조, 종류별 오차 | `figures_oe/fig4_structure_map.xlsx`, `fig3_reduced_model.xlsx` | `selectivity/oe_figs.py` |
+| Table S4 | 방위각 평균 없는 광선추적, 표본 외 구조 | `multipass_reset/blind/*.npz`, `results.json` | `multipass_reset/direct_blind.py`, `blind_table.py` |
+| Table S5 | 소자·파장별 완전 혼합 이득 | `selectivity/data/mixing_gain_by_condition.json`, `mixing_gain_spectral.json` | `selectivity/make_note_s12.py` |
+| Table S6 | 텍스처 출사면 슬랩 | `selectivity/data/highindex.json` | `multipass_reset/run_highindex.py`, `selectivity/highindex_slabs.py` |
+| Table S7 | 광 포획 점검 | `selectivity/data/solar_trapping.json` | `multipass_reset/solar_trapping.py` |
+| Table S8 | 견고성 요약 | 행별 출처: `placement.json`, `spectral_placement.json`, `finite_size.json`, `uncertainty.json`, `cutoff_modes.json` | `selectivity/` 의 해당 스크립트 |
+| Table S9 | 자유형 대 반구 | LightTools 캠페인 기록(루트 `*.mat`) | `make_supp_figures_and_data.py` |
+| Table S10, S11 | 측정 소자(주황, 녹색) | 측정 원자료(별도 묶음) | 요약값은 `labdev/fig_experiment.py` 상단 |
 
-노트 본문에만 나오는 수치의 출처: 구간 폭·상관계수 `selectivity/data/rev3_checks.json`(`rev3_checks.py`), 편광 `multipass_reset/polcheck.py`, 슬랩 직접 추적 `selectivity/data/slab_direct_check.json`, 소자 혼합과 평면 슬랩 `selectivity/data/placement.json`, 산란층 위치 `selectivity/data/device_side_slabs.json`, 고정 캐비티 렌즈 최적화 `multipass_reset/fixedcav/results.json`, 고니오미터 민감도 `labdev/gonio_az_*.json`.
-
-압축 전 Supplement(표 40개, 그림 10개)에 있던 나머지 표와 그림의 자료는 저장소에 그대로 있으며, 2026-11-26 이전 커밋의 이 문서에 대응표가 있다.
+노트 본문에만 나오는 수치의 출처: 사전 시험 `selectivity/data/prospective_*.json`, 편광 `multipass_reset/polcheck.py`, 렌즈 유리 손실 `labdev/lens_loss_test.json`. 압축 전 Supplement에 있던 표와 그림(수렴 표, HG 부피, 스펙트럼 가중, 유한 기판, 휘도 상한, 벤치마크 그림, 손실 후보, 패치 폭 등)의 자료와 스크립트는 저장소에 그대로 있다.
 
 ## 다시 만드는 순서
 

@@ -54,7 +54,8 @@ def sim(em, nm):
 SIM = {em: {nm: sim(em, nm) for nm in ('bare', 'hemisphere', 'freeform')} for em in GZ}
 ETA = {'orange': np.mean(EQE_O['bare']) / SIM['orange']['bare']['EQE'], 'green': np.mean(EQE_G['bare']) / SIM['green']['bare']['EQE']}
 fig = plt.figure(figsize=(FS.W, 6.0)); gs = fig.add_gridspec(3, 2, height_ratios=[0.86, 1, 1], hspace=0.5, wspace=0.36)
-ax_a = fig.add_subplot(gs[0, 0]); lg = fig.add_subplot(gs[0, 1]); ax_b = fig.add_subplot(gs[1, 0]); ax_c = fig.add_subplot(gs[1, 1]); ax_d = fig.add_subplot(gs[2, 0]); ax_e = fig.add_subplot(gs[2, 1])
+ax_a = fig.add_subplot(gs[0, :]); lg = fig.add_subplot(gs[2, 1]); ax_b = fig.add_subplot(gs[1, 0]); ax_c = fig.add_subplot(gs[1, 1]); ax_d = fig.add_subplot(gs[2, 0])
+ax_e = plt.figure().add_subplot()                                   # lens/bare EQE ratios: computed for the printout below, not part of Fig. 5
 sheets = []; LAB = {'bare': 'Bare', 'hemisphere': 'Hemispherical MLA', 'freeform': 'Freeform MLA'}
 # (a) layout
 a = ax_a; a.set_aspect('equal'); a.set_xlim(-9, 34.5); a.set_ylim(-1.0, 26.4); a.axis('off')
@@ -140,12 +141,11 @@ for g, (em, nm) in enumerate(groups):
     e.text(2.6 * g + 0.5, 1.71, em.capitalize(), ha='center', va='top', fontsize=6.4)
 e.axhline(1, color='k', lw=0.6, ls=':'); e.set_xticks(xt); e.set_xticklabels(xl, fontsize=6.2); e.set_xlim(-0.8, 2.6 * 3 + 1.8); e.set_ylim(0.6, 1.75); e.tick_params(axis='x', which='both', top=False, length=0)
 e.set_ylabel('Lens device / bare device'); FS.label(e, 'e')
-sheets.append(('e_ratios', ['emitter', 'structure', 'quantity', 'lossless_min', 'lossless_max', 'with_loss_min', 'with_loss_max', 'sim10_lossless (not plotted)', 'measured_mean', 'measured_sd', 'n', 'individual devices...'], rows_e))
+plt.close(e.figure)
 # legend cell
 lg.axis('off')
 lg.legend(handles=[Patch(fc=C[k], ec='none', label=LAB[k]) for k in ('bare', 'hemisphere', 'freeform')] +
                   [Patch(fc='#b9b9b9', ec='none', alpha=0.6, label='Model range, in (b), (c)'), Patch(fc='#dcdcdc', ec='k', lw=0.7, label='Model range, in (d)'),
-                   Patch(fc='none', ec='#6a6a6a', lw=0.8, ls=(0, (2.5, 1.6)), label='Lossless model, in (e)'), Patch(fc='#dcdcdc', ec='k', lw=0.7, label='Model with lens-glass loss, in (e)'),
                    Line2D([], [], ls='none', marker='o', ms=3.6, color='#4d4d4d', label='Measured, orange emitter (mean ± s.d.)'), Line2D([], [], ls='none', marker='^', ms=3.6, mfc='white', color='#4d4d4d', mew=0.9, label='Measured, green emitter (mean ± s.d.)')],
           loc='center left', bbox_to_anchor=(-0.06, 0.5), fontsize=6.6, labelspacing=0.32, handlelength=1.1)
 FS.save(fig, '../figures_oe/fig5_experiment'); plt.close(fig)

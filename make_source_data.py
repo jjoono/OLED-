@@ -58,6 +58,7 @@ f = D + 'fig3_reduced_model.xlsx'; C = rows_of(f, 'cases'); key = ['structure', 
 for nm, fig, col, desc in (('FigS2a_fully_randomized', 'Fig. S2', 'eta_fully_randomized', 'fully randomized model'), ('FigS2b_angle_preserving', 'Fig. S2', 'eta_m0', 'angle-preserving limit (m = 0)'),
                       ('FigS2c_reduced_isotropic', 'Fig. S2', 'eta_reduced_w', 'reduced model, m = 1 - lambda2, isotropic q ~ w'),
                       ('Fig3a_reduced_reciprocal', 'Fig. 3', 'eta_reduced_recip', 'reduced model, m = 1 - lambda2, reciprocal q ~ w(1-p)')):
+    if fig == 'Fig. S2': continue
     add(nm, fig, nm.split('_')[0][-1], f'x = eta_full (full series), y = {col} ({desc}); 342 cases.', pick(C, key + [col]), f)
 h = C[0]; i_f, i_r = h.index('eta_full'), h.index('eta_reduced_recip')
 E = [['structure', 'class', 'device', 'lambda_nm', 'error_pp (reciprocal model - full)']] + [r[:4] + [(r[i_r] - r[i_f]) * 100] for r in C[1:]]
@@ -90,21 +91,12 @@ add('Fig4c_xi', 'Fig. 4', 'c', 'Late-pass escape ratio xi = p_inf / p~ against N
 f = D + 'fig3c_applicability.xlsx'
 add('Fig3c_applicability', 'Fig. 3', 'c', 'Applicability of the reduced model: lambda_2, light-weighted relaxation lambda_eff of the first returned light (Al, 550 nm), their gap, slow-mode share, and mean/max error over three devices and three wavelengths; closed_set marks a reducible chain.', rows_of(f, 'structures'), f)
 f = D + 'fig5_bound_window.xlsx'
-add('FigS4a_first_pass', 'Fig. S4', 'a', 'First-pass power into each polar band / substrate power (Al, 550 nm): bounds and four structures.', rows_of(f, 'a_first_pass'), f)
-add('FigS4b_composition', 'Fig. S4', 'b', 'S40-60 of the multi-pass output vs eta_sta, all structures (Al, 550 nm); shaded band 0.33-0.36, Lambertian 0.337.', rows_of(f, 'b_composition'), f)
 # ---------------- Fig. 6
 f = D + 'fig5_experiment.xlsx'
 add('Fig5bc_profiles', 'Fig. 5', 'b,c', 'Normalized angular intensity: model range over the measurement geometries (3 mm patch) and measured devices (orange: per device; green: tilt-corrected mean and s.d.).', rows_of(f, 'bc_profiles'), f)
 add('Fig5d_angular_factor', 'Fig. 5', 'd', 'Angular factor: model range (3 mm patch), measured mean, s.d., n (statistics of Table 2), and the individual devices or scans; the 10 mm column is a model value that is not plotted.', rows_of(f, 'd_angular_factor'), f)
-add('Fig5e_ratios', 'Fig. 5', 'e', 'Lens-device/bare ratio of on-axis (Lambertian-equivalent) and total EQE (3 mm patch): lossless model range, model with the lens-glass interface transmission 0.925 (fitted to the total EQE of the orange hemispherical devices), measured mean, s.d., n, and individual devices.', rows_of(f, 'e_ratios'), f)
 f = D + 'fig6_hemisphere_benchmark.xlsx'
-add('FigS5a_profiles', 'Fig. S5', 'a', 'Band-optimized freeform profiles and the hemispherical reference (units of lens radius).', rows_of(f, 'a_profiles'), f)
-add('FigS5b_best_EQE', 'Fig. S5', 'b', 'Best EQE of each lens class per objective and G_j.', rows_of(f, 'b_best_EQE'), f)
-add('FigS5c_searches', 'Fig. S5', 'c', 'Freeform/hemisphere ratio of each independent search.', rows_of(f, 'c_independent_searches'), f)
 f = D + 'figS_finite_size.xlsx'
-add('FigS3a_size', 'Fig. S3', 'a', 'eta_sta vs substrate half-width / thickness (glass/air sides).', rows_of(f, 'a_size'), f)
-add('FigS3b_pixel', 'Fig. S3', 'b', 'eta_sta vs pixel radius / thickness, stack only under the pixel.', rows_of(f, 'b_pixel'), f)
-add('FigS3c_mixing_gain', 'Fig. S3', 'c', 'Gain from complete mixing at the escape interface.', rows_of(f, 'c_mixing_gain'), f)
 # ---------------- Supplement
 f = D + 'figS11_device_inputs.xlsx'
 add('FigS1_device_inputs', 'Fig. S1', 'a-b', 'First-pass substrate radiance (a) and angle-resolved reflectance R (b) of the three devices at 550 nm.', rows_of(f, 'devices_550nm'), f)
@@ -127,7 +119,7 @@ def _key(ws):
 wb._sheets.sort(key=_key)
 index.sort(key=lambda r: (1 if r[1].startswith('Fig. S') else (0.5 if r[1].startswith('Table') else 0), int(_re.findall(r'\d+', r[1])[0]), r[0]))
 # ---------------- README
-readme['A1'] = 'Source data for all figures and main-text tables (Figs. 1-5, Tables 1-2, Supplement Figs. S1-S5)'; readme['A1'].font = Font(bold=True, size=12)
+readme['A1'] = 'Source data for all figures and main-text tables (Figs. 1-5, Tables 1-2, Supplement Fig. S1)'; readme['A1'].font = Font(bold=True, size=12)
 readme['A2'] = 'One sheet per panel. Angles are substrate (glass) polar angles in degrees; efficiencies are fractions of the power launched into the substrate unless noted; pp = percentage points.'
 readme['A3'] = 'Structure classes: planar, scatter (g = asymmetry, t = reduced optical depth tau*), MLA hemi/free (benchmark optima per band), A_shape/B_aspect/C_jitter/C2_jitter (randomized lenses), W_slope (wavy surfaces).'
 for j, t in enumerate(['sheet', 'figure', 'panel', 'content', 'generated from']):
