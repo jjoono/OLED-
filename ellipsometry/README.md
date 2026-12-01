@@ -120,3 +120,9 @@ Two ZnS films on Si (`scripts/zns_261125/`, see
 [README_261125_zns.md](README_261125_zns.md)): 96.0 and 93.8 nm (97.0 / 94.8 nm
 with a 3 % density gradient), a unique solution just under the expected
 100–250 nm; n = 2.36 at 550 nm.
+
+## Session 2026-12-01
+
+Doping series of four ~40 nm films on Si (`scripts/soyoung_261201/`, see
+[README_261201_soyoung.md](README_261201_soyoung.md)): 37 / 42 / 33 / 35 nm
+isotropic, an out-of-plane anisotropy that grows with doping, n,k per film.
