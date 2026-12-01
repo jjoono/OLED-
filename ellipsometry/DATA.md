@@ -84,6 +84,7 @@ export ELLIPS_OUT=/path/to/output          # fits (.json/.npz), n,k CSV, figures
 | `ZnS_fitting_Sanghee.xlsx` (ZnS on Si, two pieces) | `zns_261125/*` | 2 sheets, 65/70/75°, 192.4–1688.3 nm, Psi/Delta + N,C,S + intensity + depolarization; path via `ZNS_XLSX` |
 | `Soyoung_summary.xlsx` (doping series ASCL_0/20/50/100 on Si) | `soyoung_261201/*` | 4 sheets, 45–75° in 5° steps, 245.8–1688.1 nm; path via `SOYOUNG_XLSX` |
 | `B3_Bphen_Cs2CO3.xlsx` (B3, Bphen, Cs2CO3-doped, on Si) | `b3_bphen_261201/*` | 8 sheets, 45–75° in 5° steps, 245.8–1688.1 nm; path via `B3_XLSX`; sheet `Bphen_2` is actually B3 |
+| `trial2/*.csv` (R, T of glass, encap, glass-encap and the encapsulated Cs2CO3-doped films) | `rt_trial2_261201/rt_abs.py` | 29 files, 320–880 nm, 1 nm, %; directory via `RT_DIR` |
 | `se추출.xlsx` (260813 ITO/IZO) | `ito_izo_v2/*` | 5 sheets, 3 angles, 192.4–1688.3 nm |
 | `*_GenOSC_*.mod` | `completeease_mod/*` | CompleteEASE model file used as a structural template |
 | `ag_seed_result.json`, `ag_v3_result.json`, `ce_v13_result.json` | most fit scripts | written by the pipeline; regenerate by running it |

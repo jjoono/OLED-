@@ -89,3 +89,40 @@ first reading. The n,k of the `*_cs_*` sheets are therefore those of the
 for the doped state use the R/T result (k, thickness, index), and take from
 the ellipsometry only what survives bleaching (UV band positions, the residual
 anisotropy of B3). The undoped sheets are not affected by this.
+
+## R / T of the encapsulated doped films, "trial2" (`scripts/rt_trial2_261201/rt_abs.py`)
+
+```bash
+RT_DIR=/path/to/trial2 ELLIPS_OUT=/path/to/output python scripts/rt_trial2_261201/rt_abs.py
+```
+
+29 spectra, 320–880 nm: glass, encap glass, glass + encap bonded with adhesive,
+the same pressed together without adhesive (`temp`), and four samples. A =
+100 − T − R per item and polarization (repeats averaged, their spread kept);
+A′ = A(sample) − A(glass-encap bonded, same polarization).
+
+| A (%) | 450 | 550 | 650 | 800 nm |
+|---|---|---|---|---|
+| glass (s) | 0.2 | 0.1 | 0.1 | 0.1 |
+| encap (s) | 1.0 | 0.7 | 1.3 | 2.9 |
+| glass-encap, no adhesive (p) | 1.3 | 0.9 | 1.4 | 3.1 |
+| glass-encap, bonded (s / p) | 4.5 / 3.9 | 3.5 / 3.0 | 3.6 / 3.1 | 4.6 / 4.2 |
+| B3-Cs2CO3 (s / p) | 12.7 / 11.9 | 12.8 / 12.3 | 11.4 / 11.3 | 10.2 / 10.1 |
+| B3-Cs2CO3-2 (s) | 13.8 | 14.0 | 12.8 | 11.7 |
+| Bphen-Cs2CO3 (s) | 20.5 | 12.4 | 12.7 | 17.2 |
+| Bphen-Cs2CO3-2 (s) | 21.8 | 13.2 | 13.6 | 18.6 |
+
+| A′ (%) | 450 | 550 | 650 | 800 nm |
+|---|---|---|---|---|
+| B3-Cs2CO3 (s / p) | 8.2 / 8.0 | 9.2 / 9.3 | 7.9 / 8.1 | 5.6 / 5.9 |
+| B3-Cs2CO3-2 (s) | 9.3 | 10.4 | 9.2 | 7.1 |
+| Bphen-Cs2CO3 (s) | 16.0 | 8.9 | 9.1 | 12.5 |
+| Bphen-Cs2CO3-2 (s) | 17.3 | 9.7 | 10.0 | 13.9 |
+
+Uncertainty: the three s-pol T repeats of the bonded reference differ by ±0.5
+points (79.8 / 80.9 / 80.8 % at 880 nm), so A′ is good to about ±0.6 points.
+The adhesive costs ~2.5 points (bonded 3.5 % against 0.9 % unbonded at
+550 nm): if the adhesive is not in the beam path on the samples (edge seal
+only), A′ is larger by that much. p-pol exists only for the first B3 sample
+and the references; s and p agree within 0.3 points there. Outputs:
+`rt_abs.csv` (T, R, A, A′ at 1 nm), `rt_abs.json`, `rt_abs.png`.
