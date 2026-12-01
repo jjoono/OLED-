@@ -40,3 +40,12 @@ python sy_load.py; python sy_fit.py; python sy_report.py     # -> $ELLIPS_OUT/so
   it is not separable from the anisotropy and should not be read as measured.
 - An effective-medium roughness layer fits to zero for all four.
 - A dispersion grid of 0.06 eV is needed; 0.12 eV doubles the UV residual.
+
+## CompleteEASE `.mod` files
+
+`scripts/mod_261201/mk_mod.py` refits each film as a Gen-Osc material (Einf +
+UV pole + 12 Gaussians) against its data and writes
+`ASCL_<x>_<d>nm_on_NTVE15A_Si_GenOsc.mod`. Isotropic only — the uniaxial
+result is not in the files. MSE of the Gen-Osc fit (= MSE re-scored from the
+file) against the basis fit: 3.87 / 3.85, 5.87 / 5.18, 6.39 / 5.87, 8.89 /
+7.02; thicknesses 37.1 / 41.7 / 33.2 / 34.7 nm. Not opened in CompleteEASE.

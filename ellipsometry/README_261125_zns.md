@@ -53,3 +53,11 @@ absorption edge near 340–360 nm (k = 0.17 at 340, 0.06 at 360 nm).
 - Depolarization reaches 12–15 % at 300–400 nm, where Ψ and Δ swing fastest.
   A lateral thickness spread of 2.8 % reproduces it without changing the
   thickness or the index.
+
+## CompleteEASE `.mod` files
+
+`scripts/mod_261201/mk_mod.py` refits each piece as a Gen-Osc material (Einf +
+UV pole + 8 Gaussians, homogeneous film + roughness; the density gradient is
+not in the files) and writes `ZnS_Sheet<n>_<d>nm_on_NTVE15A_Si_GenOsc.mod`:
+96.1 nm + 1.6 nm roughness (MSE 9.9) and 93.8 nm + 1.8 nm (MSE 10.9), each
+re-scored from the file. Not opened in CompleteEASE.
