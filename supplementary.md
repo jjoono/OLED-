@@ -30,7 +30,7 @@ References of the main text are cited as "main ref. n".
 | Ag | Ag 100 nm | B3PyMPM 61.3 nm | as Al | TCTA 10 nm / TAPC 97.5 nm | ITO 150 nm | glass, $n$ = 1.51 | 0.044 |
 | Low loss | Ag 100 nm | B3PyMPM 200 nm | as Al | TAPC 180 nm | ITO 50 nm | glass, $n$ = 1.51 | 0.026 |
 
-**Fig. S1.** Device inputs at 550 nm. (a) Radiance launched into the substrate on the first pass, relative to its mean over 0–20°. (b) Angle-resolved reflectance $R(\theta)$ seen from the substrate. The dotted line marks the critical angle of the glass/air interface. *(`figS11_device_inputs.png`)*
+**Fig. S1.** Device inputs at 550 nm. (a) Radiance launched into the substrate on the first pass, relative to its mean over 0–20°. (b) Angle-resolved reflectance $R_{\mathrm{LED}}(\theta)$ seen from the substrate. The dotted line marks the critical angle of the glass/air interface. *(`figS11_device_inputs.png`)*
 
 **Structures.** In the height-field tracer, the surface $z = h(x, y)$ separates the index-matched medium ($n$ = 1.51) from air, and rays are reflected or refracted with the unpolarized Fresnel coefficients (20,000 rays per 1° bin, 10,000 for wavy surfaces). Random MLAs tile a 6 × 6 supercell: the shape spread $s$ perturbs the control points of the quarter-circle profile, the height spread scales each lenslet by $1\pm s$, and the position jitter displaces each center by a fraction of the pitch. Wavy surfaces are periodic Gaussian-correlated height fields scaled to a prescribed rms slope. Scattering layers are non-absorbing Henyey–Greenstein slabs combined with the flat exit face by the adding method.
 
@@ -93,7 +93,7 @@ References of the main text are cited as "main ref. n".
 | Wavy, rms slope ≤ 0.4 | 18 | 1.40 | 2.99 | 5.40 | 10.51 | 8.66 | 21.73 |
 | All | 342 | 0.30 | 2.99 | 0.81 | 10.51 | 3.93 | 59.89 |
 
-**Ray tracing without the azimuthal average.** Rays were launched with the first-pass distribution (Al device, 550 nm), traced through the height field and, when returned, absorbed with probability $1-R(\theta)$ or reflected specularly at a new lateral position ($10^6$ rays per case). Nine structures were chosen after the reduced model had been fixed (Table S4). Without the two cone arrays, the reduced model has a mean error of 0.48 pp and a maximum of 3.3 pp over three devices and three wavelengths. For the 45° and 60° cones, the maximum errors over these nine cases are 20 and 14 pp.
+**Ray tracing without the azimuthal average.** Rays were launched with the first-pass distribution (Al device, 550 nm), traced through the height field and, when returned, absorbed with probability $1-R_{\mathrm{LED}}(\theta)$ or reflected specularly at a new lateral position ($10^6$ rays per case). Nine structures were chosen after the reduced model had been fixed (Table S4). Without the two cone arrays, the reduced model has a mean error of 0.48 pp and a maximum of 3.3 pp over three devices and three wavelengths. For the 45° and 60° cones, the maximum errors over these nine cases are 20 and 14 pp.
 
 **Table S4.** Multi-pass ray tracing and out-of-sample structures (Al device, 550 nm; reduced and fully randomized models minus full series).
 

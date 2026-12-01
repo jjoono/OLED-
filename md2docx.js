@@ -16,10 +16,10 @@ const {
 } = require('docx');
 
 const LANG = (process.argv[2] || 'en').toLowerCase();
-const KO = LANG === 'ko';
-const SUPP = LANG === 'supp';
-const SRC = SUPP ? 'supplementary.md' : (KO ? 'manuscript_draft_ko.md' : 'manuscript_draft.md');
-const OUT = SUPP ? 'Supplement_EN.docx' : (KO ? 'Manuscript_KO.docx' : 'Manuscript_EN.docx');
+const KO = LANG === 'ko' || LANG === 'suppko';
+const SUPP = LANG === 'supp' || LANG === 'suppko';
+const SRC = SUPP ? (KO ? 'supplementary_ko.md' : 'supplementary.md') : (KO ? 'manuscript_draft_ko.md' : 'manuscript_draft.md');
+const OUT = SUPP ? (KO ? 'Supplement_KO.docx' : 'Supplement_EN.docx') : (KO ? 'Manuscript_KO.docx' : 'Manuscript_EN.docx');
 
 const BODY_FONT = KO ? 'Malgun Gothic' : 'Cambria';
 const HEAD_FONT = KO ? 'Malgun Gothic' : 'Calibri';
@@ -185,7 +185,7 @@ kids.push(new Paragraph({
 }));
 kids.push(new Paragraph({
   children: [new TextRun({
-    text: SUPP ? 'Supporting information for the main manuscript' : (KO ? '저자 — [TBD]   |   소속 — [TBD]' : 'Authors — [TBD]   |   Affiliation — [TBD]'),
+    text: SUPP ? (KO ? '본문 원고의 보충 자료' : 'Supporting information for the main manuscript') : (KO ? '저자 — [TBD]   |   소속 — [TBD]' : 'Authors — [TBD]   |   Affiliation — [TBD]'),
     size: 20, color: '666666', font: HEAD_FONT,
   })],
   alignment: AlignmentType.CENTER, spacing: { after: 60 },
