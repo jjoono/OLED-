@@ -4,7 +4,8 @@
 
 Stage A  650-1000 nm, Cauchy index without absorption: every thickness from 15 to 80 nm imposed in turn
          (how well do the seven angles fix the thickness of a 40 nm film on their own?).
-Stage C  246-1000 nm, Kramers-Kronig-consistent dispersion (Gaussians on a fixed grid, UV pole, eps_inf):
+Stage C  246-1000 nm, Kramers-Kronig-consistent dispersion (Gaussians on a fixed grid, UV pole, eps_inf),
+         with no absorption below E_MIN (k = 0 in the transparent range):
            free      thickness free
            d40       thickness held at 40 nm
            uniaxial  out-of-plane (eps - 1) scaled by s, thickness free
@@ -22,12 +23,21 @@ from scipy.optimize import least_squares
 W = _os.path.join(ELLIPS_OUT, '')
 LO, HI, STEP = 246.0, 1000.0, 2
 D_OX = 1.5
-_c = np.arange(1.3, 5.61, 0.06); CEN, WID = _c, np.full(len(_c), 1.6 * 0.06); E_UV = 8.0; SMOOTH = 0.004      # 0.12 eV steps leave twice the UV residual
+E_UV = 8.0; SMOOTH = 0.004; E_STEP = 0.06                    # 0.12 eV steps leave twice the UV residual
+# No absorption is allowed below E_MIN: a 40 nm film cannot tell k ~ 0.01 from thickness, index and anisotropy in
+# its transparent range, and a dispersion that may absorb anywhere fills the gap with a weak k that the data do
+# not ask for.  The limits are where forcing k = 0 costs nothing in MSE (620 nm; 477 nm for ASCL_100).
+E_MIN = {'ASCL_0': 2.1, 'ASCL_20': 2.1, 'ASCL_50': 2.1, 'ASCL_100': 2.7}
+K_ZERO_FROM = {k: P.HC / (v - 0.1) for k, v in E_MIN.items()}   # nm
+
+
+def basis(sh, wl):
+    c = np.arange(E_MIN[sh], 5.61, E_STEP); return P.KKBasis(wl, c, np.full(len(c), 1.6 * E_STEP), E_UV)
 
 
 def setup(sh, lo=LO, hi=HI, step=STEP):
     d = L.load(sh, lo, hi, step); wl = d['wl']
-    return dict(d=d, wl=wl, ang=d['ang'], air=P.n_air(wl), ox=P.n_ox(wl), si=P.n_si(wl), kb=P.KKBasis(wl, CEN, WID, E_UV), meas=P.data_ncs(d))
+    return dict(d=d, wl=wl, ang=d['ang'], air=P.n_air(wl), ox=P.n_ox(wl), si=P.n_si(wl), kb=basis(sh, wl), meas=P.data_ncs(d))
 
 
 def model(S, N, d, s=1.0, d_r=0.0):
@@ -76,7 +86,7 @@ def fit(a):
 
 
 def nk_of(r, wl):
-    kb = P.KKBasis(wl, CEN, WID, E_UV); k = len(r['names']); x = np.array(r['x']); return kb.N(x[k + 2:], x[k + 1], x[k])
+    kb = basis(r['sheet'], wl); k = len(r['names']); x = np.array(r['x']); return kb.N(x[k + 2:], x[k + 1], x[k])
 
 
 def mixture(a):

@@ -20,8 +20,9 @@ from scipy.optimize import least_squares
 
 W = _os.path.join(ELLIPS_OUT, ''); OUT = _os.path.join(ELLIPS_OUT, 'mod_261201', '')
 D_OX = 1.5
-JOBS = [dict(tag=s, kind='sy', sheet=s, e_lo=2.1, e_hi=5.5, ng=12, pole=(6.0, 12.0), rough=False) for s in SL.SHEETS] + \
-       [dict(tag='ZnS_' + s, kind='zn', sheet=s, e_lo=3.3, e_hi=7.2, ng=8, pole=(7.5, 12.0), rough=True) for s in ZL.SHEETS]
+PEN_W = 5.0            # weight on eps2 in the transparent range (above `zero` nm), so that Gaussian tails leave no absorption there
+JOBS = [dict(tag=s, kind='sy', sheet=s, e_lo=SF.E_MIN[s] + 0.1, e_hi=5.5, ng=12, pole=(6.0, 12.0), rough=False, zero=SF.K_ZERO_FROM[s]) for s in SL.SHEETS] + \
+       [dict(tag='ZnS_' + s, kind='zn', sheet=s, e_lo=3.3, e_hi=7.2, ng=8, pole=(7.5, 12.0), rough=True, zero=430.0) for s in ZL.SHEETS]
 
 
 def data(j):
@@ -47,11 +48,12 @@ def run(j):
     lo = np.r_[[10.0] + ([0.0] if j['rough'] else []), lo]; hi = np.r_[[420.0] + ([40.0] if j['rough'] else []), hi]
     x0 = np.clip(np.r_[[t0] + ([max(r0, 0.5)] if j['rough'] else []), xs], lo + 1e-9, hi - 1e-9)
     def res(x):
-        N = GO.disp(E, x[ks:ks + nh], x[ks + nh:], head, None); return P.resid(stack(d, wl, N, x[0], x[1] if j['rough'] else 0.0), meas)
+        N = GO.disp(E, x[ks:ks + nh], x[ks + nh:], head, None); return np.r_[P.resid(stack(d, wl, N, x[0], x[1] if j['rough'] else 0.0), meas), PEN_W * (N**2).imag[zz]]
+    zz = wl >= j['zero']; nm_ = 3 * len(wl) * len(d['ang'])
     r = least_squares(res, x0, bounds=(lo, hi), x_scale='jac', max_nfev=400)
-    p = GO.summary(r, lo, hi, names, r.fun.size); N = GO.disp(E, r.x[ks:ks + nh], r.x[ks + nh:], head, None); q = wl >= 300
-    return dict(job=j, mse=float(P.mse_ncs(r.fun, len(r.x))), mse_basis=mse_b, parms=p, dn=float(np.abs(N.real - Nb.real)[q].max()), dk=float(np.abs(N.imag - Nb.imag)[q].max()),
-                n550=float(np.interp(550, wl, N.real)), k_sub=float(N.imag[wl > 700].max()))
+    p = GO.summary(r, lo, hi, names, nm_); N = GO.disp(E, r.x[ks:ks + nh], r.x[ks + nh:], head, None); q = wl >= 300
+    return dict(job=j, mse=float(P.mse_ncs(r.fun[:nm_], len(r.x))), mse_basis=mse_b, parms=p, dn=float(np.abs(N.real - Nb.real)[q].max()), dk=float(np.abs(N.imag - Nb.imag)[q].max()),
+                n550=float(np.interp(550, wl, N.real)), k_sub=float(N.imag[zz].max()))
 
 
 def write(r, tpl, L2):
@@ -71,7 +73,7 @@ def main():
     _os.makedirs(OUT, exist_ok=True); tpl = open(MM.TEMPLATE, 'rb').read().decode('utf-8-sig'); L1, L2 = MM.split_template(tpl)
     with Pool(6) as pool: R = pool.map(run, JOBS)
     out = []
-    print('%-46s %7s %7s %7s | %8s %6s | %6s %6s %6s %7s | %s' % ('file', 'basis', 'GenOsc', 'file', 'd (nm)', 'rough', 'n550', 'max dn', 'max dk', 'k>700', 'parameters fit off'))
+    print('%-46s %7s %7s %7s | %8s %6s | %6s %6s %6s %7s | %s' % ('file', 'basis', 'GenOsc', 'file', 'd (nm)', 'rough', 'n550', 'max dn', 'max dk', 'k max', 'parameters fit off'))
     for r in R:
         fn, mse, m = write(r, tpl, L2); p = r['parms']; off = [k for k, v in p.items() if not MM.free_flag(v) and k not in ('d', 'd_r')]
         ok = abs(mse - r['mse']) < 0.05
