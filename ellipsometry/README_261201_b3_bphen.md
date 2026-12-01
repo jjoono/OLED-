@@ -81,3 +81,11 @@ what air exposure of an n-doped, hygroscopic film would do (the R/T samples
 were encapsulated, the ellipsometry pieces were not) — a hypothesis, not shown
 by these data. The alternative is that A' = 1 − R − T contains loss that is not
 film absorption (scattering, encapsulation, R/T calibration).
+
+Observation from the lab (reported after this comparison): both doped films
+lose their colour and turn transparent as soon as they touch air. That is the
+first reading. The n,k of the `*_cs_*` sheets are therefore those of the
+**air-bleached** films, not of the doped state inside an encapsulated device;
+for the doped state use the R/T result (k, thickness, index), and take from
+the ellipsometry only what survives bleaching (UV band positions, the residual
+anisotropy of B3). The undoped sheets are not affected by this.
