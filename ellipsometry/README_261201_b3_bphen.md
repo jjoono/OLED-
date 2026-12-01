@@ -54,4 +54,5 @@ band shapes in both directions. It is enough to identify the films; the
 remaining MSE of 6–10 on the B3 films is mostly its limit in the UV.
 
 Outputs (not committed): `b3_fits.json`, `nk_<sheet>.csv` (n_o, k_o, n_e,
-k_e), `b3_nk.png`, `b3_fit_undoped.png`.
+k_e), `b3_nk.png`, `b3_fit_undoped.png`, `b3_fit_doped.png` (measured vs
+fit at 45 / 65 / 75°), `b3_doped_nk.png` (doped next to undoped, per host).
