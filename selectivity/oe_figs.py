@@ -87,11 +87,11 @@ def class_legend(ax, **kw):
 fig = plt.figure(figsize=(FW, 4.55)); gs = fig.add_gridspec(2, 1, height_ratios=[0.74, 1.3], hspace=0.42)
 g1 = gs[0].subgridspec(1, 5, width_ratios=[1.3, 0.3, 1, 1, 1], wspace=0.3)
 a = fig.add_subplot(g1[0]); a.axis('off'); a.set_xlim(0, 10); a.set_ylim(0, 10)
-a.add_patch(Rectangle((0.3, 0.3), 9.4, 1.5, color='#d9d8d3')); a.text(5, 1.05, r"OLED, $R(\theta)$", ha='center', va='center', fontsize=7.5)
+a.add_patch(Rectangle((0.3, 0.3), 9.4, 1.5, color='#d9d8d3')); a.text(5, 1.05, r"OLED, $R_{\mathrm{LED}}(\theta)$", ha='center', va='center', fontsize=7.5)
 a.add_patch(Rectangle((0.3, 1.8), 9.4, 4.4, color='#eef4fb')); a.text(8.6, 4.0, 'substrate', rotation=90, ha='center', va='center', fontsize=7, color=INK2)
 for x0 in np.linspace(0.3, 8.13, 6):
     t = np.linspace(0, np.pi, 30); a.fill_between(x0 + 0.783 + 0.783 * np.cos(t)[::-1], 6.2, 6.2 + 1.3 * np.sin(t), color='#bcd3ef', lw=0)
-a.text(5, 9.25, r'structure: $p(\theta)$, $B_R$', ha='center', fontsize=7.5)
+a.text(5, 9.25, r'structure: $B_T$, $B_R$', ha='center', fontsize=7.5)
 for (x, y, x2, y2, c) in ((1.3, 1.9, 2.6, 6.1, '#2a78d6'), (2.6, 6.1, 3.4, 8.9, '#2a78d6'), (2.6, 6.1, 4.3, 1.9, '#eb6834'), (4.3, 1.9, 6.0, 6.1, '#eb6834'), (6.0, 6.1, 6.8, 8.9, '#eb6834')):
     a.add_patch(FancyArrowPatch((x, y), (x2, y2), arrowstyle='-|>', mutation_scale=7, color=c, lw=1.1))
 FS.label(a, 'a', y=1.035)
@@ -105,7 +105,7 @@ for k, (nm, lab) in enumerate((('planar', 'Planar'), ('MLA hemi_total', 'Hemisph
     FS.label(ax, 'bcd'[k]); l2 = mixing.lam2_cut(BR); print(f'Fig 1{"bcd"[k]} {nm}: lambda2 {l2:.3f} N_mix {1 / max(1 - l2, 1e-9):.1f}')
     sh.append((f'{lab} M', ['row = returned bin, col = incident bin (1 deg)'], M.tolist()))
 cax = mats[-1].inset_axes([1.1, 0.0, 0.075, 1.0]); cb = fig.colorbar(im, cax=cax, ticks=[-3, -2, -1, 0]); cb.ax.set_yticklabels([r'$10^{-3}$', r'$10^{-2}$', r'$10^{-1}$', '1']); cb.ax.tick_params(labelsize=7, length=2)
-cb.set_label(r'$M(\theta_r \leftarrow \theta_i)$', fontsize=7.5, labelpad=2)
+cb.set_label(r'$M(\theta_i, \theta_r)$', fontsize=7.5, labelpad=2)
 # (e), (f): light incident on the structure at each pass (Al device, 550 nm)
 P0 = DV['Al_P'][75].reshape(90, 2).sum(1); P0 = P0 / P0.sum(); Rv = DV['Al_R'][75].reshape(90, 2).mean(1); wn = W1 / W1.sum(); thc = np.arange(90) + 0.5
 def passes(nm, K=11):
@@ -117,7 +117,7 @@ g2 = gs[1].subgridspec(1, 2, wspace=0.34)
 ae = fig.add_subplot(g2[0]); p_h, V, pb_h, pm_h = passes('MLA hemi_total'); cm = plt.cm.Blues; rows_e = []
 for k in range(11): rows_e.append([k, float(V[k].sum())] + (V[k] / V[k].sum() * 100).tolist())
 for k, shade in ((0, 0.3), (1, 0.45), (2, 0.6), (4, 0.78), (10, 1.0)):
-    ae.plot(thc, V[k] / V[k].sum() * 100, color=cm(shade), lw=1.3, label=rf'$j$ = {k}')
+    ae.plot(thc, V[k] / V[k].sum() * 100, color=cm(shade), lw=1.3, label=rf'$k$ = {k}')
 ae.legend(loc='upper left', fontsize=7, handlelength=1.3)
 ae.set_xlim(0, 90); ae.set_ylim(0, 5.8); ae.set_xticks([0, 30, 60, 90]); ae.set_xlabel(r'Incident angle $\theta_i$ (°)'); ae.set_ylabel('Share of incident power (% per degree)')
 FS.label(ae, 'e')
@@ -129,7 +129,7 @@ for nm, lab, xo in (('scatter g0.8_t1.0', 'Scattering layer', 12.0), ('W_slope1.
     rows_f.append([nm, pb_, pm_] + pk.tolist())
 af.plot([-0.6, 10.8], [1, 1], color='k', lw=0.8, ls=':', label='Fully randomized'); af.plot([10.8, 10.8], [0, 1.22], color='k', lw=0.6)
 af.text(12.0, 1.08, PMIX + r'$/p$', fontsize=7, ha='center', va='bottom')
-af.set_xlim(-0.6, 13.2); af.set_ylim(0, 1.72); af.set_xticks(range(0, 11, 2)); af.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2]); af.set_xlabel(r'Encounter $j$'); af.set_ylabel(r'Escape probability at encounter $j$ / $p$')
+af.set_xlim(-0.6, 13.2); af.set_ylim(0, 1.72); af.set_xticks(range(0, 11, 2)); af.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2]); af.set_xlabel(r'Pass $k$'); af.set_ylabel(r'Escape probability at pass $k$, $p_k/p$')
 af.legend(fontsize=6.2, loc='upper left', ncol=2, labelspacing=0.25, handlelength=1.3, columnspacing=0.6, handletextpad=0.35, borderaxespad=0.3); FS.label(af, 'f')
 FS.save(fig, f'{OUT}/fig1_mixing_concept'); plt.close(fig)
 save_xlsx('fig1_mixing_concept', sh + [('e_pass_resolved', ['pass k', 'total incident power (first pass = 1)'] + [f'share (%/deg) at {t:.1f} deg' for t in thc], rows_e), ('f_escape_per_pass', ['structure', 'p', 'p_mix'] + [f'p_k (k={k})' for k in range(11)], rows_f)])

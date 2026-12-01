@@ -111,7 +111,7 @@ for i, nm in enumerate(names):
     for em, dx in (('orange', -0.2), ('green', 0.2)):
         lo, hi = SIM[em][nm]['PE']; d.add_patch(Rectangle((i + dx - 0.14, lo), 0.28, max(hi - lo, 0.004), fc='#dcdcdc', ec='k', lw=0.7))
         v = (PE_O if em == 'orange' else PE_G)[nm]                       # per device (orange) or per scan (green)
-        vs = v if (em == 'orange' or len(PEDEV_G[nm]) == 1) else PEDEV_G[nm]  # statistics as in Table 2: over devices, or over scans for a single device
+        vs = v if (em == 'orange' or len(PEDEV_G[nm]) == 1) else PEDEV_G[nm]  # statistics as in Table S12: over devices, or over scans for a single device
         m_, sd_ = mean_sd(d, i + dx, vs, em, C[nm])
         rows_d.append([em, nm, lo, hi, P10[em][nm]['PE'] if nm != 'bare' else None, m_, sd_, len(vs)] + list(v))
 d.axhline(1, color='k', lw=0.6, ls=':'); d.set_xticks(range(3)); d.set_xticklabels(['Bare', 'Freeform\nMLA', 'Hemispherical\nMLA'], fontsize=7); d.set_xlim(-0.55, 2.55); d.tick_params(axis='x', which='both', top=False, length=0)

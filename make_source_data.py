@@ -94,7 +94,7 @@ f = D + 'fig5_bound_window.xlsx'
 # ---------------- Fig. 6
 f = D + 'fig5_experiment.xlsx'
 add('Fig5bc_profiles', 'Fig. 5', 'b,c', 'Normalized angular intensity: model range over the measurement geometries (3 mm patch) and measured devices (orange: per device; green: tilt-corrected mean and s.d.).', rows_of(f, 'bc_profiles'), f)
-add('Fig5d_angular_factor', 'Fig. 5', 'd', 'Angular factor: model range (3 mm patch), measured mean, s.d., n (statistics of Table 2), and the individual devices or scans; the 10 mm column is a model value that is not plotted.', rows_of(f, 'd_angular_factor'), f)
+add('Fig5d_angular_factor', 'Fig. 5', 'd', 'Angular factor: model range (3 mm patch), measured mean, s.d., n (statistics of Table S12), and the individual devices or scans; the 10 mm column is a model value that is not plotted.', rows_of(f, 'd_angular_factor'), f)
 f = D + 'fig6_hemisphere_benchmark.xlsx'
 f = D + 'figS_finite_size.xlsx'
 # ---------------- Supplement

@@ -25,8 +25,10 @@
 
 | 표 | 내용 | 원자료 | 스크립트 |
 |---|---|---|---|
-| Table 1 | 혼합 위치별 탈출 확률과 평면 계면의 $\eta_{\mathrm{sta}}$ | 시트 `Table1`, `selectivity/data/placement.json` | `selectivity/placement.py` |
-| Table 2 | 제작 소자의 각도 인자(모델 범위, 측정) | 시트 `Table2`, `Fig5d_angular_factor` | `labdev/fig_experiment.py`, `labdev/gonio_az.py` |
+| Table 1 | 모델 기호 정의 | 해당 없음 | 해당 없음 |
+| Table 2 | 혼합 위치별 탈출 확률과 평면 계면의 $\eta_{\mathrm{sta}}$ | 시트 `Table2`, `selectivity/data/placement.json` | `selectivity/placement.py` |
+| Table 3 | 구조 종류별 완전 반사 혼합 이득과 완전 무작위화 모델의 초과량 | 시트 `Table3` | `selectivity/oe_figs.py` |
+| (구 각도 인자 표) | Supplement 1의 Table S12로 옮김 | 시트 `Fig5d_angular_factor` | `labdev/fig_experiment.py`, `labdev/gonio_az.py` |
 | (구 Table 3) | 견고성 점검 요약은 Supplement 1의 Table S8로 옮김 | 각 행의 출처는 표의 Source 열 | 아래 SI 표 항목 참조 |
 
 ## Supplement 1의 그림과 표

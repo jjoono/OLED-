@@ -8,13 +8,13 @@ References of the main text are cited as "main ref. n".
 
 ## Note S1. Model details and numerical checks
 
-**Angular cutoff.** Bins near 90° carry almost no étendue but can return light at their own angle, and a few such states can dominate $\lambda_2$ without affecting the extraction. The spectral quantities ($\lambda_2$, $N_{\mathrm{mix}}$, $p_\infty$) are therefore evaluated on $\theta < 85°$, which excludes 0.76% of the étendue. $M$ is formed by dividing each column of this sub-block of $B_R$ by its sum, and $p_\infty$ is taken from the sub-block without this renormalization. All other quantities use the full range. Moving the cutoff between 80° and 90° changes the mean error of the reduced model by less than 0.3 pp. The absolute value of $\xi$ depends on the cutoff; for the hemispherical MLA it is 0.65, 0.47, and 0.31 at 80°, 85°, and 90°.
+**Angular cutoff.** Angles near 90° carry almost no étendue but can return light at their own angle, and a few such states can dominate $\lambda_2$ without affecting the extraction. The spectral quantities ($\lambda_2$, $N_{\mathrm{mix}}$, $p_\infty$) are therefore evaluated on $\theta < 85°$, which excludes 0.76% of the étendue. $M$ is formed by dividing each row of this sub-block of $B_R$ by its sum, and $p_\infty$ is taken from the sub-block without this renormalization. All other quantities use the full range. Moving the cutoff between 80° and 90° changes the mean error of the reduced model by less than 0.3 pp. The absolute value of $\xi$ depends on the cutoff; for the hemispherical MLA it is 0.65, 0.47, and 0.31 at 80°, 85°, and 90°.
 
-**Complete reciprocal mixing.** For $B_R(i\to r) = (1-p_i)[(1-m)\delta_{ir} + m q_r]$, detailed balance requires $w_i(1-p_i)q_r = w_r(1-p_r)q_i$, i.e., $q \propto w(1-p)$. With this $q$, $p_{\mathrm{mix}} = \sum_r q_r p_r = (p - \langle p^2\rangle)/(1-p) = p - \sigma_p^2/(1-p)$, where $\langle\cdot\rangle$ is the étendue-weighted mean. The rank-one kernel gives $(I-\mathbf{u}\mathbf{v}^{\mathsf T})^{-1} = I + \mathbf{u}\mathbf{v}^{\mathsf T}/(1-\mathbf{v}^{\mathsf T}\mathbf{u})$ with $u_k = R_k q_k$ and $\mathbf{v} = \mathbf{1}-\mathbf{p}$, which is main-text Eq. (7).
+**Complete reciprocal mixing.** For $B_R(\theta_i,\theta_r) = [1-B_T(\theta_i)][(1-m)\delta_{ir} + m\,q(\theta_r)]$, detailed balance requires $g(\theta_i)[1-B_T(\theta_i)]q(\theta_r) = g(\theta_r)[1-B_T(\theta_r)]q(\theta_i)$, i.e., $q \propto g\,(1-B_T)$. With this $q$, $p_{\mathrm{mix}} = \sum_\theta q\,B_T = (p - \langle B_T^2\rangle)/(1-p) = p - \sigma_p^2/(1-p)$, where $\langle\cdot\rangle$ is the mean over $g(\theta)$. For $m = 1$, the light returned at the first pass, $P_{\mathrm{sub}}(1-B_T)^{\mathsf T}$, is incident again with the distribution $u = q\,R_{\mathrm{LED}}$, and each further pass multiplies it by $u\,(1-B_T)^{\mathsf T}$; the sum of this geometric series is main-text Eq. (7).
 
-**Reference, not a bound.** Other reciprocal kernels with the same $p(\theta)$ exist. Two states with $w$ = (1, 1), $p$ = (0.4, 0), $R$ = 0.8, and all light launched into the second state give $\eta$ = 0.375 for the rank-one kernel [[0.225, 0.375], [0.375, 0.625]]. The kernel [[0, 0.6], [0.6, 0.4]] has the same column sums and is also reciprocal, but gives $\eta$ = 0.427. Among the structures studied, only two wavy surfaces exceed $\eta_{\mathrm{mix}}$, by at most 0.4 pp.
+**Reference, not a bound.** Other reciprocal reflection matrices with the same $B_T(\theta)$ exist. Two states with $g$ = (0.5, 0.5), $B_T$ = (0.4, 0), $R_{\mathrm{LED}}$ = 0.8, and all light launched into the second state give $\eta$ = 0.375 for the rank-one matrix [[0.225, 0.375], [0.375, 0.625]]. The matrix [[0, 0.6], [0.6, 0.4]] has the same row sums and is also reciprocal, but gives $\eta$ = 0.427. Among the structures studied, only two wavy surfaces exceed $\eta_{\mathrm{mix}}$, by at most 0.4 pp.
 
-**Late-pass escape ratio.** $\tilde p$ is the probability that uniform-radiance light leaves the truncated chain in one encounter, by escape or by return beyond the cutoff ($\tilde p - p < 0.008$). Because $B_R$ is self-adjoint in the étendue-weighted inner product, $\min_\theta p(\theta) \le p_\infty \le \tilde p$.
+**Late-pass escape ratio.** $\tilde p$ is the probability that uniform-radiance light leaves the truncated angular range in one pass, by escape or by return beyond the cutoff ($\tilde p - p < 0.008$). Because $B_R$ is self-adjoint in the inner product weighted by $g$, $\min_\theta B_T(\theta) \le p_\infty \le \tilde p$.
 
 **Numerical checks.** Ray noise, the spread over geometric realizations, a larger supercell, and the bin width change $\eta_{\mathrm{sta}}$ by at most 0.34 pp. The traced matrices are used without symmetrization; symmetrizing them changes $\eta_{\mathrm{sta}}$ by at most 0.04 pp. Treating the s and p polarizations as separate channels shifts $\eta_{\mathrm{sta}}$ of the hemispherical MLA by 0.6–1.5 pp, but the gain from complete mixing by at most 0.4 pp.
 
@@ -119,7 +119,7 @@ References of the main text are cited as "main ref. n".
 
 ## Note S4. Reflective and transmissive mixing
 
-**Device kernel.** Energy conservation fixes the column sums of the device kernel, $\sum_j D(i\to j) = R_i$, and reciprocity requires $w_i D(i\to j) = w_j D(j\to i)$. A rank-one kernel $a_i b_j$ satisfies the second condition only if $b_j \propto w_j a_j$, and the first then gives $a_i \propto R_i$, which is main-text Eq. (8). For the three stacks of this work, $|p_D - p| < 0.008$ for all structures. As a counterexample, a top-emitting microcavity with a 20 nm Ag cathode absorbs most strongly inside the escape cone (reflectance 0.63 inside and 0.92 outside), which gives $p_D$ = 0.316 against $p$ = 0.355.
+**Device reflection matrix.** Energy conservation fixes the row sums of the device reflection matrix, $\sum_{\theta_r} D(\theta_i,\theta_r) = R_{\mathrm{LED}}(\theta_i)$, and reciprocity requires $g(\theta_i) D(\theta_i,\theta_r) = g(\theta_r) D(\theta_r,\theta_i)$. A rank-one matrix $a(\theta_i)\,b(\theta_r)$ satisfies the second condition only if $b \propto g\,a$, and the first then gives $a \propto R_{\mathrm{LED}}$, which is main-text Eq. (8). For the three stacks of this work, $|p_D - p| < 0.008$ for all structures. As a counterexample, a top-emitting microcavity with a 20 nm Ag cathode absorbs most strongly inside the escape cone (reflectance 0.63 inside and 0.92 outside), which gives $p_D$ = 0.316 against $p$ = 0.355.
 
 **Scattering volumes.** Non-absorbing Henyey–Greenstein volumes with $g$ = 0.9 and $\tau^*$ = 0.5 under the planar face reach $\eta_{\mathrm{sta}}$ = 0.764, 0.923, and 0.959 in the Al, Ag, and low-loss devices at 550 nm. The planar interface gives 0.384, 0.356, and 0.664, and an ideal lossless randomizer gives 0.798, 0.937, and 0.962, so the volumes recover 92%, 97%, and 99% of the difference. Under the hemispherical MLA, a volume with $g$ = 0.8 gives 0.792 at $\tau^*$ = 0.25 (0.792 without the volume) and 0.734 at $\tau^*$ = 1.
 
@@ -192,7 +192,7 @@ References of the main text are cited as "main ref. n".
 | --- | --- | --- |
 | Al, Ag, and low-loss devices, 550 nm | Reflective mixing by the structure: −0.4 to +1.8 (Al), at most 2.0 (Ag) and 0.4 (low loss). Mixing at the device: +1.5 to +4.1 for lens arrays (Al) | Table S5 |
 | Spectral weighting, 400–700 nm | Reflective mixing: at most 1.1, 1.4, and 2.2 (Al, Ag, low loss). Mixing at the device: 1.1–3.3 for lens arrays (Al) | Table S5 |
-| First pass not matched to $p(\theta)$, 500 nm | Reflective mixing: 5.7–6.4 (Al) and 8.4–9.4 (Ag) for the hemispherical MLA | Table S5 |
+| First pass not matched to $B_T(\theta)$, 500 nm | Reflective mixing: 5.7–6.4 (Al) and 8.4–9.4 (Ag) for the hemispherical MLA | Table S5 |
 | Exit medium with $n$ = 1.5–3.5 (slab, $R$ = 0.90) | Textured faces within 1.1 of the fully randomized model at $n \ge 2.4$; mixing at the exit face at most 2.0 | Table S6 |
 | Numerical parameters, bin width, and reciprocity residual | $\eta_{\mathrm{sta}}$ changes by at most 0.34, $N_{\mathrm{mix}}$ by at most 0.24 | Note S1 |
 | Separate s and p channels | Complete-mixing gain changes by at most 0.4 | Note S1 |
@@ -203,7 +203,7 @@ References of the main text are cited as "main ref. n".
 
 ## Note S5. Étendue bound and freeform benchmark
 
-**Radiance-ordered bound.** In one encounter, the power that a passive structure can transmit into air is bounded by the power obtained when the étendue of the escape cone, $1/n^2$ in units of $w$, is filled with the brightest internal radiance first (main ref. 32). For uniform radiance the bound is 0.439, and with the first-pass radiance of the Al device at 550 nm it is 0.540.
+**Radiance-ordered bound.** In one pass, the power that a passive structure can transmit into air is bounded by the power obtained when the étendue of the escape cone, $1/n^2$ in units of the substrate étendue, is filled with the brightest internal radiance first (main ref. 32). For uniform radiance the bound is 0.439, and with the first-pass radiance of the Al device at 550 nm it is 0.540.
 
 **Freeform benchmark.** An axisymmetric freeform MLA with 13 variables (a seven-point spline profile, the height scale, and the thicknesses of the two transport layers) was compared with a hemispherical MLA with 3 variables on the Al platform, using LightTools ray tracing validated against fabricated devices (main refs. 8 and 9). The total EQE and the EQE in four polar bands were optimized separately, and each optimum was re-evaluated three times at 50,000 rays and 151 wavelengths (Table S9). Ratios below unity are search failures, because the hemisphere lies in the freeform design space, and the gains are therefore the best of two to four searches.
 
@@ -223,7 +223,7 @@ References of the main text are cited as "main ref. n".
 
 **Devices and measurement.** The green devices use ITO (150 nm) / TAPC (105 nm) / TCTA (10 nm) / TCTA:B3PyMPM:Ir(ppy)$_2$acac (4 wt%, 25 nm) / B3PyMPM (42 nm) / LiF (1 nm) / Al (100 nm). The angular factor uses a natural cubic spline through the measured points and $I(90°) = 0$. For the green devices, scans taken with a tilted sample were corrected with the tilt obtained from the asymmetry between positive and negative angles. Three data sets were excluded: device S4D3 (intensity maximum at −40°), device G-S5D3 (intensity at 40–60° above that of the other freeform devices by up to 0.15), and one scan of the green hemispherical device with outliers. For the green freeform devices, 70–80° is excluded because of a second maximum at −70° that we attribute to stray light from the edges of the lens glass.
 
-**Model.** The back reflectance is computed for the pixel, for the Al-covered regions, and for the uncovered regions. The lens kernels are traced with the azimuth resolved relative to the hexagonal lattice, and the goniometer is modeled with its scan plane, rotation axis, and photodiode size; the model ranges cover these geometries. One internal efficiency per emitter (0.89 for orange and 0.95 for green) is fixed on the bare devices. For the green stack, the B3PyMPM and TAPC thicknesses were fitted to the bare angular profile (65 and 80 nm). The measured EQE of the lens devices is 84–91% of the model value, whereas the angular factors agree; an angle-independent loss in the attached lens glass accounts for this difference and changes the angular factors by at most 0.02.
+**Model.** The back reflectance is computed for the pixel, for the Al-covered regions, and for the uncovered regions. The BSDFs of the lenses are traced with the azimuth resolved relative to the hexagonal lattice, and the goniometer is modeled with its scan plane, rotation axis, and photodiode size; the model ranges cover these geometries. One internal efficiency per emitter (0.89 for orange and 0.95 for green) is fixed on the bare devices. For the green stack, the B3PyMPM and TAPC thicknesses were fitted to the bare angular profile (65 and 80 nm). The measured EQE of the lens devices is 84–91% of the model value, whereas the angular factors agree; the origin of this difference was not identified. An angle-independent loss in the attached lens glass would be consistent with both observations, since it changes the angular factors by at most 0.02.
 
 **Table S10.** Orange devices. EQE$_{\max}$: maximum above turn-on (voltage, luminance). EQE$_{\geq 3.4\,\mathrm{V}}$: maximum at 3.4 V and above. Angular factor at EQE$_{\max}$.
 
@@ -254,3 +254,14 @@ References of the main text are cited as "main ref. n".
 | G-S1D3 | freeform | 4 | −0.9 to −0.1 | 0.82–0.83 | 21.1 | 17.4 |
 | G-S2D3 | freeform | 5 | −1.0 to 1.0 | 0.85–0.90 | 22.4 | 19.7 |
 | G-S3D3 | freeform | 3 | −2.0 to −1.2 | 0.89–0.90 | 22.7 | 20.3 |
+
+**Table S12.** Angular factors of the fabricated devices. Model: range over the orientation of the lens lattice and the goniometer geometry. Measured: mean ± standard deviation. The bare rows show the calibrated model.
+
+| Emitter | Device | Model | Measured | Sample |
+| --- | --- | --- | --- | --- |
+| Orange | Bare (calibration) | 0.99–1.02 | 1.01 ± 0.05 | 5 devices |
+| Orange | Hemispherical MLA | 0.62–0.68 | 0.66 ± 0.04 | 5 devices |
+| Orange | Freeform MLA | 0.92–1.04 | 1.07 ± 0.07 | 4 devices |
+| Green | Bare (calibration) | 1.00–1.02 | 1.02 | 2 devices |
+| Green | Hemispherical MLA | 0.65–0.71 | 0.71 ± 0.02 | 1 device, 6 scans |
+| Green | Freeform MLA | 0.83–0.91 | 0.87 ± 0.04 | 3 devices |
