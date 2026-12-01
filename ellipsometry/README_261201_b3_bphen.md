@@ -126,3 +126,35 @@ The adhesive costs ~2.5 points (bonded 3.5 % against 0.9 % unbonded at
 only), A′ is larger by that much. p-pol exists only for the first B3 sample
 and the references; s and p agree within 0.3 points there. Outputs:
 `rt_abs.csv` (T, R, A, A′ at 1 nm), `rt_abs.json`, `rt_abs.png`.
+
+### Layer-model inversion of R and T (`scripts/rt_trial2_261201/rt_invert.py`)
+
+The bonded glass-encap reference reflects 14–15 %, like two separate plates
+and unlike an index-matched bond (8 %): in the beam there is a gap between the
+plates. Model: air | glass | film (coherent) | gap n = 1 | encap glass | air,
+thick parts added as intensities, s-pol, T at 0°, R at 8°. Glass and encap
+(index, internal transmittance) come from their own R and T; the two in series
+then give T = 83.8 % at 550 nm against 83.7 % measured for the pressed pair.
+Film: Kramers–Kronig-consistent dispersion + thickness, fitted to T and R over
+370–880 nm, every thickness from 80 to 300 nm imposed first.
+
+| sample | d (nm) | rms misfit of T, R | n 450 / 550 / 650 / 800 | k 450 / 550 / 650 / 800 (ideal package) | k (bonded-reference package) |
+|---|---|---|---|---|---|
+| B3-Cs2CO3 | 133.9 | 0.07 % | 1.855 / 1.803 / 1.787 / 1.769 | 0.028 / 0.040 / 0.043 / 0.039 | 0.020 / 0.031 / 0.034 / 0.031 |
+| B3-Cs2CO3-2 | 138.2 | 0.11 % | 1.853 / 1.796 / 1.777 / 1.759 | 0.030 / 0.042 / 0.047 / 0.046 | 0.022 / 0.034 / 0.039 / 0.038 |
+| Bphen-Cs2CO3 | 200.5 | 0.06 % | 1.784 / 1.742 / 1.719 / 1.703 | 0.039 / 0.024 / 0.027 / 0.049 | 0.033 / 0.018 / 0.022 / 0.044 |
+| Bphen-Cs2CO3-2 | 205.1 | 0.07 % | 1.783 / 1.744 / 1.720 / 1.697 | 0.041 / 0.025 / 0.029 / 0.053 | 0.035 / 0.020 / 0.024 / 0.048 |
+
+- The thickness is unique: one sharp minimum in the scan (misfit 10–30× larger
+  20 nm away), statistical error ±0.1–0.2 nm.
+- Light enters through the glass (film on the far side of the substrate):
+  misfit 0.06–0.11 %, against 0.7–1.2 % with the stack turned round.
+- The systematic error of k is the package: the bonded reference transmits
+  2 points less than the two plates should (81.7 against 83.8 % at 550 nm).
+  If that loss is also on the samples ("bonded-reference package": model T, R
+  scaled by measured / modelled reference), k drops by 0.005–0.009. The truth
+  lies between the two columns unless the cause of that loss is found.
+- These are in-plane values (near-normal incidence); B3 is uniaxial.
+
+Outputs: `rt_invert.json`, `nk_rt_<sample>.csv` (n, k for both package
+treatments, 2 nm), `rt_invert.png`.
