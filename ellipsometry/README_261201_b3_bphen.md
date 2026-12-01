@@ -56,3 +56,28 @@ remaining MSE of 6–10 on the B3 films is mostly its limit in the UV.
 Outputs (not committed): `b3_fits.json`, `nk_<sheet>.csv` (n_o, k_o, n_e,
 k_e), `b3_nk.png`, `b3_fit_undoped.png`, `b3_fit_doped.png` (measured vs
 fit at 45 / 65 / 75°), `b3_doped_nk.png` (doped next to undoped, per host).
+
+## Against an R/T inversion of the doped films (`b3_rt_check.py`)
+
+An R/T inversion (8°, encapsulated stack, thickness fitted) of nominally the
+same films gave k = 0.02–0.05 over 420–880 nm, with d = 135 / 140 nm and
+n(600) = 1.79 for B3:Cs2CO3 and d = 202 / 207 nm, n(600) = 1.71 for
+Bphen:Cs2CO3. Here k ≤ 0.004 in that range. The R/T k (read off the figure)
+was added to the film as f × k_RT and everything else refitted:
+
+| sheet | MSE f = 0 | f = 0.5 | f = 1 | f fitted (90 %) |
+|---|---|---|---|---|
+| B3_cs_1 | 10.8 | 16.6 | 33.9 | 0.11 ± 0.02 |
+| B3_cs_2 | 10.1 | 16.6 | 33.2 | 0.05 ± 0.02 |
+| Bphen_cs_1 | 6.4 | 27.0 | 60.7 | 0.00 ± 0.01 |
+| Bphen_cs_2 | 7.0 | 28.1 | 62.0 | 0.00 ± 0.01 |
+
+The films **as measured by ellipsometry** do not have that absorption: at most
+a tenth of it in B3:Cs2CO3 (k ≈ 0.002–0.005), none in Bphen:Cs2CO3. The two
+measurements also disagree on thickness (+15 % / +10 % here) and index (lower
+here), while the Lorentz–Lorenz product (n²−1)/(n²+2)·d is within 2 % (B3) and
+7 % (Bphen). Same amount of material, thicker, less dense, absorption gone:
+what air exposure of an n-doped, hygroscopic film would do (the R/T samples
+were encapsulated, the ellipsometry pieces were not) — a hypothesis, not shown
+by these data. The alternative is that A' = 1 − R − T contains loss that is not
+film absorption (scattering, encapsulation, R/T calibration).
