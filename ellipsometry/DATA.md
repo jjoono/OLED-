@@ -83,6 +83,7 @@ export ELLIPS_OUT=/path/to/output          # fits (.json/.npz), n,k CSV, figures
 | `NeatPb_FaCsPbBrI_stitched_nointerp.csv` (path via `DASGUPTA_CSV`, optional) | `grahil_perov_261124/gp_stitch.py`, `gp_report2.py` | published n,k of Cs0.17FA0.83Pb(I,Br)3, from github.com/akashdasgupta/Perovskite-Dielectric-Constants-Repository (arXiv:2601.11793); used for comparison only, not redistributed |
 | `ZnS_fitting_Sanghee.xlsx` (ZnS on Si, two pieces) | `zns_261125/*` | 2 sheets, 65/70/75°, 192.4–1688.3 nm, Psi/Delta + N,C,S + intensity + depolarization; path via `ZNS_XLSX` |
 | `Soyoung_summary.xlsx` (doping series ASCL_0/20/50/100 on Si) | `soyoung_261201/*` | 4 sheets, 45–75° in 5° steps, 245.8–1688.1 nm; path via `SOYOUNG_XLSX` |
+| `B3_Bphen_Cs2CO3.xlsx` (B3, Bphen, Cs2CO3-doped, on Si) | `b3_bphen_261201/*` | 8 sheets, 45–75° in 5° steps, 245.8–1688.1 nm; path via `B3_XLSX`; sheet `Bphen_2` is actually B3 |
 | `se추출.xlsx` (260813 ITO/IZO) | `ito_izo_v2/*` | 5 sheets, 3 angles, 192.4–1688.3 nm |
 | `*_GenOSC_*.mod` | `completeease_mod/*` | CompleteEASE model file used as a structural template |
 | `ag_seed_result.json`, `ag_v3_result.json`, `ce_v13_result.json` | most fit scripts | written by the pipeline; regenerate by running it |

@@ -126,3 +126,8 @@ with a 3 % density gradient), a unique solution just under the expected
 Doping series of four ~40 nm films on Si (`scripts/soyoung_261201/`, see
 [README_261201_soyoung.md](README_261201_soyoung.md)): 37 / 42 / 33 / 35 nm
 isotropic, an out-of-plane anisotropy that grows with doping, n,k per film.
+
+B3 / Bphen and Cs2CO3-doped films (`scripts/b3_bphen_261201/`, see
+[README_261201_b3_bphen.md](README_261201_b3_bphen.md)): of the four undoped
+sheets, `B3_1` and `Bphen_2` are B3 (uniaxial, s = 0.63, 257 nm band), `Bphen_1`
+and `Bphen_3` are Bphen (isotropic, 276 nm band); all ~50 nm.
