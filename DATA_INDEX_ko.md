@@ -35,16 +35,14 @@
 
 | 항목 | 내용 | 계산 결과 파일 | 스크립트 |
 |---|---|---|---|
-| Fig. S1 | 소자 입력(첫 패스 휘도, 반사율). 시트 `FigS1_device_inputs` | `selectivity/data/devices.npz` | `selectivity/fig_devices.py` |
 | Table S1 | 소자 적층 | `selectivity/data/devices.npz` | `selectivity/run_devices.py` |
-| Table S2, S3 | 38개 구조, 종류별 오차 | `figures_oe/fig4_structure_map.xlsx`, `fig3_reduced_model.xlsx` | `selectivity/oe_figs.py` |
-| Table S4 | 방위각 평균 없는 광선추적, 표본 외 구조 | `multipass_reset/blind/*.npz`, `results.json` | `multipass_reset/direct_blind.py`, `blind_table.py` |
-| Table S5 | 소자·파장별 완전 혼합 이득 | `selectivity/data/mixing_gain_by_condition.json`, `mixing_gain_spectral.json` | `selectivity/make_note_s12.py` |
-| Table S6 | 텍스처 출사면 슬랩 | `selectivity/data/highindex.json` | `multipass_reset/run_highindex.py`, `selectivity/highindex_slabs.py` |
-| Table S7 | 광 포획 점검 | `selectivity/data/solar_trapping.json` | `multipass_reset/solar_trapping.py` |
-| Table S8 | 견고성 요약 | 행별 출처: `placement.json`, `spectral_placement.json`, `finite_size.json`, `uncertainty.json`, `cutoff_modes.json` | `selectivity/` 의 해당 스크립트 |
-| Table S9 | 자유형 대 반구 | LightTools 캠페인 기록(루트 `*.mat`) | `make_supp_figures_and_data.py` |
-| Table S10, S11 | 측정 소자(주황, 녹색) | 측정 원자료(별도 묶음) | 요약값은 `labdev/fig_experiment.py` 상단 |
+| Table S2 | 제작 소자의 각도 인자 | 시트 `Fig5d_angular_factor` | `labdev/fig_experiment.py`, `labdev/gonio_az.py` |
+| 노트 S3 | 축약 모델의 오차, 추가 구조, 사전 시험 | `figures_oe/fig3_reduced_model.xlsx`, `fig3c_applicability.xlsx`, `selectivity/data/cutoff_modes.json`, `prospective_*.json` | `selectivity/oe_figs.py`, `selectivity/cutoff_modes.py` |
+| 노트 S4 | 파장별 혼합 이득, 무작위화 분해, 슬랩, 광 포획 | `selectivity/data/mixing_gain_by_condition.json`, `highindex.json`, `solar_trapping.json` | `selectivity/randomization_split.py`, `multipass_reset/run_highindex.py`, `multipass_reset/solar_trapping.py` |
+| 노트 S5 | 자유형 대 반구 벤치마크 | LightTools 캠페인 기록(루트 `*.mat`) | `make_supp_figures_and_data.py` |
+| 노트 S6 | 측정 소자 | 측정 원자료(별도 묶음) | `labdev/fig_experiment.py` |
+
+Supplement 1은 버전 22에서 약 30% 분량으로 줄였다. 줄이기 전의 전체본(구조별·소자별 표 포함)은 `archive/supplementary_v19_full.md`, `archive/supplementary_ko_v19_full.md`에 있다.
 
 노트 본문에만 나오는 수치의 출처: 사전 시험 `selectivity/data/prospective_*.json`, 편광 `multipass_reset/polcheck.py`, 렌즈 유리 손실 `labdev/lens_loss_test.json`. 압축 전 Supplement에 있던 표와 그림(수렴 표, HG 부피, 스펙트럼 가중, 유한 기판, 휘도 상한, 벤치마크 그림, 손실 후보, 패치 폭 등)의 자료와 스크립트는 저장소에 그대로 있다.
 
@@ -57,7 +55,7 @@ python3 make_figures.py && python3 make_supp_figures_and_data.py && python3 make
 cd labdev && python3 fig_experiment.py && cd ..
 python3 make_source_data.py            # Figure_source_data.xlsx
 python3 tools/cite.py tools/manuscript_en.src.md manuscript_draft.md
-python3 md2optica.py && node md2docx.js en && node md2docx.js ko && node md2docx.js supp
+python3 md2optica.py && node md2docx.js en && node md2docx.js ko && node md2docx.js supp && node md2docx.js suppko
 ```
 
 ## 측정 원자료의 범위
