@@ -219,39 +219,49 @@ for k, j in enumerate((5, 6, 7)):
     _scatter(axS[k], j); FS.label(axS[k], 'abc'[k])
 axS[0].set_ylabel(ETA + ', model'); axS[2].legend(handles=FS.handles(CLS), fontsize=5.6, loc='upper left', labelspacing=0.2, handletextpad=0.2, borderaxespad=0.2)
 FS.save(figS, f'{OUT}/figS_model_comparison'); plt.close(figS)
-fig = plt.figure(figsize=(FW, 4.9)); gs2 = fig.add_gridspec(2, 2, width_ratios=[1, 1.3], wspace=0.36, hspace=0.42)
-a0 = fig.add_subplot(gs2[0, 0]); _scatter(a0, 8, eq=False); a0.set_ylabel(ETA + ', reduced model'); FS.label(a0, 'a')
-ae = fig.add_subplot(gs2[0, 1]); xt = []; DCOL = {'Al': '#000000', 'Ag': '#000000', 'LL15': '#000000'}; DLAB = {'Al': 'Al', 'Ag': 'Ag', 'LL15': 'LL'}
-for gi, (dv, (_, lam)) in enumerate([(d, w) for d in DEVS for w in WLS]):
-    for r in rows:
-        if r[2] != dv or r[3] != lam: continue
-        col, mk, _ = CLS[r[1]]; xj = gi + 0.36 * (np.random.default_rng(hash(r[0]) % 2**32).random() - 0.5)
-        ae.plot(xj, (r[8] - r[4]) * 100, mk, color=col, ms=2.8, mew=0, alpha=0.85)
-    er = np.array([(r[8] - r[4]) * 100 for r in rows if r[2] == dv and r[3] == lam])
-    ae.plot([gi - 0.32, gi + 0.32], [np.mean(np.abs(er))] * 2, color=DCOL[dv], lw=1.4)
-    xt.append(f'{DLAB[dv]}\n{lam:.0f}')
-ae.axhline(0, color='k', lw=0.6); ae.set_xticks(range(len(xt))); ae.set_xticklabels(xt, fontsize=6.6); ae.set_xlim(-0.6, len(xt) - 0.4); ae.tick_params(axis='x', which='both', top=False, length=0)
-for b in (2.5, 5.5): ae.axvline(b, color='#b0b0b0', lw=0.6)
-ae.set_ylabel('Reduced model $-$ full series (pp)'); ae.set_xlabel('Device and wavelength (nm)'); FS.label(ae, 'b')
-ac = fig.add_subplot(gs2[1, 0]); CM = json.load(open('data/cutoff_modes.json'))['modes']; rows_c = []; PCOL = '#b8860b'
+fig = plt.figure(figsize=(FW, 4.9)); gs2 = fig.add_gridspec(2, 2, width_ratios=[1, 1.3], wspace=0.36, hspace=0.5)
+r550 = [r for r in rows if r[3] == 550.0]
+a0 = fig.add_subplot(gs2[0, 0])
+for r in r550:
+    col, mk, _ = CLS[r[1]]; a0.plot(r[4], r[8], mk, color=col, ms=3.6, mew=0, alpha=0.85)
+e550 = np.array([abs(r[8] - r[4]) for r in r550]) * 100
+a0.plot([0.3, 1], [0.3, 1], color='k', lw=0.7); a0.set_xlim(0.3, 1); a0.set_ylim(0.3, 1); a0.set_xticks([0.4, 0.6, 0.8, 1.0]); a0.set_yticks([0.4, 0.6, 0.8, 1.0])
+a0.text(0.96, 0.05, f'Mean |error| {e550.mean():.2f} pp\nMax. {e550.max():.1f} pp', transform=a0.transAxes, fontsize=6.8, ha='right', va='bottom')
+a0.set_xlabel(ETA + ', full series'); a0.set_ylabel(ETA + ', reduced model'); FS.label(a0, 'a')
+print(f'Fig 3a/b (550 nm, {len(r550)} cases): mean |error| {e550.mean():.2f} pp, max {e550.max():.2f} pp')
+ae = fig.add_subplot(gs2[0, 1]); CORD = ['planar', 'scatter', 'wavy', 'MLA hemi', 'MLA free', 'random lens']; CLAB = ['Planar', 'Scatter.\nlayer', 'Wavy\nsurface', 'Hemi.\nMLA', 'Freeform\nMLA', 'Random\nMLA']
+for gi, c in enumerate(CORD):
+    col, mk, _ = CLS[c]; er = []
+    for r in r550:
+        if r[1] != c: continue
+        xj = gi + 0.5 * (np.random.default_rng(hash((r[0], r[2])) % 2**32).random() - 0.5); er.append(abs(r[8] - r[4]) * 100)
+        ae.plot(xj, er[-1], mk, color=col, ms=3.2, mew=0, alpha=0.85, clip_on=False)
+    ae.plot([gi - 0.36, gi + 0.36], [np.mean(np.abs(er))] * 2, color='k', lw=1.4); print(f'   {c:12s} n {len(er):3d} mean |error| {np.mean(np.abs(er)):.2f} max {np.max(np.abs(er)):.2f} pp')
+ae.set_ylim(0, 3.3); ae.set_xticks(range(len(CORD))); ae.set_xticklabels(CLAB, fontsize=5.7); ae.set_xlim(-0.6, len(CORD) - 0.4); ae.tick_params(axis='x', which='both', top=False, length=0)
+ae.set_ylabel('|Reduced model $-$ full series| (pp)'); FS.label(ae, 'b')
+ac = fig.add_subplot(gs2[1, 0]); CM = json.load(open('data/cutoff_modes.json'))['modes']; PR = json.load(open('data/prospective_results.json')); rows_c = []
+FAC = ('cone', 'pyramid', 'prism'); GCOL = ['#7d7c76', '#2a78d6', '#eb6834', '#b3261e']; grp = [[], [], [], []]
 for nm, m in CM.items():
     if nm == 'planar': continue
-    blind = nm.startswith('blind:'); c = LIB[nm][0] if not blind else None
-    col, mk = (CLS[c][0], CLS[c][1]) if not blind else ('k', 'o')
-    gap = m['lam2'] - m['lam_eff']; red = m['lam2'] > 0.999
-    ac.plot(gap, m['err_lam2'][1], 'X' if red else mk, color=col, ms=5 if red else 4, mfc=col if not blind or red else 'white', mew=0.8 if blind else 0, alpha=0.9, clip_on=False, zorder=3)
-    rows_c.append([nm, 'out-of-sample' if blind else c, m['lam2'], m['lam_eff'], gap, m['w_slow'], m['err_lam2'][0], m['err_lam2'][1], bool(red)])
-PR = json.load(open('data/prospective_results.json'))
+    blind = nm.startswith('blind:'); fac = blind and any(s in nm for s in FAC) and 'mixed' not in nm; red = m['lam2'] > 0.999
+    gi = 0 if not blind else (3 if red else (2 if fac else 1)); grp[gi].append((nm.replace('blind:', ''), m['err_lam2'][1]))
+    rows_c.append([nm, ['library', 'additional, curved', 'additional, faceted', 'additional, faceted, reducible'][gi], m['lam2'], m['lam_eff'], m['lam2'] - m['lam_eff'], m['w_slow'], m['err_lam2'][0], m['err_lam2'][1], bool(red)])
 for nm, v in PR.items():
-    red = v['lam2'] > 0.999
-    ac.plot(v['gap'], v['err_max'], 'X' if red else '^', color=PCOL, ms=5 if red else 4.2, mfc=PCOL if red else 'white', mew=0.9, clip_on=False, zorder=3)
-    rows_c.append([nm, 'prospective', v['lam2'], v['lam_eff'], v['gap'], v['w_slow'], v['err_mean'], v['err_max'], bool(red)])
-ac.set_xlim(0, 0.62); ac.set_ylim(0, 25); ac.set_xlabel(r'$\lambda_2 - \lambda_{\mathrm{eff}}$'); ac.set_ylabel('Maximum |error| (pp)'); FS.label(ac, 'c')
+    red = v['lam2'] > 0.999; gi = 3 if red else 2; grp[gi].append((nm, v['err_max']))
+    rows_c.append([nm, ['', '', 'additional, faceted', 'additional, faceted, reducible'][gi], v['lam2'], v['lam_eff'], v['gap'], v['w_slow'], v['err_mean'], v['err_max'], bool(red)])
+for gi, g_ in enumerate(grp):
+    for nm, e in g_:
+        xj = gi + 0.5 * (np.random.default_rng(hash(nm) % 2**32).random() - 0.5)
+        ac.plot(xj, e, 'X' if gi == 3 else 'o', color=GCOL[gi], ms=5 if gi == 3 else 3.8, mew=0, alpha=0.85, clip_on=False, zorder=3)
+        if nm in ('cone60', 'cone40'): ac.annotate(nm.replace('cone', '') + '° cones', (xj, e), xytext=(-5, 0), textcoords='offset points', fontsize=6.2, ha='right', va='center')
+    print(f'   Fig 3c group {gi}: n {len(g_)}, max |error| {min(e for _, e in g_):.2f} to {max(e for _, e in g_):.2f} pp')
+ac.set_xticks(range(4)); ac.set_xticklabels([f'Library\n({len(grp[0])})', f'Curved\n({len(grp[1])})', f'Faceted\n({len(grp[2])})', f'Reducible\n({len(grp[3])})'], fontsize=6.2)
+ac.set_xlim(-0.6, 3.6); ac.set_ylim(0, 25); ac.tick_params(axis='x', which='both', top=False, length=0); ac.axvline(0.5, color='#b0b0b0', lw=0.6)
+ac.text(2.05, 26.2, 'Additional structures', fontsize=6.4, ha='center', va='bottom', color=INK2); ac.set_ylabel('Maximum |error| (pp)'); FS.label(ac, 'c')
 lg = fig.add_subplot(gs2[1, 1]); lg.axis('off')
-l1 = lg.legend(handles=FS.handles(CLS), loc='upper left', bbox_to_anchor=(0.02, 1.02), title='Library (38 structures)', fontsize=6.8, alignment='left'); lg.add_artist(l1)
-lg.legend(handles=[Line2D([], [], ls='none', marker='o', color='k', mfc='white', ms=4, mew=0.8, label='Out-of-sample (9)'), Line2D([], [], ls='none', marker='^', color=PCOL, mfc='white', ms=4.2, mew=0.9, label='Prospective (12)'),
-                   Line2D([], [], ls='none', marker='X', color='k', ms=5, label=r'Reducible chain ($\lambda_2$ = 1)'), Line2D([], [], color='k', lw=1.4, label='Mean |error| in (b)')],
-          loc='lower left', bbox_to_anchor=(0.02, -0.12), title='Further symbols', fontsize=6.8, alignment='left')
+l1 = lg.legend(handles=FS.handles(CLS), loc='upper left', bbox_to_anchor=(0.02, 1.02), title='Structures in (a), (b)', fontsize=6.8, alignment='left'); lg.add_artist(l1)
+lg.legend(handles=[Line2D([], [], color='k', lw=1.4, label='Mean |error| in (b)'), Line2D([], [], ls='none', marker='X', color=GCOL[3], ms=5, label=r'Reducible $M$ in (c)')],
+          loc='lower left', bbox_to_anchor=(0.02, -0.02), title='Further symbols', fontsize=6.8, alignment='left')
 save_xlsx('fig3c_applicability', [('structures', ['structure', 'class', 'lambda2', 'lambda_eff', 'gap', 'slow_mode_share', 'err_mean_pp', 'err_max_pp', 'closed_set'], rows_c)])
 FS.save(fig, f'{OUT}/fig3_reduced_model'); plt.close(fig)
 save_xlsx('fig3_reduced_model', [('cases', ['structure', 'class', 'device', 'lambda_nm', 'eta_full', 'eta_fully_randomized', 'eta_m0', 'eta_reduced_w', 'eta_reduced_recip', 'p_Lamb', 'lambda2_85', 'p_inf'], rows)])

@@ -66,8 +66,8 @@ groups = {}
 for r in E[1:]:
     groups.setdefault((r[2], r[3]), []).append(abs(r[4]))
 E2 = [['device', 'lambda_nm', 'mean_abs_error_pp (bar)', 'max_abs_error_pp', 'n']] + [[d, l, sum(v) / len(v), max(v), len(v)] for (d, l), v in groups.items()]
-add('Fig3b_error_points', 'Fig. 3', 'b', 'Signed error of the reciprocal reduced model (pp), per case (points).', E, f)
-add('Fig3b_error_bars', 'Fig. 3', 'b', 'Mean absolute error per device and wavelength (bars).', E2, f)
+add('Fig3b_error_points', 'Fig. 3', 'b', 'Signed error of the reciprocal reduced model (pp), per case; the panel shows the absolute error at 550 nm by structure class.', E, f)
+add('Fig3b_error_bars', 'Fig. 3', 'b', 'Mean absolute error per device and wavelength (not plotted; see Table S3).', E2, f)
 add('Fig3_all_columns', 'Fig. 3', 'a-b, S2', 'Full case table incl. p_Lamb, lambda2 (theta<85 deg) and p_inf.', C, f)
 # ---------------- Fig. 4
 f = D + 'fig4_structure_map.xlsx'; S = rows_of(f, 'structures')

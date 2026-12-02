@@ -16,8 +16,8 @@
 | Fig. 2(c) | 완전 혼합의 이득 대 $N_{\mathrm{mix}}$ | `Fig2c_gain` | 구조 라이브러리 | `selectivity/oe_figs.py`, `selectivity/reciprocal_limit.py` |
 | Fig. 2(d) | Henyey–Greenstein 부피 | `Fig2d_HG_volume` | `selectivity/data/scatter_volume.json` | `selectivity/scatter_volume.py` |
 | Fig. 2(e) | 굴절률별 슬랩, 텍스처 출사면 | `Fig2e_slab`, `Fig2e_textured` | `placement.json`(slab), `selectivity/data/highindex.json`, `multipass_reset/highindex/*.npz` | `selectivity/placement.py`, `multipass_reset/run_highindex.py`, `selectivity/highindex_slabs.py` |
-| Fig. 3(a), (b) | 축약 모델 대 전체 급수(342개) | `Fig3a_reduced_reciprocal`, `Fig3b_error_points`, `Fig3b_error_bars`, `Fig3_all_columns` | 구조 라이브러리 | `selectivity/oe_figs.py`, `selectivity/mixing.py` |
-| Fig. 3(c) | 적용 범위, 사전 시험 | `Fig3c_applicability` | `selectivity/data/cutoff_modes.json`, `prospective_predictions.json`, `prospective_results.json`, `multipass_reset/prospective/*.npz`, `multipass_reset/blind/*.npz` | `selectivity/cutoff_modes.py`, `multipass_reset/prospective.py`, `selectivity/prospective_test.py` |
+| Fig. 3(a), (b) | 축약 모델 대 전체 급수(그림은 550 nm의 114개, 시트는 342개 전체) | `Fig3a_reduced_reciprocal`, `Fig3b_error_points`, `Fig3b_error_bars`, `Fig3_all_columns` | 구조 라이브러리 | `selectivity/oe_figs.py`, `selectivity/mixing.py` |
+| Fig. 3(c) | 축약 모델의 한계(라이브러리, 추가 곡면·면 구조, 가약 구조) | `Fig3c_applicability` | `selectivity/data/cutoff_modes.json`, `prospective_predictions.json`, `prospective_results.json`, `multipass_reset/prospective/*.npz`, `multipass_reset/blind/*.npz` | `selectivity/cutoff_modes.py`, `multipass_reset/prospective.py`, `selectivity/prospective_test.py` |
 | Fig. 4 | $(p, N_{\mathrm{mix}})$ 지도, 무작위화, $\xi$ | `Fig4a_structures`, `Fig4a_contours`, `Fig4b_randomness`, `Fig4c_xi` | 구조 라이브러리 | `selectivity/oe_figs.py` |
 | Fig. 5(b)–(d) | 제작 소자와 소자 배치 광선추적 | `Fig5bc_profiles`, `Fig5d_angular_factor` | `labdev/gonio_az_orange.json`, `gonio_az_e65h80.json`, `layout_results.json`, `green_patch.json`, `kernelabs_*.npz` | `labdev/fig_experiment.py`, `gonio_az.py`, `trace_abs.py`, `layout.py`, `green_patch.py` |
 
