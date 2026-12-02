@@ -138,7 +138,7 @@ print('Fig 1e total incident power by pass:', [round(r_[1], 3) for r_ in rows_e]
 
 # ------------------------------------------------------------------ Fig. 2 (where the light is mixed)
 fig2 = plt.figure(figsize=(FW, 6.7)); g = fig2.add_gridspec(3, 2, wspace=0.36, hspace=0.42)
-A, B, C, LG, D, E = [fig2.add_subplot(g[i, j]) for i in range(3) for j in range(2)]
+A, B, E, D, C, LG = [fig2.add_subplot(g[i, j]) for i in range(3) for j in range(2)]
 pr = []
 for nm, (c, BT, BR) in LIB.items():
     pT = BT.sum(1); w_ = W1 / W1.sum(); p = float(pT @ w_); var = float(((pT - p) ** 2) @ w_); pm = p - var / (1 - p)
@@ -163,16 +163,16 @@ for nm, mk, lab, dx in TEX:
     hz = [z for z in HI if z['structure'] == nm and z['R'] == 0.90]
     C.plot([z['n'] + dx for z in hz], [z['none'] for z in hz], mk, color='k', mfc='white', ms=4.2, mew=0.9)
     rows_d2 += [[z['structure'], z['n'], z['R'], z['p'], z['p_mix'], z['none'], z['exit_mix'], z['rand']] for z in HI if z['structure'] == nm]
-C.set_xlabel(r'Refractive index $n$ of the slab'); C.set_ylabel('Extraction efficiency'); C.set_ylim(0, 1); C.set_xlim(1.4, 3.6); FS.label(C, 'c')
+C.set_xlabel(r'Refractive index $n$ of the slab'); C.set_ylabel('Extraction efficiency'); C.set_ylim(0, 1); C.set_xlim(1.4, 3.6); FS.label(C, 'e')
 SV = json.load(open('data/scatter_volume.json')); rows_sv = []
 for g_, col in ((0.0, '#9fd8c0'), (0.5, '#5cc29b'), (0.8, '#1baf7a'), (0.9, '#0d7a53')):
     pts = sorted((r_['tau'], r_['Al']['eta']) for r_ in SV['slabs'] if r_['g'] == g_)
-    D.plot(*zip(*pts), 'o-', color=col, ms=3.4, lw=1.1, label=rf'$g$ = {g_:g}'); rows_sv += [[g_, t_, e_] for t_, e_ in pts]
+    D.plot(*zip(*pts), 'o-', color=col, ms=3.4, lw=1.1, label=f'{g_:g}'); rows_sv += [[g_, t_, e_] for t_, e_ in pts]
 RF = SV['refs']
 for val, ls, col, lab, below in ((RF['planar']['Al']['rand'], ':', '#2a78d6', 'Ideal transmissive mixing', False), (RF['planar']['Al']['mix'], '-', '#eb6834', 'Reflective mixing at the interface', False), (RF['planar']['Al']['eta'], '-', '#7d7c76', 'Planar, no mixing', False)):
     D.axhline(val, ls=ls, color=col, lw=1.0); D.text(4.3, val + 0.008, lab, fontsize=6.6, color=col, ha='right', va='bottom')
-D.set_xscale('log'); D.set_xlim(0.08, 4.8); D.set_ylim(0.33, 0.93); D.set_xticks([0.1, 0.25, 0.5, 1, 2, 4]); D.set_xticklabels(['0.1', '0.25', '0.5', '1', '2', '4']); D.minorticks_off()
-D.set_xlabel(r'Reduced optical thickness $\tau^*$'); D.set_ylabel(ETA + ' (Al, 550 nm)'); D.legend(fontsize=6.3, loc='upper center', ncol=4, columnspacing=0.7, handlelength=0.9, handletextpad=0.3, borderaxespad=0.35); FS.label(D, 'd')
+D.set_xscale('log'); D.set_xlim(0.08, 4.8); D.set_ylim(0.33, 0.99); D.set_xticks([0.1, 0.25, 0.5, 1, 2, 4]); D.set_xticklabels(['0.1', '0.25', '0.5', '1', '2', '4']); D.minorticks_off()
+D.set_xlabel(r'Reduced optical thickness $\tau^*$'); D.set_ylabel(ETA + ' (Al, 550 nm)'); D.legend(title=r'Asymmetry parameter $g_{\mathrm{HG}}$', title_fontsize=6.3, fontsize=6.3, loc='upper center', ncol=4, columnspacing=0.7, handlelength=0.9, handletextpad=0.3, borderaxespad=0.35); FS.label(D, 'd')
 hd = []; OFF = []
 for nm, (c, BT, BR) in LIB.items():
     e = EV[(nm, 'Al', 550.0)]; Nm = min(1 / max(1 - e['lam2'], 1e-9), 25); col, mk, _ = CLS[c]
@@ -190,17 +190,17 @@ E.axhline(0, color='k', lw=0.6); E.set_xscale('log'); E.set_xlim(1, 12); E.set_x
 for k_, (x_, v_, c_) in enumerate(sorted(OFF)):
     E.text(x_ * (0.93 if k_ % 2 else 1.07), 6.55, f'{v_:.0f}', fontsize=6.2, color=c_, va='center', ha='right' if k_ % 2 else 'left')
 E.set_ylim(-1.9, 7.2); E.set_xlabel('Angular mixing number ' + NMIX); E.set_ylabel('Predicted gain in ' + ETA + ' (pp)')
-E.legend(handles=[Line2D([], [], ls='none', marker='o', color='k', ms=4.6, label='Reflective mixing'), Line2D([], [], ls='none', marker='o', mfc='none', color='k', ms=4.6, mew=0.8, label='Fully randomized')], fontsize=6.4, loc='lower right', ncol=2, columnspacing=0.8, handletextpad=0.2, borderaxespad=0.25); FS.label(E, 'e')
+E.legend(handles=[Line2D([], [], ls='none', marker='o', color='k', ms=4.6, label='Reflective mixing'), Line2D([], [], ls='none', marker='o', mfc='none', color='k', ms=4.6, mew=0.8, label='Fully randomized')], fontsize=6.4, loc='lower right', ncol=2, columnspacing=0.8, handletextpad=0.2, borderaxespad=0.25); FS.label(E, 'c')
 LG.axis('off')
 LG.legend(handles=[Line2D([], [], color='#7d7c76', label='No mixing'), Line2D([], [], color='#eb6834', label='Complete mixing at the exit face'), Line2D([], [], color='#2a78d6', label='Complete mixing at the back\nreflector or in transmission'),
                    Line2D([], [], color='k', ls='-', label=r'$R$ = 0.90'), Line2D([], [], color='k', ls='--', label=r'$R$ = 0.98')] + [Line2D([], [], ls='none', marker=mk, color='k', mfc='white', ms=4.2, mew=0.9, label=lab + r' ($R$ = 0.90)') for _, mk, lab, _ in TEX],
-          loc='center left', bbox_to_anchor=(-0.12, 0.5), title='Curves and symbols in (c)', fontsize=6.6, alignment='left', labelspacing=0.4)
+          loc='center left', bbox_to_anchor=(-0.12, 0.5), title='Curves and symbols in (e)', fontsize=6.6, alignment='left', labelspacing=0.4)
 FS.save(fig2, f'{OUT}/fig2_complete_mixing'); plt.close(fig2)
 save_xlsx('fig2_complete_mixing', [('a_p_mix', ['structure', 'class', 'p', 'sigma_p', 'p_mix'], pr),
-                                   ('d_gain', ['structure', 'class', 'N_mix (capped 25)', 'eta_full', 'eta_complete_reciprocal_mixing', 'eta_fully_randomized', 'gain_mixing_pp', 'gain_fully_randomized_pp'], hd),
+                                   ('c_gain', ['structure', 'class', 'N_mix (capped 25)', 'eta_full', 'eta_complete_reciprocal_mixing', 'eta_fully_randomized', 'gain_mixing_pp', 'gain_fully_randomized_pp'], hd),
                                    ('d_HG_volume', ['g', 'tau_star', 'eta_Al_550'], rows_sv), ('b_placement', ['structure', 'class', 'p', 'p_mix', 'p - p_mix', 'eta_actual', 'eta_escape_surface_mixing', 'eta_device_side_mixing', 'eta_fully_randomized', 'device - escape surface (pp)'], rows_c),
-                                   ('c_slab', ['n', 'R', 'p', 'p_mix', 'eta_no_mixing', 'eta_exit_face_mixing', 'eta_back_reflector_mixing (= fully randomized)'], rows_d),
-                                   ('c_textured', ['exit face', 'n', 'R', 'p', 'p_mix', 'eta_no_mixing', 'eta_exit_face_mixing', 'eta_back_reflector_mixing (= fully randomized)'], rows_d2)])
+                                   ('e_slab', ['n', 'R', 'p', 'p_mix', 'eta_no_mixing', 'eta_exit_face_mixing', 'eta_back_reflector_mixing (= fully randomized)'], rows_d),
+                                   ('e_textured', ['exit face', 'n', 'R', 'p', 'p_mix', 'eta_no_mixing', 'eta_exit_face_mixing', 'eta_back_reflector_mixing (= fully randomized)'], rows_d2)])
 
 # ------------------------------------------------------------------ Fig. 3 (reduced model) and Fig. S2 (simpler models)
 rows = []
@@ -295,7 +295,7 @@ ax[1].set_xlabel('Normalized randomness parameter'); ax[1].set_ylabel(NMIX); FS.
 ax[2].set_xscale('log'); ax[2].set_xlim(1, 32); ax[2].set_ylim(-0.04, 1.08); ax[2].set_xticks([1, 2, 5, 10, 25]); ax[2].set_xticklabels(['1', '2', '5', '10', r'$\infty$']); ax[2].minorticks_off()
 ax[2].axhline(1, color='k', lw=0.6, ls=':'); ax[2].set_ylabel(r'Late-pass escape ratio $\xi$'); ax[2].set_xlabel('Angular mixing number ' + NMIX); FS.label(ax[2], 'c')
 l1 = lg.legend(handles=FS.handles(CLS), loc='upper left', bbox_to_anchor=(0.02, 1.04), title='Structures in (a), (c)', fontsize=6.6, alignment='left', labelspacing=0.3); lg.add_artist(l1)
-lg.legend(handles=RLEG + [Line2D([], [], color='#2a78d6', ls=':', lw=1.0, label='Hemispherical MLA'), Line2D([], [], color='#1baf7a', ls=':', lw=1.0, label=r'Scattering layer ($g$ = 0.8, $\tau^*$ = 1)')], loc='lower left', bbox_to_anchor=(0.02, -0.16), title='Randomization in (b)', fontsize=6.6, alignment='left', labelspacing=0.3)
+lg.legend(handles=RLEG + [Line2D([], [], color='#2a78d6', ls=':', lw=1.0, label='Hemispherical MLA'), Line2D([], [], color='#1baf7a', ls=':', lw=1.0, label=r'Scattering layer ($g_{\mathrm{HG}}$ = 0.8, $\tau^*$ = 1)')], loc='lower left', bbox_to_anchor=(0.02, -0.16), title='Randomization in (b)', fontsize=6.6, alignment='left', labelspacing=0.3)
 FS.save(fig, f'{OUT}/fig4_structure_map'); plt.close(fig)
 save_xlsx('fig4_structure_map', [('structures', ['structure', 'class', 'p_Lamb', 'lambda2_85', 'N_mix', 'p_inf', 'xi', 'eta_Al', 'eta_Ag', 'eta_LL15'], rows),
                                  ('contours', ['N_mix \\ p'] + list(pg), [[Ng[j]] + list(Z[j]) for j in range(30)])])

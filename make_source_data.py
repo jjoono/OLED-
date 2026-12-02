@@ -48,11 +48,11 @@ add('Fig1f_escape_per_pass', 'Fig. 1', 'f', 'Escape probability at pass k for fi
 # ---------------- Fig. 2
 f = D + 'fig2_complete_mixing.xlsx'
 add('Fig2a_p_mix', 'Fig. 2', 'a', 'Uniform-radiance escape p, its etendue-weighted s.d. sigma_p, and completely mixed escape p_mix = p - sigma_p^2/(1-p), all structures.', rows_of(f, 'a_p_mix'), f)
-add('Fig2e_gain', 'Fig. 2', 'e', 'Gain over the actual eta_sta predicted by complete reciprocal mixing and by the fully randomized model, vs N_mix (Al, 550 nm).', rows_of(f, 'd_gain'), f)
+add('Fig2c_gain', 'Fig. 2', 'c', 'Gain over the actual eta_sta predicted by complete reciprocal mixing and by the fully randomized model, vs N_mix (Al, 550 nm).', rows_of(f, 'c_gain'), f)
 add('Fig2d_HG_volume', 'Fig. 2', 'd', 'eta_sta of non-absorbing Henyey-Greenstein volumes under a planar exit face vs reduced optical thickness tau* (Al, 550 nm). Reference lines: planar 0.384, reflective mixing 0.488, ideal transmissive 0.798.', rows_of(f, 'd_HG_volume'), f)
 add('Fig2b_placement', 'Fig. 2', 'b', 'Complete reciprocal mixing at the escape surface versus at the device for all structures (Al, 550 nm); last column is the plotted difference.', rows_of(f, 'b_placement'), f)
-add('Fig2c_slab', 'Fig. 2', 'c', 'Slab of index n with an isotropic internal source, a planar exit face, and an angle-independent back reflectance R.', rows_of(f, 'c_slab'), f)
-add('Fig2c_textured', 'Fig. 2', 'c (symbols)', 'Slab with a textured exit face (hemispherical MLA, wavy rms slope 0.4 and 1.0), isotropic internal source, angle-independent back reflectance R; symbols use R = 0.90 and no mixing. Also Table S28.', rows_of(f, 'c_textured'), f)
+add('Fig2e_slab', 'Fig. 2', 'e', 'Slab of index n with an isotropic internal source, a planar exit face, and an angle-independent back reflectance R.', rows_of(f, 'e_slab'), f)
+add('Fig2e_textured', 'Fig. 2', 'e (symbols)', 'Slab with a textured exit face (hemispherical MLA, wavy rms slope 0.4 and 1.0), isotropic internal source, angle-independent back reflectance R; symbols use R = 0.90 and no mixing. Also Table S28.', rows_of(f, 'e_textured'), f)
 # ---------------- Fig. 3 (split one table into panels)
 f = D + 'fig3_reduced_model.xlsx'; C = rows_of(f, 'cases'); key = ['structure', 'class', 'device', 'lambda_nm', 'eta_full']
 for nm, fig, col, desc in (('FigS2a_fully_randomized', 'Fig. S2', 'eta_fully_randomized', 'fully randomized model'), ('FigS2b_angle_preserving', 'Fig. S2', 'eta_m0', 'angle-preserving limit (m = 0)'),

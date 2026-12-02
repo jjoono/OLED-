@@ -142,7 +142,7 @@ References of the main text are cited as "main ref. n".
 | low loss, 600 nm | 0.382 | 3.2 to 4.0 | -0.1 to 4.3 | +3.0 | +4.0 |
 | low loss, spectrally weighted | — | 1.8 to 2.2 | -0.1 to 2.2 | +2.0 (best random or wavy) | — |
 
-**Slab with a back reflector.** The slab of main-text Fig. 2(c) has an internal isotropic source and an angle-independent back reflectance $R$. Table S6 gives the results for textured exit faces.
+**Slab with a back reflector.** The slab of main-text Fig. 2(e) has an internal isotropic source and an angle-independent back reflectance $R$. Table S6 gives the results for textured exit faces.
 
 **Table S6.** Slab with a textured exit face and a back reflector (isotropic internal source, specular back reflectance $R$).
 

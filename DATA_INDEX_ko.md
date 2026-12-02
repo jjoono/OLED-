@@ -13,9 +13,9 @@
 | Fig. 1(e), (f) | 패스별 입사 각도 분포, 패스별 탈출 확률 | `Fig1e_pass_resolved`, `Fig1f_escape_per_pass` | 위와 같음 + `selectivity/data/devices.npz` | `selectivity/oe_figs.py` (`passes()`) |
 | Fig. 2(a) | $p_{\mathrm{mix}}$ 대 $p$ | `Fig2a_p_mix` | 구조 라이브러리(위) | `selectivity/oe_figs.py` |
 | Fig. 2(b) | 소자 혼합과 탈출면 혼합의 차이 | `Fig2b_placement` | `selectivity/data/placement.json` | `selectivity/placement.py` |
-| Fig. 2(c) | 굴절률별 슬랩, 텍스처 출사면 | `Fig2c_slab`, `Fig2c_textured` | `placement.json`(slab), `selectivity/data/highindex.json`, `multipass_reset/highindex/*.npz` | `selectivity/placement.py`, `multipass_reset/run_highindex.py`, `selectivity/highindex_slabs.py` |
+| Fig. 2(c) | 완전 혼합의 이득 대 $N_{\mathrm{mix}}$ | `Fig2c_gain` | 구조 라이브러리 | `selectivity/oe_figs.py`, `selectivity/reciprocal_limit.py` |
 | Fig. 2(d) | Henyey–Greenstein 부피 | `Fig2d_HG_volume` | `selectivity/data/scatter_volume.json` | `selectivity/scatter_volume.py` |
-| Fig. 2(e) | 완전 혼합의 이득 대 $N_{\mathrm{mix}}$ | `Fig2e_gain` | 구조 라이브러리 | `selectivity/oe_figs.py`, `selectivity/reciprocal_limit.py` |
+| Fig. 2(e) | 굴절률별 슬랩, 텍스처 출사면 | `Fig2e_slab`, `Fig2e_textured` | `placement.json`(slab), `selectivity/data/highindex.json`, `multipass_reset/highindex/*.npz` | `selectivity/placement.py`, `multipass_reset/run_highindex.py`, `selectivity/highindex_slabs.py` |
 | Fig. 3(a), (b) | 축약 모델 대 전체 급수(342개) | `Fig3a_reduced_reciprocal`, `Fig3b_error_points`, `Fig3b_error_bars`, `Fig3_all_columns` | 구조 라이브러리 | `selectivity/oe_figs.py`, `selectivity/mixing.py` |
 | Fig. 3(c) | 적용 범위, 사전 시험 | `Fig3c_applicability` | `selectivity/data/cutoff_modes.json`, `prospective_predictions.json`, `prospective_results.json`, `multipass_reset/prospective/*.npz`, `multipass_reset/blind/*.npz` | `selectivity/cutoff_modes.py`, `multipass_reset/prospective.py`, `selectivity/prospective_test.py` |
 | Fig. 4 | $(p, N_{\mathrm{mix}})$ 지도, 무작위화, $\xi$ | `Fig4a_structures`, `Fig4a_contours`, `Fig4b_randomness`, `Fig4c_xi` | 구조 라이브러리 | `selectivity/oe_figs.py` |
