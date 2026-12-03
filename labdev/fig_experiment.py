@@ -47,7 +47,7 @@ def sim(em, nm):
     """EQE and the ranges of the lab-defined profile and angular factor over the measurement geometries."""
     ks = [k for k in GZ[em] if k.startswith(nm + '|')]; S = [sm for k in ks for sm in GZ[em][k]['scans'].values()]
     eqe = float(np.mean([GZ[em][k]['EQE'] for k in ks])); prof = np.array([s['sym'] for s in S]); pe = np.array([s['PE'] for s in S])
-    return dict(EQE=eqe * 100, pmin=prof.min(0), pmax=prof.max(0), pmid=0.5 * (prof.min(0) + prof.max(0)), PE=(pe.min(), pe.max()),
+    return dict(EQE=eqe * 100, pmin=prof.min(0), pmax=prof.max(0), pmid=0.5 * (prof.min(0) + prof.max(0)), pmean=prof.mean(0), PEmean=float(pe.mean()), PE=(pe.min(), pe.max()),
                 front=(eqe * 100 / pe.max(), eqe * 100 / pe.min()))
 
 
@@ -77,9 +77,8 @@ FS.label(a, 'a', x=0.0, y=1.0)
 rows_b = []
 for axp, em, letter, title in ((ax_b, 'orange', 'b', 'Orange emitter'), (ax_c, 'green', 'c', 'Green emitter')):
     for nm in ('bare', 'hemisphere', 'freeform'):
-        s = SIM[em][nm]; axp.fill_between(A10, s['pmin'], s['pmax'], color=C[nm], alpha=0.25, lw=0)
-        axp.plot(A10, s['pmid'], '-', color=C[nm], lw=0.9)
-        rows_b += [[em, nm, 'sim_min', *s['pmin'].tolist()], [em, nm, 'sim_max', *s['pmax'].tolist()]]
+        s = SIM[em][nm]; axp.plot(A10, s['pmean'], '-', color=C[nm], lw=1.1)
+        rows_b += [[em, nm, 'sim_mean', *s['pmean'].tolist()], [em, nm, 'sim_min (not plotted)', *s['pmin'].tolist()], [em, nm, 'sim_max (not plotted)', *s['pmax'].tolist()]]
     if em == 'orange':
         PO = np.array(list(PROF_O.values())); mo, so = PO.mean(0), PO.std(0, ddof=1)
         axp.errorbar(A10, mo, yerr=so, fmt=MK[em], ms=3.4, color=C['hemisphere'], mec='white', mew=0.3, elinewidth=0.7, capsize=1.4, zorder=3)
@@ -109,14 +108,14 @@ def mean_sd(ax, x, v, em, col):
 d = ax_d; names = ['bare', 'freeform', 'hemisphere']; rng = np.random.default_rng(1); rows_d = []
 for i, nm in enumerate(names):
     for em, dx in (('orange', -0.2), ('green', 0.2)):
-        lo, hi = SIM[em][nm]['PE']; d.add_patch(Rectangle((i + dx - 0.14, lo), 0.28, max(hi - lo, 0.004), fc='#dcdcdc', ec='k', lw=0.7))
+        lo, hi = SIM[em][nm]['PE']; pm_ = SIM[em][nm]['PEmean']; d.plot([i + dx - 0.15, i + dx + 0.15], [pm_, pm_], color='k', lw=1.3, zorder=2)
         v = (PE_O if em == 'orange' else PE_G)[nm]                       # per device (orange) or per scan (green)
-        vs = v if (em == 'orange' or len(PEDEV_G[nm]) == 1) else PEDEV_G[nm]  # statistics as in Table S12: over devices, or over scans for a single device
+        vs = v if (em == 'orange' or len(PEDEV_G[nm]) == 1) else PEDEV_G[nm]  # statistics as in Table S2: over devices, or over scans for a single device
         m_, sd_ = mean_sd(d, i + dx, vs, em, C[nm])
-        rows_d.append([em, nm, lo, hi, P10[em][nm]['PE'] if nm != 'bare' else None, m_, sd_, len(vs)] + list(v))
+        rows_d.append([em, nm, pm_, lo, hi, P10[em][nm]['PE'] if nm != 'bare' else None, m_, sd_, len(vs)] + list(v))
 d.axhline(1, color='k', lw=0.6, ls=':'); d.set_xticks(range(3)); d.set_xticklabels(['Bare', 'Freeform\nMLA', 'Hemispherical\nMLA'], fontsize=7); d.set_xlim(-0.55, 2.55); d.tick_params(axis='x', which='both', top=False, length=0)
 d.set_ylim(0.55, 1.3); d.set_ylabel('Angular factor'); FS.label(d, 'd')
-sheets.append(('d_angular_factor', ['emitter', 'structure', 'sim3_min', 'sim3_max', 'sim10 (not plotted)', 'measured_mean', 'measured_sd', 'n', 'individual devices or scans...'], rows_d))
+sheets.append(('d_angular_factor', ['emitter', 'structure', 'sim3_mean', 'sim3_min (not plotted)', 'sim3_max (not plotted)', 'sim10 (not plotted)', 'measured_mean', 'measured_sd', 'n', 'individual devices or scans...'], rows_d))
 # (e) lens/bare ratios of on-axis (Lambertian-equivalent) and total EQE
 # Lens-glass loss (lens_loss_test.py): transmission 0.925 per crossing of the oil-coupled interface, fitted to the total EQE of the
 # orange hemispherical devices; the other three device groups are predictions.  f = EQE with loss / lossless EQE; pf = lossless / lossy angular factor.
@@ -145,7 +144,7 @@ plt.close(e.figure)
 # legend cell
 lg.axis('off')
 lg.legend(handles=[Patch(fc=C[k], ec='none', label=LAB[k]) for k in ('bare', 'hemisphere', 'freeform')] +
-                  [Patch(fc='#b9b9b9', ec='none', alpha=0.6, label='Model range, in (b), (c)'), Patch(fc='#dcdcdc', ec='k', lw=0.7, label='Model range, in (d)'),
+                  [Line2D([], [], color='#4d4d4d', lw=1.1, label='Ray tracing, in (b), (c)'), Line2D([], [], color='k', lw=1.3, label='Ray tracing, in (d)'),
                    Line2D([], [], ls='none', marker='o', ms=3.6, color='#4d4d4d', label='Measured, orange emitter (mean ± s.d.)'), Line2D([], [], ls='none', marker='^', ms=3.6, mfc='white', color='#4d4d4d', mew=0.9, label='Measured, green emitter (mean ± s.d.)')],
           loc='center left', bbox_to_anchor=(-0.06, 0.5), fontsize=6.6, labelspacing=0.32, handlelength=1.1)
 FS.save(fig, '../figures_oe/fig5_experiment'); plt.close(fig)
@@ -160,6 +159,6 @@ for em in ('orange', 'green'):
     for nm in ('bare', 'hemisphere', 'freeform'):
         s = SIM[em][nm]; M = (EQE_O if em == 'orange' else EQE_G)[nm]; P = (PE_O if em == 'orange' else PE_G)[nm]
         print(f"  {nm:10s} sim EQE {s['EQE']*ETA[em]:.1f} (unscaled {s['EQE']:.1f})  meas {np.mean(M):.1f} ± {np.std(M, ddof=1) if len(M) > 1 else 0:.1f}  ratio {np.mean(M)/(s['EQE']*ETA[em]):.2f} | "
-              f"PE sim {s['PE'][0]:.2f}-{s['PE'][1]:.2f} meas {min(P):.2f}-{max(P):.2f} | 10 mm EQE {P10[em][nm]['EQE']*100*ETA[em]:.1f} PE {P10[em][nm]['PE']:.2f}")
+              f"PE sim {s['PEmean']:.2f} ({s['PE'][0]:.2f}-{s['PE'][1]:.2f}) meas {min(P):.2f}-{max(P):.2f} | 10 mm EQE {P10[em][nm]['EQE']*100*ETA[em]:.1f} PE {P10[em][nm]['PE']:.2f}")
 for r in rows_e: print('  ', r[:3], 'lossless %.2f-%.2f' % (r[3], r[4]), 'with loss %.2f-%.2f' % (r[5], r[6]), 'meas %.2f ± %.2f (n = %d)' % (r[8], r[9], r[10]))
 print('loss factors (EQE, axial):', {k: (round(v[0], 3), round(v[0] * v[1], 3)) for k, v in LOSS.items()})
