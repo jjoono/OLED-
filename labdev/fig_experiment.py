@@ -3,7 +3,7 @@ Protocol: the cavity and the internal efficiency are fixed by the bare devices o
 predicted without further parameters. Simulated bands span the lattice orientation (0/30 deg), scan plane
 (0/45/90 deg), rotation axis (device plane, mid-substrate, lens surface) and photodiode size (5/10 mm); see gonio_az.py.
 Measured values (summary statistics only):
-  orange (Ir(dmppy-ph)2tmd, 260328 series): EQE at >= 3.4 V and angular factor per device, hemispherical profiles
+  orange (Ir(dmppy-ph)2tmd, 260328 series): EQE at 1000 cd/m2 and angular factor per device, hemispherical profiles
          (negative-angle side); S4D3 excluded (intensity maximum at -40 deg, single file, EQE above the optical ceiling).
   green (Ir(ppy)2acac, 251120 series): tilt-corrected profiles (tilt fitted to the +/- asymmetry over 5-30 deg),
          angular factor per trial with the lab definition (70-80 deg taken from the simulation where not measured;
@@ -22,7 +22,7 @@ C = {'bare': '#7d7c76', 'hemisphere': '#2a78d6', 'freeform': '#eb6834'}; INK2 = 
 MK = {'orange': 'o', 'green': '^'}
 A10 = np.arange(0, 90, 10)
 # ---------------- measured: orange emitter
-EQE_O = {'bare': [29.7, 27.7, 30.7, 31.4, 30.8], 'freeform': [22.9, 26.7, 23.7, 28.7], 'hemisphere': [22.9, 27.1, 22.5, 25.3, 24.1]}
+EQE_O = {'bare': [28.55, 26.30, 28.63, 28.76, 30.14], 'freeform': [17.47, 25.19, 22.87, 27.80], 'hemisphere': [21.40, 26.79, 22.22, 23.64, 23.90]}  # at 1000 cd/m2
 PE_O = {'bare': [1.01, 1.08, 0.95, 1.02, 0.97], 'freeform': [1.13, 0.99, 1.11, 1.03], 'hemisphere': [0.63, 0.69, 0.63, 0.71, 0.66]}
 PROF_O = {'S3D2': [1.00, 0.97, 0.86, 0.71, 0.49, 0.32, 0.28, 0.13, 0.08], 'S2D4': [1.00, 0.96, 0.84, 0.69, 0.52, 0.37, 0.27, 0.20, 0.13],
           'S1D4': [1.00, 0.97, 0.85, 0.65, 0.44, 0.29, 0.21, 0.17, 0.15], 'S4D2': [1.00, 0.95, 0.84, 0.69, 0.53, 0.42, 0.33, 0.22, 0.10],
@@ -33,7 +33,7 @@ PROF_G = {'bare': ([1.0, 0.980, 0.931, 0.854, 0.768, 0.679, 0.554, 0.339, 0.162]
           'freeform': ([1.0, 0.943, 0.844, 0.732, 0.609, 0.524, 0.463], [0, 0.010, 0.025, 0.045, 0.052, 0.035, 0.025])}
 PE_G = {'bare': [1.028, 1.030, 0.990, 1.005, 1.029, 1.020, 1.009], 'hemisphere': [0.685, 0.690, 0.700, 0.724, 0.729, 0.733],
         'freeform': [0.819, 0.830, 0.827, 0.820, 0.870, 0.875, 0.849, 0.899, 0.899, 0.902, 0.893, 0.888]}
-FRONT_G = {'bare': [22.38, 21.90], 'hemisphere': [26.89], 'freeform': [21.09, 22.40, 22.70]}          # per device
+FRONT_G = {'bare': [20.82, 20.54], 'hemisphere': [25.33], 'freeform': [19.21, 21.08, 21.49]}          # per device
 PEDEV_G = {'bare': [1.013, 1.019], 'hemisphere': [0.710], 'freeform': [0.824, 0.878, 0.894]}           # device means
 EQE_G = {k: [f * p for f, p in zip(FRONT_G[k], PEDEV_G[k])] for k in FRONT_G}
 FRONT_O = {k: [e / p for e, p in zip(EQE_O[k], PE_O[k])] for k in EQE_O}
