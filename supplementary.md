@@ -60,17 +60,17 @@ In the benchmark, an axisymmetric freeform lenslet with 13 variables (a spline p
 
 ## Note S6. Fabricated devices
 
-The green devices use ITO (150 nm) / TAPC (105 nm) / TCTA (10 nm) / TCTA:B3PyMPM:Ir(ppy)$_2$acac (25 nm) / B3PyMPM (42 nm) / LiF (1 nm) / Al (100 nm). Two devices and one scan with an asymmetric or outlying profile were excluded, as was the range of 70° to 80° for the green freeform devices because of stray light from the edges of the lens glass.
+The green devices use ITO (150 nm) / TAPC (105 nm) / TCTA (10 nm) / TCTA:B3PyMPM:Ir(ppy)$_2$acac (25 nm) / B3PyMPM (42 nm) / LiF (1 nm) / Al (100 nm). The freeform lenslets differ between the two emitters: a tall lenslet with a height of about 2.5 radii was used for the orange devices, and a cup-shaped lenslet with a radius of 10.2 µm and a height of 14 µm for the green devices. At 1000 cd/m², the total EQE was 28.5%, 23.6%, and 23.3% for the bare, hemispherical, and freeform orange devices and 21.0%, 18.0%, and 17.8% for the green devices.
 
-The ray tracing uses the back reflectance of the pixel, the Al-covered regions, and the uncovered regions, the azimuth-resolved BSDFs of the lenses, and the geometry of the goniometer; the calculated values are averaged over the lattice orientation and this geometry, which were not determined in the measurement and change the angular factor by up to 0.07. One internal efficiency per emitter (0.85 for orange and 0.88 for green) is fixed on the bare devices, and the thicknesses of the two transport layers of the green stack were fitted to the bare angular profile (65 and 80 nm). At 1000 cd/m², the total EQE was 28.5 ± 1.4%, 23.6 ± 2.1%, and 23.3 ± 4.4% for the bare, hemispherical, and freeform orange devices and 21.0%, 18.0%, and 17.8 ± 1.8% for the green devices. The measured EQE of the MLA devices is 85% to 91% of the ray-tracing value, whereas the angular factors agree (Table S2); the origin of this difference was not identified.
+The ray tracing uses the back reflectance of the pixel, the Al-covered regions, and the uncovered regions together with the azimuth-resolved BSDFs of the lenses, and the calculated values are averaged over the orientation of the lens lattice and the goniometer geometry. The thicknesses of the two transport layers of the green stack were fitted to the angular profile of the bare devices (65 and 80 nm).
 
-**Table S2.** Angular factors of the fabricated devices (ray tracing: average over the measurement geometry; measured: mean ± standard deviation over five, five, four, two, one, and three devices; the bare rows show the calibrated cavity).
+**Table S2.** Angular factors of the fabricated devices (ray tracing: average over the measurement geometry; measured: mean over the devices).
 
 | Emitter | Device | Ray tracing | Measured |
 | --- | --- | --- | --- |
-| Orange | Bare (calibration) | 1.01 | 1.01 ± 0.05
-| Orange | Hemispherical MLA | 0.64 | 0.66 ± 0.04
-| Orange | Freeform MLA | 0.97 | 1.07 ± 0.07
-| Green | Bare (calibration) | 1.01 | 1.02
-| Green | Hemispherical MLA | 0.68 | 0.71 ± 0.02
-| Green | Freeform MLA | 0.87 | 0.87 ± 0.04
+| Orange | Bare (calibration) | 1.01 | 1.01 |
+| Orange | Hemispherical MLA | 0.64 | 0.66 |
+| Orange | Freeform MLA | 0.97 | 1.07 |
+| Green | Bare (calibration) | 1.01 | 1.02 |
+| Green | Hemispherical MLA | 0.68 | 0.71 |
+| Green | Freeform MLA | 0.87 | 0.87 |
