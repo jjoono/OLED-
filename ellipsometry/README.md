@@ -131,3 +131,11 @@ B3 / Bphen and Cs2CO3-doped films (`scripts/b3_bphen_261201/`, see
 [README_261201_b3_bphen.md](README_261201_b3_bphen.md)): of the four undoped
 sheets, `B3_1` and `Bphen_2` are B3 (uniaxial, s = 0.63, 257 nm band), `Bphen_1`
 and `Bphen_3` are Bphen (isotropic, 276 nm band); all ~50 nm.
+
+## Session 2026-12-03 set
+
+Eight films and a bare wafer (`scripts/sj_261203/`, see
+[README_261203_sj.md](README_261203_sj.md)): the bare Si shows a +0.43° angle
+offset that is applied to all; TAPC / TcTa / B3PYMPM 35–37 nm (uniaxial, s =
+0.92 / 0.83 / 0.63), Cs2CO3 37 nm, LiF 97 / 94 nm (n = 1.35), ZnS 81 / 80 nm,
+graded and absorbing in the visible.
