@@ -51,4 +51,5 @@ indices of the thin films are 0.03–0.10 higher (table below).
   real uncertainty; the offset alone moves them by 1.5–3 nm.
 
 Outputs (not committed): `sj_fits.json`, `nk_<film>.csv` (n_o, k_o, n_e, k_e;
-for ZnS the depth-mean index), `sj_nk.png`, `sj_fit.png`.
+for ZnS the depth-mean index), `sj_nk.png`, `sj_fit.png`, and from
+`sj_xlsx.py` one worksheet with every film (`sj_nk_summary.xlsx`).
