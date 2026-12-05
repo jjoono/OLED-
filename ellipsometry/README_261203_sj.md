@@ -53,3 +53,32 @@ indices of the thin films are 0.03–0.10 higher (table below).
 Outputs (not committed): `sj_fits.json`, `nk_<film>.csv` (n_o, k_o, n_e, k_e;
 for ZnS the depth-mean index), `sj_nk.png`, `sj_fit.png`, and from
 `sj_xlsx.py` one worksheet with every film (`sj_nk_summary.xlsx`).
+
+## Against a CompleteEASE fit of the same files (`sj_compare.py`)
+
+A CompleteEASE result (n,k table at 1 nm, thickness, roughness, oxide 2.6 nm;
+path in `SJ_CE_TSV`) was put into the same stack and scored on the data.
+
+| film | CE: d, n(550), k(550), MSE | this fit: d, n(550), k(550), MSE | CE n,k scored here, 210–1000 nm |
+|---|---|---|---|
+| TAPC | 36.2, 1.725, 0.001, 12.1 | 37.5, 1.663, 0, 2.8 | 11.7 |
+| TcTa | 35.1, 1.846, 0, 14.6 | 37.0, 1.782, 0, 3.6 | 13.6 |
+| B3PYMPM | 36.8, 1.750 / 1.485, 0, 4.8 | 34.7, 1.800 / 1.553, 0, 4.5 | 24.5 |
+| Cs2CO3 | 40.5, 1.374, 0.031, 10.8 | 36.7, 1.432, 0, 7.3 | 21.2 |
+| LiF 1 / 2 | 96.4 / 94.0, 1.338, 0.021, 8.2 | 96.8 / 94.4, 1.348, 0, 7.1 / 6.5 | 52 / 55 |
+| ZnS 1 / 2 | 88.8 / 88.5 (+2.8 / 3.4 rough), 2.343, 0.126, 3.9 | 80.9 / 80.3 (+2.5 / 3.0), 2.478, 0.061, 2.1 / 1.9 | 35 / 38 (4.4 with a 6 % grading) |
+
+- TAPC, TcTa: the CE result is reproduced (MSE 11.7 / 13.6 against its 12.1 /
+  14.6) and equals this fit **without** the angle offset and without
+  anisotropy (1.735, 35.6 nm; 1.857, 34.5 nm). The difference is those two.
+- Cs2CO3, LiF: the CE fit has k = 0.02–0.03 through the visible and NIR where
+  these films are transparent, and for LiF an index that rises with wavelength
+  above 450 nm. Here k is zero there and the misfit goes to the angle offset
+  (and for LiF to a weak anisotropy).
+- B3PYMPM: same picture in both (in-plane > out-of-plane by 0.25–0.27); the
+  CE out-of-plane k is negative between 284 and 326 nm (down to −0.41).
+- ZnS: both absorb in the visible; CE has twice the k and an index that turns
+  upward beyond 760 nm, with 8 nm more thickness.
+- For B3PYMPM, Cs2CO3, LiF and ZnS the tabulated n,k do not reproduce the CE
+  MSE in the plain stack: that fit used something not in the table (grading,
+  angle offset, a different range or oxide).
