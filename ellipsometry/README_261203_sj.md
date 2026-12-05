@@ -82,3 +82,35 @@ path in `SJ_CE_TSV`) was put into the same stack and scored on the data.
 - For B3PYMPM, Cs2CO3, LiF and ZnS the tabulated n,k do not reproduce the CE
   MSE in the plain stack: that fit used something not in the table (grading,
   angle offset, a different range or oxide).
+
+## The bare wafer is not a reliable reference: substrate varied
+
+Reported from the lab: the bare Si of this set is in poor condition, so what
+it gives (oxide 2.8–3.1 nm, the +0.43° offset) cannot simply be carried to the
+films, and whatever is wrong with the substrate ends up in the film
+parameters. All films refitted with the oxide imposed at 1.5 / 2.6 / 4.0 nm
+and the offset at 0 / +0.43° (`SJ_OX`, `SJ_OFFSET`):
+
+| film | d (nm), range | n(550), offset 0 → +0.43° | what does not move |
+|---|---|---|---|
+| TAPC | 34.5–38.8 | 1.737 → 1.663 | k; anisotropy only with the offset (s 1.01 → 0.93) |
+| TcTa | 34.6–38.4 | 1.840 → 1.783 | uniaxial, s 0.83–0.90 |
+| B3PYMPM | 32.2–36.0 | 1.864 → 1.800 | uniaxial, s 0.62–0.68 (isotropic: MSE 28–36) |
+| Cs2CO3 | 32.9–37.6 | 1.521–1.541 → 1.418–1.447 | — (least determined film) |
+| LiF 1 / 2 | 93.5–98.1 / 91.1–95.7 | 1.363 → 1.348 | n within ±0.01 |
+| ZnS 1 / 2 | 79.7–85.2 / 79.1–84.5 | 2.422 → 2.478, k 0.084 → 0.062 | grading g = 0.12–0.14, visible absorption |
+
+- The oxide trades almost 1:1 against the film thickness (+1 nm oxide, about
+  −1 nm film) and leaves the index alone; the offset moves the index.
+- So: thicknesses of the ~35 nm films ±2 nm, their n(550) ±0.03–0.05 (Cs2CO3
+  ±0.06); LiF and ZnS are thick enough to be much less affected.
+- Substrate-independent findings: B3PYMPM strongly uniaxial, TcTa weakly, ZnS
+  graded and absorbing, band positions.
+
+**ZnS grading.** Not assumed; it is what these two pieces ask for: homogeneous
+MSE 28–32, + roughness 12–15, + grading 1.9–2.9, with g = 0.12–0.14 under all
+six substrate assumptions. The 261125 ZnS films were different: grading there
+was a small refinement (g = 0.03, MSE 10.8 → 7.5), n(550) = 2.36 with k = 0,
+against 2.42–2.48 with k = 0.06–0.08 here. A graded profile is one description
+of a film that is not uniform in depth (a denser, or more absorbing, bottom);
+ellipsometry does not tell which.

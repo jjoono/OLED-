@@ -1,7 +1,8 @@
 """Films of the 261203 set on Si:   air / film d / native oxide (NTVE_JAW) / Si (SI_JAW),   210-1000 nm.
 
 Bare Si  native-oxide thickness and one angle-of-incidence offset common to the three angles; both are then
-         held for every film (SJ_OFFSET=0 switches the offset off: the sensitivity run).
+         held for every film.  SJ_OFFSET / SJ_OX impose an offset (deg) / an oxide thickness (nm) instead: the
+         bare wafer of this set is in poor condition, so the substrate is varied to see what the films absorb.
 Stage A  transparent range (TRANSP nm - 1000 nm), Cauchy index, every thickness of a wide grid imposed in turn:
          which thicknesses do the three angles allow on their own?
 Stage C  Kramers-Kronig-consistent dispersion (Gaussians on a fixed grid from E_MIN to 6.2 eV, UV pole, eps_inf):
@@ -59,6 +60,8 @@ def bare():
     out = dict(no_offset=dict(d_ox=float(r0.x[0]), mse=float(P.mse_ncs(r0.fun, 1))), with_offset=dict(d_ox=float(r1.x[0]), offset=float(r1.x[1]), offset_ci=float(ci[1]), mse=float(P.mse_ncs(r1.fun, 2))))
     if OFFSET_ENV is not None and float(OFFSET_ENV) == 0: out.update(d_ox=out['no_offset']['d_ox'], offset=0.0)
     else: out.update(d_ox=out['with_offset']['d_ox'], offset=out['with_offset']['offset'])
+    if OFFSET_ENV is not None: out['offset'] = float(OFFSET_ENV)            # any imposed offset
+    if _os.environ.get('SJ_OX'): out['d_ox'] = float(_os.environ['SJ_OX'])   # imposed oxide: the bare wafer is not trusted
     return out
 
 
