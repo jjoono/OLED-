@@ -20,6 +20,7 @@
 | Fig. 3(c) | 축약 모델의 한계(라이브러리, 추가 곡면·면 구조, 가약 구조) | `Fig3c_applicability` | `selectivity/data/cutoff_modes.json`, `prospective_predictions.json`, `prospective_results.json`, `multipass_reset/prospective/*.npz`, `multipass_reset/blind/*.npz` | `selectivity/cutoff_modes.py`, `multipass_reset/prospective.py`, `selectivity/prospective_test.py` |
 | Fig. 4 | $(p, N_{\mathrm{mix}})$ 지도, 무작위화, $\xi$ | `Fig4a_structures`, `Fig4a_contours`, `Fig4b_randomness`, `Fig4c_xi` | 구조 라이브러리 | `selectivity/oe_figs.py` |
 | Fig. 5(b)–(d) | 제작 소자와 소자 배치 광선추적 | `Fig5bc_profiles`, `Fig5d_angular_factor` | `labdev/gonio_az_orange.json`, `gonio_az_e65h80.json`, `layout_results.json`, `green_patch.json`, `kernelabs_*.npz` | `labdev/fig_experiment.py`, `gonio_az.py`, `trace_abs.py`, `layout.py`, `green_patch.py` |
+| Fig. 6 | 손실 예산, 왕복 손실 의존성, 수동 구조의 상한 | `Fig6a_loss_budget`, `Fig6b_eta_vs_loss`, `Fig6c_upper_bounds` | 구조 라이브러리, `selectivity/data/devices.npz` | `selectivity/fig6_limits.py` |
 
 ## 본문 표
 

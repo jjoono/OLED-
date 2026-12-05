@@ -22,6 +22,7 @@ FIGFILES = {
     '3': 'figures/fig3_reduced_model.pdf',
     '4': 'figures/fig4_structure_map.pdf',
     '5': 'figures/fig5_experiment.pdf',
+    '6': 'figures/fig6_design_limits.pdf',
     'S1': 'figures/figS11_device_inputs.pdf',
 }
 # source of every figure PDF (copied into oe_submission/figures/ on each run)

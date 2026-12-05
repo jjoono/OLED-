@@ -32,6 +32,7 @@ const FIGS = {
   '3': 'figures_oe/fig3_reduced_model.png',
   '4': 'figures_oe/fig4_structure_map.png',
   '5': 'figures_oe/fig5_experiment.png',
+  '6': 'figures_oe/fig6_design_limits.png',
   'S1': 'figures_oe/figS11_device_inputs.png',
 };
 

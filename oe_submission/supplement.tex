@@ -22,6 +22,8 @@ References of the main text are cited as ``main ref. n''.
 
 \textbf{Complete mixing at the escape interface.} With main-text Eq.~(\ref{eq:5}), Eq.~(\ref{eq:3}) requires $q \propto g\,(1-B_T)$, which gives $p_{\mathrm{mix}} = (p - \langle B_T^2\rangle)/(1-p) = p - \sigma_p^2/(1-p)$, where $\langle\cdot\rangle$ is the mean over $g(\theta)$. For $m = 1$, the light returned at each pass is incident again with the distribution $u = q\,R_{\mathrm{LED}}$, and the resulting geometric series is Eq.~(\ref{eq:7}). Equation~(\ref{eq:7}) is not an upper bound, because other reciprocal reflection matrices with the same $B_T(\theta)$ exist, and two wavy surfaces exceed $\eta_{\mathrm{mix}}$ by up to 0.4 pp.
 
+\textbf{Second pass.} For uniform-radiance input and an angle-independent reflectance, the second-pass escape probability of all 38 structures agrees with $p_{\mathrm{mix}}$ to within 0.001. For the distribution launched by an actual cavity the two are not exactly equal; for the hemispherical MLA they are $0.93p$ and $p_{\mathrm{mix}} = 0.90p$.
+
 \textbf{Numerical checks.} The ray noise, the geometric realization, the supercell size, the bin width, and a symmetrization of the traced matrices change $\eta_{\mathrm{sta}}$ by at most 0.34 pp. A separate treatment of the two polarizations changes the gain from complete mixing by at most 0.4 pp.
 
 \section*{Note S2. Devices and structures}
@@ -62,6 +64,8 @@ The 21 additional structures (spherical caps, bumps, ring waves, cones, pyramids
 \section*{Note S5. Étendue bound and freeform benchmark}
 
 In one pass, a passive structure can transmit at most the power obtained when the étendue of the escape cone is filled with the brightest internal radiance first (main ref. 32), which gives 0.439 for uniform radiance and 0.540 for the first-pass radiance of the Al device at 550 nm.
+
+\textbf{Upper bounds.} The bounds of main-text Fig. 6(c) were obtained by numerical optimization of $B_T(\theta)$ under the conditions $0 \le B_T(\theta) \le 1$ and $\sum_\theta g\,B_T \le 1/n^2$. For a face that mixes its returned light itself, main-text Eq.~(\ref{eq:7}) was maximized; for separate transmissive mixing, the same series with the returned light distributed in proportion to $g$. The round-trip loss was varied by multiplying $1-R_{\mathrm{LED}}(\theta)$ of the Al stack by a common factor. For the Al stack, the first-pass escape probabilities of the optimal faces are 0.48 and 0.54.
 
 In the benchmark, an axisymmetric freeform lenslet with 13 variables (a spline profile, the height, and the thicknesses of the two transport layers) was compared with a hemispherical lenslet with 3 variables, using LightTools ray tracing validated against fabricated devices (main refs. 8 and 9). The best freeform design exceeded the best hemisphere by a factor of 1.013 in total EQE (1.005 to 1.013 in four independent searches).
 

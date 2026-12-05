@@ -53,6 +53,11 @@ add('Fig2d_HG_volume', 'Fig. 2', 'd', 'eta_sta of non-absorbing Henyey-Greenstei
 add('Fig2b_placement', 'Fig. 2', 'b', 'Complete reciprocal mixing at the escape surface versus at the device for all structures (Al, 550 nm); last column is the plotted difference.', rows_of(f, 'b_placement'), f)
 add('Fig2e_slab', 'Fig. 2', 'e', 'Slab of index n with an isotropic internal source, a planar exit face, and an angle-independent back reflectance R.', rows_of(f, 'e_slab'), f)
 add('Fig2e_textured', 'Fig. 2', 'e (symbols)', 'Slab with a textured exit face (hemispherical MLA, wavy rms slope 0.4 and 1.0), isotropic internal source, angle-independent back reflectance R; symbols use R = 0.90 and no mixing. Also Table S28.', rows_of(f, 'e_textured'), f)
+# ---------------- Fig. 6
+f6 = D + 'fig6_design_limits.xlsx'
+add('Fig6a_loss_budget', 'Fig. 6', 'a', 'Division of the light in the substrate into the extracted share and three loss contributions (Al device, 550 nm), in percent.', rows_of(f6, 'a_loss_budget'), f6)
+add('Fig6b_eta_vs_loss', 'Fig. 6', 'b', 'eta_sta against the round-trip loss (loss of the Al stack scaled by a common factor).', rows_of(f6, 'b_eta_vs_loss'), f6)
+add('Fig6c_upper_bounds', 'Fig. 6', 'c', 'Upper bounds of eta_sta under p <= 1/n^2 and the hemispherical MLA, against the round-trip loss.', rows_of(f6, 'c_upper_bounds'), f6)
 # ---------------- Fig. 3 (split one table into panels)
 f = D + 'fig3_reduced_model.xlsx'; C = rows_of(f, 'cases'); key = ['structure', 'class', 'device', 'lambda_nm', 'eta_full']
 for nm, fig, col, desc in (('FigS2a_fully_randomized', 'Fig. S2', 'eta_fully_randomized', 'fully randomized model'), ('FigS2b_angle_preserving', 'Fig. S2', 'eta_m0', 'angle-preserving limit (m = 0)'),
