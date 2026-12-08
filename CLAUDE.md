@@ -11,7 +11,10 @@
   "complete reflective mixing". Reciprocity is stated as the consequence (q ∝ g(1 − B_T)),
   not as part of the name.
 - The place of mixing is given by a phrase, not a coined adjective:
-  "mixing at the escape interface", "mixing in a volume".
+  "mixing at the escape interface", "mixing in the scattering layer".
+  Do not use "mixing in a volume", "transmissive mixing", or "mixing in transmission"
+  (decided 2026-12-08). The scattering layer is introduced once as a layer between the
+  device and the escape interface in which the light is scattered while passing through.
 - Do not abbreviate "fully randomized" as "FR". Write "fully randomized model",
   "fully randomized light" in full (decided 2026-12-08). Figure labels that still say
   "FR model" (Fig. 1(f), Fig. 2(c)) need the same change when the figures are redrawn.
