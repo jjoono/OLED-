@@ -12,6 +12,9 @@
   not as part of the name.
 - The place of mixing is given by a phrase, not a coined adjective:
   "mixing at the escape interface", "mixing in a volume".
+- Do not abbreviate "fully randomized" as "FR". Write "fully randomized model",
+  "fully randomized light" in full (decided 2026-12-08). Figure labels that still say
+  "FR model" (Fig. 1(f), Fig. 2(c)) need the same change when the figures are redrawn.
 
 ## Working mode
 
