@@ -26,6 +26,13 @@
   "fully randomized light" in full (decided 2026-12-08). Figure labels that still say
   "FR model" (Fig. 1(f), Fig. 2(c)) need the same change when the figures are redrawn.
 
+## Scope (decided by the author, 2026-12-08)
+
+- Mixing at the device (the device reflection matrix D, p_D, the third row of the table of
+  mixing positions) stays in the main text, not in the Supplement. Because a real OLED
+  electrode is close to specular, it is presented as a reference case, and it must not read
+  as internal light extraction: the analysis covers only light already in the substrate.
+
 ## Working mode
 
 - The author writes the text; edits are limited to grammar and to factual agreement with the
