@@ -15,6 +15,13 @@
   Do not use "mixing in a volume", "transmissive mixing", or "mixing in transmission"
   (decided 2026-12-08). The scattering layer is introduced once as a layer between the
   device and the escape interface in which the light is scattered while passing through.
+- The idealized reference for mixing in a layer is called the "ideal mixing layer"
+  (decided 2026-12-08). It is defined once: lossless, returns no light, and turns the
+  transmitted light into uniform radiance; it is a reference for what a scattering layer
+  can reach, not a realizable structure. Do not use "ideal transmissive mixing",
+  "lossless volume", or "separate volume mixing".
+- Do not use "rank-one" in the main text. Say what it means: the reflected distribution
+  does not depend on the incident angle (complete mixing).
 - Do not abbreviate "fully randomized" as "FR". Write "fully randomized model",
   "fully randomized light" in full (decided 2026-12-08). Figure labels that still say
   "FR model" (Fig. 1(f), Fig. 2(c)) need the same change when the figures are redrawn.
