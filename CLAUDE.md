@@ -1,0 +1,19 @@
+# OE manuscript: decisions to keep
+
+## Terminology (decided by the author, 2026-12-08)
+
+- "randomize" and "mixing": the introduction introduces "randomize" once and links it to "mixing"
+  (e.g., "randomize, hereafter mixing"); from there on the text uses "mixing" only.
+  The symbols N_mix and p_mix keep their names.
+- The case in which the light reflected by the structure has an angular distribution independent
+  of the incident angle, M(θi, θr) = q(θr), is called "complete mixing" and nothing else.
+  Do not use "rank-one reciprocal mixing", "complete reciprocal mixing", or
+  "complete reflective mixing". Reciprocity is stated as the consequence (q ∝ g(1 − B_T)),
+  not as part of the name.
+- The place of mixing is given by a phrase, not a coined adjective:
+  "mixing at the escape interface", "mixing in a volume".
+
+## Working mode
+
+- The author writes the text; edits are limited to grammar and to factual agreement with the
+  results. Keep the author's wording and sentence structure when proofreading.
