@@ -33,6 +33,17 @@
   electrode is close to specular, it is presented as a reference case, and it must not read
   as internal light extraction: the analysis covers only light already in the substrate.
 
+## Data provenance (decided by the author, 2026-12-10)
+
+- The author recomputes all results with their own tools and replaces the data behind the
+  figures: cavity quantities (P_sub, R_LED, A') with custom MATLAB codes (CPS model and
+  transfer-matrix method), BSDFs with LightTools (at least 5,000,000 rays per incident angle).
+  The Methods section describes these tools.
+- Until the replacement is done, the figures and numbers in the repository still come from the
+  Python codes in selectivity/ and labdev/ (written with AI assistance). Do not describe them
+  as MATLAB/LightTools results, and re-check every number in the text against the new data
+  once it arrives.
+
 ## Working mode
 
 - The author writes the text; edits are limited to grammar and to factual agreement with the
