@@ -22,6 +22,8 @@
   "lossless volume", or "separate volume mixing".
 - Do not use "rank-one" in the main text. Say what it means: the reflected distribution
   does not depend on the incident angle (complete mixing).
+- Do not use λ_eff in the main text (decided 2026-12-12). It is defined and used only in
+  Supplement S3; the main text refers to it as "(Sec. S3)".
 - Do not abbreviate "fully randomized" as "FR". Write "fully randomized model",
   "fully randomized light" in full (decided 2026-12-08). Figure labels that still say
   "FR model" (Fig. 1(f), Fig. 2(c)) need the same change when the figures are redrawn.
