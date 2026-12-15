@@ -139,3 +139,9 @@ Eight films and a bare wafer (`scripts/sj_261203/`, see
 offset that is applied to all; TAPC / TcTa / B3PYMPM 35–37 nm (uniaxial, s =
 0.92 / 0.83 / 0.63), Cs2CO3 37 nm, LiF 97 / 94 nm (n = 1.35), ZnS 81 / 80 nm,
 graded and absorbing in the visible.
+
+## Session 2026-12-15
+
+Fifteen ZrO2 films on Si (`scripts/zro2_261215/`, see
+[README_261215_zro2.md](README_261215_zro2.md)): 59–67 nm plus a 6–10 nm
+roughness layer, n(550) = 2.121 ± 0.005, one Gen-Osc .mod per film.
