@@ -64,3 +64,29 @@ the dense-basis fit by ≤ 0.004 in n and k.
 Outputs (not committed): `zro2_fits.json`, `mod_zro2/*.mod`,
 `mod_zro2/mod_check.json`, `nk_ZrO2_<film>.csv`, `zro2_summary.csv`,
 `zro2_nk.png`, `zro2_fit.png`.
+
+## Is the roughness layer thickness non-uniformity inside the beam? (`zr_nonuni.py`)
+
+The pieces are 5 × 5 mm and their edge and centre differ in thickness; at 75°
+the beam footprint is of the size of the piece. A thickness spread inside the
+beam adds intensities, so it depolarizes (N² + C² + S² < 1) where the response
+depends steeply on thickness; a roughness layer adds fields and does not. The
+films were refitted against N, C, S × √(1 − measured depolarization):
+
+| model | MSE, range over the 15 films |
+|---|---|
+| roughness layer only | 7.5–20.1 |
+| thickness spread only | 17.0–36.0 |
+| both | 6.0–14.2 |
+
+- The spread cannot stand in for the roughness layer (MSE 2–2.5× worse), and
+  with both in the model the roughness layer does not move (9.8 → 9.6 nm,
+  6.6 → 6.6 nm): the two are told apart.
+- The spread is real as well: 1.8–3.6 % of the thickness (1 σ; 1.1–2.3 nm),
+  it reproduces the measured depolarization (correlation 0.81–0.97 over all
+  wavelengths and angles; below 350 nm 3.2 % measured against 2.6 % for 1_1,
+  0.0 against 0.3 % for 1_3) and it is what was left over at 75° and in the UV.
+- Thickness and index barely change (d within 0.4 nm, n(550) lower by
+  0.002–0.008).
+- The .mod files hold the roughness-only model; in CompleteEASE the spread is
+  "Thickness Non-uniformity" with "Include Depolarization Data" on.
