@@ -17,8 +17,9 @@ def main():
     for name in L.FILMS:
         r = R[(name, PICK[name])]; N = F.nk_of(r, wl); v = r['struct']; s = v.get('s', 1.0); g = v.get('g', 0.0); Ne = np.sqrt(1 + s * (N**2 - 1) + 0j)
         note = 'uniaxial s = %.2f' % s if s != 1 else ('graded g = %+.2f (mean index given), roughness %.1f nm' % (g, v['d_r']) if g else 'isotropic')
-        np.savetxt(W + 'nk_%s.csv' % name.replace(' ', '_'), np.c_[wl, N.real, N.imag, Ne.real, Ne.imag], delimiter=',', fmt='%.5f',
-                   header='%s, d = %.1f nm, %s, MSE %.2f, angle offset %+.2f deg, oxide %.2f nm\nwavelength_nm,n_o,k_o,n_e,k_e' % (name, v['d'], note, r['mse'], geo[1], geo[0]))
+        Ni = np.sqrt((2 * N**2 + Ne**2) / 3); Ni = np.where(Ni.imag < 0, -Ni, Ni)          # isotropic equivalent: eps_iso = (2 eps_o + eps_e) / 3
+        np.savetxt(W + 'nk_%s.csv' % name.replace(' ', '_'), np.c_[wl, N.real, N.imag, Ne.real, Ne.imag, Ni.real, Ni.imag], delimiter=',', fmt='%.5f',
+                   header='%s, d = %.1f nm, %s, MSE %.2f, angle offset %+.2f deg, oxide %.2f nm\nwavelength_nm,n_o,k_o,n_e,k_e,n_iso,k_iso' % (name, v['d'], note, r['mse'], geo[1], geo[0]))
         j = [i for i, gq in enumerate(groups) if name in gq][0]; lab = '%s %.1f nm' % (name, v['d']) + (', s %.2f' % s if s != 1 else '')
         ax[0, j].plot(wl, N.real, color=col[name], label=lab); ax[1, j].plot(wl, N.imag, color=col[name], label=lab)
         if s != 1: ax[0, j].plot(wl, Ne.real, '--', color=col[name]); ax[1, j].plot(wl, Ne.imag, '--', color=col[name])

@@ -50,7 +50,8 @@ indices of the thin films are 0.03–0.10 higher (table below).
   (three angles, no interference fringe): the ± of the fit (0.1 nm) is not the
   real uncertainty; the offset alone moves them by 1.5–3 nm.
 
-Outputs (not committed): `sj_fits.json`, `nk_<film>.csv` (n_o, k_o, n_e, k_e;
+Outputs (not committed): `sj_fits.json`, `nk_<film>.csv` (n_o, k_o, n_e, k_e, and
+the isotropic equivalent n_iso, k_iso from ε_iso = (2 ε_o + ε_e) / 3;
 for ZnS the depth-mean index), `sj_nk.png`, `sj_fit.png`, and from
 `sj_xlsx.py` one worksheet with every film (`sj_nk_summary.xlsx`).
 
