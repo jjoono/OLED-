@@ -21,10 +21,10 @@ is the mislabelled one. Three independent checks agree:
 | check | B3_1 | Bphen_2 | Bphen_1 | Bphen_3 |
 |---|---|---|---|---|
 | raw data: rms (N,C,S) distance ×1000 to B3_1 / Bphen_1 | 0 / 124 | 24 / 131 | 124 / 0 | 136 / 28 |
-| MSE isotropic → uniaxial | 53.3 → 6.3 | 53.8 → 6.4 | 3.4 → 3.4 | 2.9 → 2.9 |
+| MSE isotropic → uniaxial | 53.2 → 6.5 | 53.8 → 6.6 | 3.4 → 3.4 | 2.9 → 2.9 |
 | out-of-plane (ε−1) / in-plane, s | 0.63 | 0.63 | 1.00 | 1.00 |
 | strongest absorption peak (> 255 nm) | 257 nm | 257 nm | 276 nm | 276 nm |
-| MSE with the n,k of B3_1 / of Bphen_1 (thickness only) | 6.3 / 118 | 6.6 / 117 | 121 / 3.4 | 124 / 4.5 |
+| MSE with the n,k of B3_1 / of Bphen_1 (thickness only) | 6.5 / 118 | 6.7 / 117 | 121 / 3.4 | 124 / 4.5 |
 | thickness | 49.5 nm | 50.3 nm | 51.8 nm | 50.6 nm |
 | n at 550 / 633 nm (in-plane; out-of-plane) | 1.810 / 1.789 (1.55 / 1.54) | 1.810 / 1.789 | 1.724 / 1.705 | 1.725 / 1.706 |
 
@@ -158,3 +158,8 @@ Film: Kramers–Kronig-consistent dispersion + thickness, fitted to T and R over
 
 Outputs: `rt_invert.json`, `nk_rt_<sample>.csv` (n, k for both package
 treatments, 2 nm), `rt_invert.png`.
+
+Revision (2026-12-16): the undoped films now have no absorption above 380 nm
+(was 428 nm); the earlier edge left a bump k = 0.002–0.007 near 430 nm that
+was the fit grid's. Numbers above are from the revised fit; nothing else
+moved (thicknesses, s, band positions, n to the third decimal).

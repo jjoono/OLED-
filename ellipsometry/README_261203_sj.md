@@ -26,8 +26,8 @@ indices of the thin films are 0.03–0.10 higher (table below).
 | film | model | d (nm) | MSE | s = out-of-plane (ε−1) / in-plane | n 450 / 550 / 633 (in-plane) | k | without offset: d, n(550) |
 |---|---|---|---|---|---|---|---|
 | TAPC | uniaxial | 37.5 | 2.8 (iso 4.0) | 0.92 | 1.704 / 1.663 / 1.647 | 0 above 400 nm; 310 nm band | 35.6, 1.735 |
-| TcTa | uniaxial | 37.0 | 3.6 (iso 12.5) | 0.83 | 1.847 / 1.782 / 1.758 | 0 above 413 nm; 240 nm band | 35.6, 1.841 |
-| B3PYMPM | uniaxial | 34.7 | 4.5 (iso 35.1) | 0.63 | 1.856 / 1.800 / 1.778 | 0 above 428 nm; 253 nm band | 33.2, 1.864 |
+| TcTa | uniaxial | 37.0 | 3.6 (iso 12.5) | 0.83 | 1.847 / 1.782 / 1.758 | 0 above 380 nm; 240 nm band | 35.6, 1.841 |
+| B3PYMPM | uniaxial | 34.7 | 4.5 (iso 35.1) | 0.63 | 1.856 / 1.800 / 1.778 | 0 above 380 nm; 253 nm band | 33.2, 1.864 |
 | Cs2CO3 | isotropic | 36.7 | 7.3 | (0.92: MSE 6.2) | 1.441 / 1.432 / 1.428 | 0 above 300 nm | 33.7, 1.529 |
 | LiF 1 | uniaxial | 96.8 | 7.1 (iso 15.3) | 0.95 | 1.350 / 1.348 / 1.347 | 0 | 94.4, 1.363 |
 | LiF 2 | uniaxial | 94.4 | 6.5 (iso 15.6) | 0.95 | 1.351 / 1.350 / 1.349 | 0 | 92.0, 1.365 |
@@ -135,3 +135,14 @@ robust local scatter, isolated points only, above 380 nm (`SJ_DESPIKE=1` in
 - What does look jumpy in the result is the fitted n,k at 210–215 nm, the
   first points of the fit range (and the out-of-plane k of the CompleteEASE
   comparison): model, not data.
+
+## k near 430–440 nm in B3PYMPM: the grid's, not the film's
+
+The first version let absorption start at 2.9 eV (428 nm) for B3PYMPM, and the
+first Gaussians of the fixed grid left k = 0.002–0.004 at 420–440 nm, isolated
+from the band (k = 0 from 380 to 410 nm). With the edge at 3.26 eV (380 nm)
+the fit is the same — MSE 4.49, 34.6 nm, s = 0.63, n(550) = 1.800 — and the
+bump is gone. The edge is now 380 nm for TAPC, TcTa and B3PYMPM (MSE 2.75,
+3.57, 4.49; unchanged), and for the undoped films of the 261201 set, where
+the same bump was present (B3 uniaxial MSE 6.35 → 6.52: 3 %, not evidence of
+absorption). n,k tables and `sj_nk_summary.xlsx` regenerated.

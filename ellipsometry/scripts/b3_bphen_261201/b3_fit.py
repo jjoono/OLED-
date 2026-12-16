@@ -23,8 +23,9 @@ W = _os.path.join(ELLIPS_OUT, '')
 LO, HI, STEP = 246.0, 1000.0, 2
 D_OX = 1.5
 E_UV = 8.0; SMOOTH = 0.004; E_STEP = 0.06
-# undoped films: no absorption below 2.9 eV (428 nm); doped films may absorb anywhere (charge-transfer / gap states)
-E_MIN = {sh: 2.9 for sh in L.UNDOPED}; E_MIN.update({sh: 1.3 for sh in L.DOPED})
+# undoped films: no absorption below 3.26 eV (380 nm) - with the edge at 2.9 eV the first Gaussians of the grid left a
+# bump k = 0.002-0.007 near 430 nm that is the grid's; doped films may absorb anywhere (charge-transfer / gap states)
+E_MIN = {sh: 3.26 for sh in L.UNDOPED}; E_MIN.update({sh: 1.3 for sh in L.DOPED})
 E_MIN.update(json.loads(_os.environ.get('B3_E_MIN', '{}')))
 VARIANTS = ('free', 'uniaxial', 'rough')
 

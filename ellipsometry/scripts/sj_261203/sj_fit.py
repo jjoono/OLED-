@@ -23,7 +23,9 @@ W = _os.path.join(ELLIPS_OUT, '')
 LO, HI, STEP = 210.0, 1000.0, 2
 E_UV = 9.0; SMOOTH = 0.004; E_STEP = 0.06
 # no absorption below E_MIN (eV); transparent range for stage A starts at TRANSP (nm)
-E_MIN = {'TAPC': 3.1, 'TcTa': 3.0, 'B3PYMPM': 2.9, 'CS2CO3': 4.0, 'LiF 1': 5.0, 'LiF 2': 5.0, 'ZnS 1': 2.6, 'Zn 2': 2.6}
+# organics: 3.26 eV = 380 nm.  With the edge further out (B3PYMPM at 2.9 eV = 428 nm) the first Gaussians of the grid
+# left k = 0.002-0.004 at 420-440 nm that is the grid's, not the film's: the MSE is the same with the edge at 380 nm.
+E_MIN = {'TAPC': 3.26, 'TcTa': 3.26, 'B3PYMPM': 3.26, 'CS2CO3': 4.0, 'LiF 1': 5.0, 'LiF 2': 5.0, 'ZnS 1': 2.6, 'Zn 2': 2.6}
 E_MIN.update(json.loads(_os.environ.get('SJ_E_MIN', '{}')))
 TRANSP = {n: 600.0 for n in L.FILMS}
 VARIANTS = ('free', 'uniaxial', 'rough')
