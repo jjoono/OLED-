@@ -150,5 +150,5 @@ roughness layer, n(550) = 2.121 ± 0.005, one Gen-Osc .mod per film.
 
 n,k of HATCN (`scripts/hatcn_261216/`, see
 [README_261216_hatcn.md](README_261216_hatcn.md)): uniaxial, in-plane n(633) =
-1.74, out-of-plane 1.54, absorption bands at 286–325 nm; the film of 30 nm
+1.75, out-of-plane 1.55, absorption bands at 286–321 nm, none above 400 nm; the film of 30 nm
 nominal is 25 nm. An instrument ripple in Δ is removed first.

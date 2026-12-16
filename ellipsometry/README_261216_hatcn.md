@@ -16,11 +16,11 @@ python hc_load.py; python hc_fit.py; python hc_report.py
 The optical constants come from `HATCN30`, the only film thick enough to give
 a dispersion.
 
-| HATCN (uniaxial Gen-Osc fit of HATCN30: 24.7 nm, s = 0.67, MSE 3.1) | n 450 / 550 / 633 / 800 | absorption |
+| HATCN (uniaxial Gen-Osc fit of HATCN30: 24.4 nm, s = 0.68, MSE 3.4) | n 450 / 550 / 633 / 800 | absorption |
 |---|---|---|
-| in-plane n_o | 1.827 / 1.760 / 1.738 / 1.718 | bands at 325, 295, 286 nm; k(300) = 0.60, k(350) = 0.28, k(400) = 0.03, 0 above 430 nm |
-| out-of-plane n_e | 1.604 / 1.553 / 1.537 / 1.521 | (ε − 1) = 0.67 × in-plane |
-| isotropic equivalent, ε_iso = (2 ε_o + ε_e) / 3 | 1.756 / 1.694 / 1.674 / 1.655 | between the two |
+| in-plane n_o | 1.832 / 1.769 / 1.747 / 1.727 | bands at 321, 295, 286 nm; k(300) = 0.60, k(350) = 0.29, k(380) = 0.05, 0 above 400 nm |
+| out-of-plane n_e | 1.612 / 1.563 / 1.546 / 1.530 | (ε − 1) = 0.68 × in-plane |
+| isotropic equivalent, ε_iso = (2 ε_o + ε_e) / 3 | 1.762 / 1.703 / 1.682 / 1.664 | between the two |
 
 The isotropic equivalent is derived from n_o and n_e (the same molecules
 oriented at random) and lies between them. A separate isotropic **fit** of
@@ -48,12 +48,18 @@ constant of HATCN and is not in the n,k table.
   critical points of Si and the HATCN bands). Set `HATCN_CLEAN` to the
   `hatcn_clean.npz` it writes. The effect on the result is small: MSE 2.59 →
   2.55, n,k unchanged to the third decimal.
-- **The absorption tail at 400–500 nm is not established.** Unconstrained, the
-  Gen-Osc fit puts k = 0.03–0.04 there (MSE 2.6); with ε2 penalised to zero
-  above 470 / 430 / 400 nm the MSE is 3.0 / 3.1 / 3.4, the thickness 25.0 /
-  24.7 / 24.4 nm and in-plane n(633) 1.731 / 1.738 / 1.747. A 25 nm film
-  trades such a tail against thickness and anisotropy. The table uses 430 nm;
-  a shoulder k = 0.03 at 400 nm remains and is the least certain part.
+- **Absorption beyond 400 nm is not established, and is left out.** The data
+  need absorption up to about 390 nm: with ε2 penalised to zero above 370 /
+  380 / 390 nm the MSE is 5.2 / 4.2 / 3.5 and the misfit sits at 340–420 nm.
+  Beyond that the gain is small: zero above 400 / 415 / 430 nm gives 3.35 /
+  3.21 / 3.12, no penalty 2.59 (then k = 0.04 runs through the whole visible).
+  A separate shoulder k = 0.03 at 400 nm, which the 430 nm version had, is a
+  7 % change of MSE in a 25 nm film whose thickness and anisotropy can trade
+  against it (d 24.4–25.8 nm, in-plane n(633) 1.71–1.75 over these variants).
+  The lowest optical transition reported for HATCN is 3.81 eV (325 nm), with
+  further bands at 4.33 and 5.16 eV — the bands found here (321, 286–295,
+  235 nm) — so anything at 400 nm would be a sub-gap tail, not a transition
+  of the molecule. The table uses 400 nm (`HATCN_ZERO`).
 
 ```bash
 python hc_clean.py                                   # -> hatcn_clean.npz, hatcn_clean.png

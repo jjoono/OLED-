@@ -16,7 +16,7 @@ import hc_load as L, hc_fit as F, gp_model as P, gp_genosc as GO
 from scipy.optimize import least_squares
 
 W = _os.path.join(ELLIPS_OUT, ''); NG = int(_os.environ.get('HATCN_NG', '8')); E_LO, E_HI = 3.0, 5.4; POLE = (6.0, 12.0)
-ZERO = float(_os.environ.get('HATCN_ZERO', '430'))      # nm; absorption above it is penalised to zero (0 = no penalty)
+ZERO = float(_os.environ.get('HATCN_ZERO', '400'))      # nm; absorption above it is penalised to zero (0 = no penalty)
 PEN_W = 5.0
 
 
