@@ -18,9 +18,9 @@ a dispersion.
 
 | HATCN (uniaxial Gen-Osc fit of HATCN30: 24.4 nm, s = 0.68, MSE 3.4) | n 450 / 550 / 633 / 800 | absorption |
 |---|---|---|
-| in-plane n_o | 1.832 / 1.769 / 1.747 / 1.727 | bands at 321, 295, 286 nm; k(300) = 0.60, k(350) = 0.29, k(380) = 0.05, 0 above 400 nm |
-| out-of-plane n_e | 1.612 / 1.563 / 1.546 / 1.530 | (ε − 1) = 0.68 × in-plane |
-| isotropic equivalent, ε_iso = (2 ε_o + ε_e) / 3 | 1.762 / 1.703 / 1.682 / 1.664 | between the two |
+| in-plane n_o | 1.832 / 1.769 / 1.747 / 1.728 | bands at 321, 295, 286 nm; k(300) = 0.60, k(350) = 0.29, k(380) = 0.05, 0 above 400 nm |
+| out-of-plane n_e | 1.614 / 1.566 / 1.549 / 1.534 | (ε − 1) = 0.68 × in-plane |
+| isotropic equivalent, ε_iso = (2 ε_o + ε_e) / 3 | 1.762 / 1.704 / 1.684 / 1.666 | between the two |
 
 The isotropic equivalent is derived from n_o and n_e (the same molecules
 oriented at random) and lies between them. A separate isotropic **fit** of
