@@ -114,3 +114,24 @@ was a small refinement (g = 0.03, MSE 10.8 → 7.5), n(550) = 2.36 with k = 0,
 against 2.42–2.48 with k = 0.06–0.08 here. A graded profile is one description
 of a film that is not uniform in depth (a denser, or more absorbing, bottom);
 ellipsometry does not tell which.
+
+## Jumps in the B3PYMPM data?
+
+Checked on `B3PYMPM.xlsx` of this set (a `.SE` file of the same name cannot
+be read: CompleteEASE's own format is obfuscated). Running 7-point median,
+robust local scatter, isolated points only, above 380 nm (`SJ_DESPIKE=1` in
+`sj_load.py`):
+
+- 210–1000 nm: 11 of 1497 values jump, all small — Δ at 388, 667, 676, 728,
+  730, 744, 763, 866, 880 nm (0.15–0.27°, mostly at 70°) and two Ψ points
+  (0.13°). Beyond the fitted range: Δ at 989–992, 1045–1051 nm and above
+  1650 nm (0.3–0.7°), and the first three points, 192–196 nm.
+- Replacing them changes nothing: MSE 4.49 → 4.48, thickness 34.67 nm,
+  s = 0.629 and n,k identical to the third decimal.
+- Below 380 nm the data are smooth; a blind outlier test flags the curvature
+  of the absorption bands there, which is real (the same at the three angles,
+  several points wide). Δ passing through 0/360° near 210 and 320–330 nm is a
+  wrap, not a jump.
+- What does look jumpy in the result is the fitted n,k at 210–215 nm, the
+  first points of the fit range (and the out-of-plane k of the CompleteEASE
+  comparison): model, not data.

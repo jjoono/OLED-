@@ -21,8 +21,28 @@ def raw(name):
     return _C[name]
 
 
+DESPIKE = _os.environ.get('SJ_DESPIKE', '0') == '1'      # replace isolated jumps above DESPIKE_FROM nm by the 7-point median
+DESPIKE_FROM = 380.0
+
+
+def despike(wl, y, nsig=6.0, floor=0.02):
+    """y [n_wl, n_ang] (Delta unwrapped by the caller).  A point is a spike when it is more than nsig robust sigma
+    (at least nsig x floor deg) from the 7-point running median and at most two neighbours in a row are; below
+    DESPIKE_FROM nothing is touched (sharp real structure of the film and of Si).  -> cleaned copy, mask"""
+    from scipy.signal import medfilt
+    y = y.copy(); bad = np.zeros(y.shape, bool)
+    for j in range(y.shape[1]):
+        med = medfilt(y[:, j], 7); r = y[:, j] - med; sc = np.maximum(1.4826 * medfilt(np.abs(r), 41), floor); b = (np.abs(r) > nsig * sc) & (wl >= DESPIKE_FROM)
+        run = np.convolve(b.astype(int), np.ones(5, int), 'same'); b &= run <= 2; y[b, j] = med[b]; bad[:, j] = b
+    return y, bad
+
+
 def load(name, lo=0.0, hi=1e9, step=1):
-    r = raw(name); wl = r['Psi'][:, 0]; m = (wl >= lo) & (wl <= hi); psi, dl = r['Psi'][m][::step, 1:], r['Delta'][m][::step, 1:]
+    r = raw(name); wl = r['Psi'][:, 0]
+    if DESPIKE and 'clean' not in r:
+        p_, bp = despike(wl, r['Psi'][:, 1:]); d_, bd = despike(wl, np.rad2deg(np.unwrap(np.deg2rad(r['Delta'][:, 1:]), axis=0))); r['clean'] = (p_, d_, bp, bd)
+    P_, D_ = (r['clean'][0], r['clean'][1]) if DESPIKE else (r['Psi'][:, 1:], r['Delta'][:, 1:])
+    m = (wl >= lo) & (wl <= hi); psi, dl = P_[m][::step], D_[m][::step]
     p, d = np.deg2rad(psi), np.deg2rad(dl)
     return dict(wl=wl[m][::step], ang=ANG, psi=psi, **{'del': dl}, dep=r['Depolarization'][m][::step, 1:], N=np.cos(2 * p), C=np.sin(2 * p) * np.cos(d), S=np.sin(2 * p) * np.sin(d))
 
