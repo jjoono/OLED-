@@ -68,8 +68,9 @@ def fit(a):
         return [P.resid(model(S, N, v['d_' + sh], v.get('s', 1.0), v.get('d_r', 0.0)), S['meas']) for sh, S in zip(sheets, SS)]
     res = lambda x: np.r_[np.concatenate(each(x)), SMOOTH * np.sqrt(ns) * (D2 @ x[k + 2:])]
     starts = [x0]
-    if var == 'uniaxial':                                   # a second start: thicker and flatter (the isotropic start can end in a local minimum)
-        x1 = x0.copy(); x1[:ns] *= 1.25; x1[ns] = 0.7; starts.append(np.clip(x1, lo + 1e-9, hi - 1e-9))
+    if var == 'uniaxial':                                   # more starts, thicker and flatter: the isotropic start can end in a local minimum
+        for f_, s_ in ((1.15, 0.8), (1.25, 0.7), (1.35, 0.6), (1.25, 0.55), (1.1, 1.0)):
+            x1 = x0.copy(); x1[:ns] *= f_; x1[ns] = s_; x1[k] = 1.0 + (x0[k] - 1.0) * 0.9; starts.append(np.clip(x1, lo + 1e-9, hi - 1e-9))
     r = min((least_squares(res, s_, bounds=(lo, hi), x_scale='jac', max_nfev=300) for s_ in starts), key=lambda q: q.cost); v = dict(zip(names, r.x[:k])); N = kb.N(r.x[k + 2:], r.x[k + 1], r.x[k]); parts = each(r.x)
     J = r.jac; ci = 1.645 * np.sqrt(np.clip(np.diag(np.linalg.pinv(J.T @ J)) * np.sum(r.fun**2) / (r.fun.size - r.x.size), 0, None))
     kk = N.imag; ipk = int(np.argmax(kk))

@@ -16,11 +16,11 @@ python hc_load.py; python hc_fit.py; python hc_report.py
 The optical constants come from `HATCN30`, the only film thick enough to give
 a dispersion.
 
-| HATCN (uniaxial fit of HATCN30: 25.2 nm, MSE 2.6) | n 450 / 550 / 633 / 800 | absorption |
+| HATCN (uniaxial Gen-Osc fit of HATCN30: 24.7 nm, s = 0.67, MSE 3.1) | n 450 / 550 / 633 / 800 | absorption |
 |---|---|---|
-| in-plane n_o | 1.811 / 1.746 / 1.721 / 1.699 | peaks 285 and 320 nm (k 1.04, 0.60) |
-| out-of-plane n_e | 1.584 / 1.535 / 1.516 / 1.499 | (ε − 1) = 0.66 × in-plane |
-| isotropic equivalent, ε_iso = (2 ε_o + ε_e) / 3 | 1.739 / 1.679 / 1.656 / 1.635 | between the two |
+| in-plane n_o | 1.827 / 1.760 / 1.738 / 1.718 | bands at 325, 295, 286 nm; k(300) = 0.60, k(350) = 0.28, k(400) = 0.03, 0 above 430 nm |
+| out-of-plane n_e | 1.604 / 1.553 / 1.537 / 1.521 | (ε − 1) = 0.67 × in-plane |
+| isotropic equivalent, ε_iso = (2 ε_o + ε_e) / 3 | 1.756 / 1.694 / 1.674 / 1.655 | between the two |
 
 The isotropic equivalent is derived from n_o and n_e (the same molecules
 oriented at random) and lies between them. A separate isotropic **fit** of
@@ -29,7 +29,42 @@ and n_e, which no orientation average can be — the wrong model makes up for
 the missing anisotropy with a thinner, denser film. It is not an optical
 constant of HATCN and is not in the n,k table.
 
-- **Uniaxial is the result to use**: MSE 8.0 → 2.6 with one parameter, the
+### Artifacts: what was the instrument's and what was the model's
+
+- **The step near 480 nm in n and k was the model's.** The dense-basis fit
+  (`hc_fit.py`) lets absorption start at a hard edge, 2.6 eV = 477 nm, and its
+  narrow Gaussians (0.06 eV apart) follow fine structure. The raw Ψ and Δ are
+  smooth there. `hc_genosc.py` refits the film with Einf + UV pole + 8 broad
+  Gaussians, which have no edge; that is the table above and `nk_HATCN.csv`.
+- **A ripple in Δ is the instrument's** (`hc_clean.py`): after a high-pass
+  (data minus a 50 nm smooth) the four sheets show the same pattern at the
+  same wavelengths, 0.05° rms in Δ and 0.02° in Ψ over 400–1000 nm
+  (correlation 0.9 between the thin films at 400–500 nm, 0.7 up to 1000 nm).
+  It does not depend on the film, so it is removed: the median pattern of the
+  thin films (nearly bare Si, featureless above 380 nm) is subtracted from Ψ
+  and Δ above 380 nm, and 21–35 isolated outliers per sheet (> 0.16°) are
+  replaced by a running median. Fine structure of Δ of HATCN30: 0.083 →
+  0.053°. Below 380 nm nothing is removed (the fine structure there is the
+  critical points of Si and the HATCN bands). Set `HATCN_CLEAN` to the
+  `hatcn_clean.npz` it writes. The effect on the result is small: MSE 2.59 →
+  2.55, n,k unchanged to the third decimal.
+- **The absorption tail at 400–500 nm is not established.** Unconstrained, the
+  Gen-Osc fit puts k = 0.03–0.04 there (MSE 2.6); with ε2 penalised to zero
+  above 470 / 430 / 400 nm the MSE is 3.0 / 3.1 / 3.4, the thickness 25.0 /
+  24.7 / 24.4 nm and in-plane n(633) 1.731 / 1.738 / 1.747. A 25 nm film
+  trades such a tail against thickness and anisotropy. The table uses 430 nm;
+  a shoulder k = 0.03 at 400 nm remains and is the least certain part.
+
+```bash
+python hc_clean.py                                   # -> hatcn_clean.npz, hatcn_clean.png
+HATCN_CLEAN=$ELLIPS_OUT/hatcn_clean.npz python hc_fit.py
+HATCN_CLEAN=$ELLIPS_OUT/hatcn_clean.npz python hc_genosc.py   # -> nk_HATCN.csv, hatcn_nk.png
+```
+
+Dense-basis stage (`hc_fit.py`), kept as the start of the Gen-Osc fit and for
+the model comparison:
+
+- **Uniaxial is the model to use**: MSE 8.0 → 2.6 with one parameter, the
   in-plane index above the out-of-plane one by 0.2 (molecules lying flat).
   A roughness layer does nothing (MSE 7.8, 0 nm).
 - **Thickness of the "30 nm" film: 25 nm, 23–28 nm within 1.5× the best MSE.**
@@ -39,9 +74,7 @@ constant of HATCN and is not in the n,k table.
   Index, thickness and anisotropy trade against one another in a film this
   thin: in-plane n(633) = 1.72 ± 0.04.
 - The uniaxial fit has a second, worse minimum (17–20 nm, s > 1, MSE 8) that
-  an isotropic start falls into; `hc_fit.py` starts from both.
-- A weak in-plane tail k = 0.02–0.04 between 400 and 480 nm is in the uniaxial
-  fit and not in the isotropic one: not established.
+  an isotropic start falls into; `hc_fit.py` starts from six points.
 - The thin films with these constants, thickness only: 4.3 / 5.6 / 7.2 nm for
   nominal 2 / 4 / 6 nm (isotropic constants: 3.6 / 4.6 / 6.0 nm), MSE 4–7.
   Either way about +0.6–0.7 nm per nominal nm on top of an offset of 2.4–2.8
