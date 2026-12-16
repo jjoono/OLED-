@@ -88,6 +88,7 @@ export ELLIPS_OUT=/path/to/output          # fits (.json/.npz), n,k CSV, figures
 | `261203/*.xlsx` (bare Si, TAPC, TcTa, B3PYMPM, CS2CO3, LiF 1/2, ZnS 1, Zn 2) | `sj_261203/*` | CompleteEASE export per film, 65/70/75°, 192–1688 nm; directory via `SJ_DIR` |
 | `Xiao_ZrO2_<a>_<b>.xlsx` (fifteen ZrO2 films on Si) | `zro2_261215/*` | CompleteEASE export per film, 45/55/65/75°, 245.8–1688 nm; directory via `ZRO2_DIR` |
 | `summary.xlsx` (HATCN 2 / 4 / 6 / 30 nm on Si, bare and under Ag 3 / 5 / 25 nm) | `hatcn_261216/*` | 16 sheets, 45–65° in 5° steps, 245.8–1688 nm; path via `HATCN_XLSX`; only the bare sheets are fitted |
+| `Xiao_IZO_3_*`, `Xiao_SiO2_2_*`, `Xiao_Ta2O5_1_*`, `Xiao_largeZrO2_1_*` (.xlsx, fourteen films on Si) | `xiao_oxides_261216/*` | CompleteEASE export per film, 45/55/65/75°, 245.8–1688 nm; directory via `XO_DIR` |
 | `se추출.xlsx` (260813 ITO/IZO) | `ito_izo_v2/*` | 5 sheets, 3 angles, 192.4–1688.3 nm |
 | `*_GenOSC_*.mod` | `completeease_mod/*` | CompleteEASE model file used as a structural template |
 | `ag_seed_result.json`, `ag_v3_result.json`, `ce_v13_result.json` | most fit scripts | written by the pipeline; regenerate by running it |

@@ -152,3 +152,8 @@ n,k of HATCN (`scripts/hatcn_261216/`, see
 [README_261216_hatcn.md](README_261216_hatcn.md)): uniaxial, in-plane n(633) =
 1.75, out-of-plane 1.55, absorption bands at 286–321 nm, none above 400 nm; the film of 30 nm
 nominal is 25 nm. An instrument ripple in Δ is removed first.
+
+Second Xiao set (`scripts/xiao_oxides_261216/`, see
+[README_261216_xiao_oxides.md](README_261216_xiao_oxides.md)): IZO 107 nm,
+SiO2 74 nm, Ta2O5 52–53 nm, ZrO2 59–64 nm + 7–9 nm roughness on larger pieces
+(MSE 2.5–3.3); one Gen-Osc .mod per film.
