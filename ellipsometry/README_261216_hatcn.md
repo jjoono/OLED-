@@ -16,11 +16,18 @@ python hc_load.py; python hc_fit.py; python hc_report.py
 The optical constants come from `HATCN30`, the only film thick enough to give
 a dispersion.
 
-| model (HATCN30) | thickness | MSE | n 450 / 550 / 633 / 800 | absorption |
-|---|---|---|---|---|
-| isotropic | 20.0 nm | 8.0 | 1.96 / 1.869 / 1.836 / 1.803 | peaks 273 and 320 nm, k = 0 above 380 nm |
-| **uniaxial**, in-plane | 25.2 nm | 2.6 | 1.811 / 1.746 / 1.721 / 1.699 | peaks 285 and 320 nm (k 1.04, 0.60) |
-| uniaxial, out-of-plane | | | 1.584 / 1.535 / 1.516 / 1.499 | (ε − 1) = 0.66 × in-plane |
+| HATCN (uniaxial fit of HATCN30: 25.2 nm, MSE 2.6) | n 450 / 550 / 633 / 800 | absorption |
+|---|---|---|
+| in-plane n_o | 1.811 / 1.746 / 1.721 / 1.699 | peaks 285 and 320 nm (k 1.04, 0.60) |
+| out-of-plane n_e | 1.584 / 1.535 / 1.516 / 1.499 | (ε − 1) = 0.66 × in-plane |
+| isotropic equivalent, ε_iso = (2 ε_o + ε_e) / 3 | 1.739 / 1.679 / 1.656 / 1.635 | between the two |
+
+The isotropic equivalent is derived from n_o and n_e (the same molecules
+oriented at random) and lies between them. A separate isotropic **fit** of
+the same data gives 20.0 nm, n(633) = 1.836, MSE 8.0: higher than both n_o
+and n_e, which no orientation average can be — the wrong model makes up for
+the missing anisotropy with a thinner, denser film. It is not an optical
+constant of HATCN and is not in the n,k table.
 
 - **Uniaxial is the result to use**: MSE 8.0 → 2.6 with one parameter, the
   in-plane index above the out-of-plane one by 0.2 (molecules lying flat).
@@ -44,4 +51,4 @@ a dispersion.
 
 Outputs (not committed): `hatcn_fits.json`, `hatcn_scan.json` (written by the
 thickness × oxide scan, an ad hoc run), `nk_HATCN.csv` (n_o, k_o, n_e, k_e and
-the isotropic n, k), `hatcn_nk.png`.
+the derived isotropic equivalent n_iso, k_iso), `hatcn_nk.png`.
