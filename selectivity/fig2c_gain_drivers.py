@@ -35,3 +35,28 @@ for d in [pl] + D: w.append([d[0], d[1], float(min(d[2], 1e9)), float(d[3]), flo
 wb.save('../figures_oe/fig2c_gain_drivers.xlsx')
 g = np.array([d[4] for d in D]); n = np.array([d[2] for d in D])
 print('complete-mixing gain: %.2f..%.2f pp; corr with log N_mix %.2f | FR gain: %.2f..%.2f pp; corr with p-p_mix %.3f; slope %.1f pp per unit' % (g.min(), g.max(), np.corrcoef(np.log(n), g)[0, 1], y.min(), y.max(), np.corrcoef(x, y)[0, 1], k))
+
+# Fig. 2 without the former panel (b): the two panels above become (b) and (c) of the top row; (d), (e) are centred below.
+# Panels (a), (d), (e) are taken unchanged from figures_oe/fig2_new_c.png (the image of the earlier layout).
+from PIL import Image
+src = Image.open('../figures_oe/fig2_new_c.png').convert('RGB'); Wp, Hp = src.size; dpi = Wp / FS.W / 1.375   # the lettering of the earlier layout corresponds to a 7.2 in wide drawing
+f2 = plt.figure(figsize=(Wp / dpi, Hp / dpi)); box = lambda x0: [x0 / Wp, 1 - 1489 / Hp, 1017 / Wp, 1279 / Hp]
+a = f2.add_axes(box(1593)); b = f2.add_axes(box(2891))
+for nm, cl, nmix, dp, gm, gf in D:
+    col, mk, _ = ST[cl]
+    a.plot(nmix, gm, mk, color=col, ms=4.5, mec='white', mew=0.3, zorder=3)
+    b.plot(dp, gf, mk, color=col, ms=4.5, mfc='white', mew=0.9, zorder=3)
+a.axhline(0, color='k', lw=0.5, ls=':'); a.set_xscale('log'); a.set_xlim(0.9, 10); a.set_xticks([1, 2, 5, 10]); a.set_xticklabels(['1', '2', '5', '10']); a.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+a.set_ylim(-0.7, 2.6); a.set_xlabel(r'Mixing number, $N_{\mathrm{mix}}$'); a.set_ylabel('Gain, complete mixing (pp)')
+a.text(0.04, 0.96, 'Al, 550 nm', transform=a.transAxes, fontsize=7.5, va='top')
+a.text(0.97, 0.04, 'Planar ($N_{\\mathrm{mix}}$ = ∞): %.1f pp' % pl[4], transform=a.transAxes, fontsize=6.8, ha='right')
+b.plot(xx, k * xx, '-', color='#909090', lw=0.8, zorder=1); b.set_xlim(0, 0.27); b.set_ylim(0, 21)
+b.set_xlabel(r'$p-p_{\mathrm{mix}}$'); b.set_ylabel('Gain, fully randomized model (pp)')
+b.text(0.04, 0.96, 'Al, 550 nm', transform=b.transAxes, fontsize=7.5, va='top')
+b.text(0.97, 0.04, 'Planar: %.1f pp at %.2f' % (pl[5], pl[3]), transform=b.transAxes, fontsize=6.8, ha='right')
+b.set_yticks([0, 5, 10, 15, 20]); FS.label(a, 'b', x=-0.23, y=1.02); FS.label(b, 'c', x=-0.23, y=1.02)
+f2.savefig('../figures_oe/_tmp_bc.png', dpi=dpi); new = Image.open('../figures_oe/_tmp_bc.png').convert('RGB').resize((Wp, Hp))
+xc, yr = 1335, 1800; out = Image.new('RGB', (Wp, Hp), 'white')
+out.paste(src.crop((0, 0, xc, yr)), (0, 0)); out.paste(new.crop((xc, 0, Wp, yr)), (xc, 0))
+xe = 2640; out.paste(src.crop((0, yr, xe, Hp)), ((Wp - xe) // 2, yr))
+out.save('../figures_oe/fig2_v2.png', dpi=(Wp / FS.W, Wp / FS.W)); import os; os.remove('../figures_oe/_tmp_bc.png')
