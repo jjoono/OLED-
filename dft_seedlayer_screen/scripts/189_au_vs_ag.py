@@ -123,8 +123,11 @@ def atom(M):
     if d:
         return d
     e0 = q.scf(q.mol([M], [[0, 0, 0]], 2))[1]
-    mp = q.mol([M], [[0, 0, 0]], 1); mp.charge = 1; mp.spin = 0; mp.build(); ep = q.scf(mp)[1]
-    mm = q.mol([M], [[0, 0, 0]], 1); mm.charge = -1; mm.spin = 0; mm.build(); em = q.scf(mm)[1]
+    from pyscf import gto
+    def ion(ch):
+        m = gto.M(atom=[(M, (0, 0, 0))], basis="def2-svp", ecp="def2-svp", charge=ch, spin=0, verbose=0)
+        return q.scf(m)[1]
+    ep, em = ion(+1), ion(-1)
     d = {"E": e0, "IP_eV": round((ep - e0) * EV, 3), "EA_eV": round((e0 - em) * EV, 3)}
     save(f"atom {M}", d); return d
 
@@ -133,9 +136,6 @@ def dimer(M):
     d = load().get(f"dimer {M}2")
     if d:
         return d
-    best = None
-    for r0 in (2.4, 2.5, 2.6):
-        pass
     def e2(r):
         x = np.array([[0, 0, 0], [0, 0, r]]); return q.scf(q.mol([M, M], x, 1))[1] + q.d3bj([M, M], x)
     rs = np.arange(2.30, 2.81, 0.05); es = [e2(r) for r in rs]; i = int(np.argmin(es))
