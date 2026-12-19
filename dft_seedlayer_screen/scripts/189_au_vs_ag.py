@@ -1,0 +1,187 @@
+"""Do the Ag seed descriptors carry over to Au?  Same level, same sites, M = Ag, Au.
+
+    QC_THREADS=12 python scripts/189_au_vs_ag.py            -> runs/au_vs_ag.json
+    QC_THREADS=12 python scripts/189_au_vs_ag.py --report
+
+Level: PBE0-D3(BJ)/def2-SVP (def2 ECP on Ag and Au), whole molecule, substrate
+frozen at the geometry of the Ag reference structure, metal atom relaxed
+(3 DOF, BFGS on analytic UKS + D3 gradients). Ag is re-relaxed with the same
+code so the Ag/Au comparison is internal; the Ag values should match the
+published E_b column (pyridine 0.34, benzene 0.21, HATCN aza 1.63, ...).
+
+Systems: the small-molecule motifs of the Ag table (pi, pyridine N, nitrile,
+amine, P=O, chelate, acceptor, oxide) plus two soft S donors (thioether,
+thiophene) that are classic Au anchors. Also M2 bond energies and atomic IP/EA,
+which set the competition between metal-metal and metal-substrate binding.
+Each system is checkpointed, so a killed job resumes.
+"""
+import json, os, sys, time
+import numpy as np
+from scipy.optimize import minimize
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, ".."); sys.path.insert(0, HERE)
+import qclocal as q
+from pathgeom import read_xyz
+from pyscf import lib
+lib.num_threads(int(os.environ.get("QC_THREADS", "12")))
+q.Z.update({"Au": 79, "Cl": 17})
+OUT = os.path.join(ROOT, "runs", "au_vs_ag.json")
+ST = os.path.join(ROOT, "structures")
+GEO = os.path.join(ST, "au_vs_ag"); os.makedirs(GEO, exist_ok=True)
+EV = 27.211386; BOHR = 0.52917721092
+
+SYSTEMS = [  # name, Ag reference structure (substrate + Ag start), start rule
+    ("pyridine N", "pyridine_Ag_pbe0.xyz", None),
+    ("benzene pi", "benzene_Ag1_deep.xyz", None),
+    ("PhCN nitrile", "PhCN_Ag_pbe0.xyz", None),
+    ("TPA amine/pi", "TPA_Ag_pbe0.xyz", None),
+    ("Ph3PO P=O", "Ph3PO_Ag_pbe0.xyz", None),
+    ("Me2S thioether", None, "Me2S"),
+    ("thiophene S", None, "thiophene"),
+    ("F4TCNQ nitrile", "F4TCNQ_Ag1_deep.xyz", None),
+    ("HATCN aza pocket", "HATCN_Ag1_deep.xyz", None),
+    ("HATCN nitrile", "HATCN_Ag1_deep.xyz", "nitrile"),
+    ("Bphen chelate", "Bphen_Ag_pbe0.xyz", None),
+    ("Mo3O9 bridging O", "Mo3O9_Ag1_deep.xyz", None),
+]
+
+
+def load():
+    return json.load(open(OUT)) if os.path.exists(OUT) else {}
+
+
+def save(key, val):
+    d = load(); d[key] = val; json.dump(d, open(OUT, "w"), indent=1)
+
+
+def gfn2_opt(smiles):
+    from rdkit import Chem
+    from rdkit.Chem import AllChem
+    from ase import Atoms
+    from ase.optimize import BFGS
+    from tblite.ase import TBLite
+    m = Chem.AddHs(Chem.MolFromSmiles(smiles)); AllChem.EmbedMolecule(m, randomSeed=7); AllChem.MMFFOptimizeMolecule(m)
+    S = [a.GetSymbol() for a in m.GetAtoms()]; X = m.GetConformer().GetPositions()
+    a = Atoms(S, positions=X); a.calc = TBLite(method="GFN2-xTB", verbosity=0)
+    BFGS(a, logfile=None).run(fmax=0.01, steps=500)
+    return S, a.positions.copy()
+
+
+def substrate(ref, rule):
+    if ref is None:
+        smi = {"Me2S": "CSC", "thiophene": "c1ccsc1"}[rule]
+        f = os.path.join(GEO, f"{rule}.xyz")
+        if os.path.exists(f):
+            S, X = read_xyz(f); X = np.asarray(X, float)
+        else:
+            S, X = gfn2_opt(smi)
+            open(f, "w").write(f"{len(S)}\n{rule} GFN2\n" + "".join(f"{s} {x[0]:.6f} {x[1]:.6f} {x[2]:.6f}\n" for s, x in zip(S, X)))
+        i = S.index("S"); nb = [j for j in range(len(S)) if S[j] != "H" and j != i and np.linalg.norm(X[j] - X[i]) < 1.9]
+        u = -sum((X[j] - X[i]) / np.linalg.norm(X[j] - X[i]) for j in nb); u /= np.linalg.norm(u)
+        if rule == "Me2S":   # sp3 lone pair: tilt out of the C-S-C plane
+            n = np.cross(X[nb[0]] - X[i], X[nb[1]] - X[i]); n /= np.linalg.norm(n); u = u + n; u /= np.linalg.norm(u)
+        return S, X, X[i] + 2.45 * u
+    S, X = read_xyz(os.path.join(ST, ref)); X = np.asarray(X, float)
+    k = S.index("Ag"); M0 = X[k].copy()
+    S = S[:k] + S[k + 1:]; X = np.delete(X, k, axis=0)
+    if rule == "nitrile":   # atop a nitrile N, along C#N
+        for i, s in enumerate(S):
+            if s == "N" and sum(1 for j, t in enumerate(S) if t != "H" and j != i and np.linalg.norm(X[j] - X[i]) < 1.6) == 1:
+                c = min((j for j in range(len(S)) if j != i), key=lambda j: np.linalg.norm(X[j] - X[i]))
+                u = X[i] - X[c]; u /= np.linalg.norm(u); M0 = X[i] + 2.10 * u; break
+    return S, X, M0
+
+
+def energy_grad(S, X, M, pos, dm0=None):
+    m = q.mol(S + [M], np.vstack([X, pos]), 2)   # closed-shell substrate + one s1 metal: doublet
+    mf, e = q.scf(m, dm0=dm0)
+    g = mf.nuc_grad_method().kernel()[-1] / BOHR             # Ha/Angstrom on the metal
+    from dftd3.interface import RationalDampingParam, DispersionModel
+    mod = DispersionModel(np.array([q.Z[s] for s in S + [M]]), np.vstack([X, pos]) / BOHR)
+    r = mod.get_dispersion(RationalDampingParam(method="pbe0"), grad=True)
+    return e + r["energy"], g + r["gradient"][-1] / BOHR, mf
+
+
+def relax(S, X, M, start):
+    cache = {"dm": None, "mf": None, "n": 0}
+    def f(p):
+        e, g, mf = energy_grad(S, X, M, p, cache["dm"]); cache["dm"] = mf.make_rdm1(); cache["mf"] = mf; cache["n"] += 1
+        return e, g
+    r = minimize(f, np.asarray(start, float), jac=True, method="BFGS",
+                 options={"gtol": 2e-3, "maxiter": 40})   # 2e-3 Ha/A on 3 DOF
+    return r.x, float(r.fun), cache["mf"], cache["n"], float(np.abs(r.jac).max())
+
+
+_ref = {}
+def ref_energy(S, X, M):
+    if "Mmol" not in _ref or _ref.get("key") != id(X):
+        mf, e = q.scf(q.mol(S, X, 1)); _ref.update(key=id(X), Mmol=e + q.d3bj(S, X))
+    return _ref["Mmol"]
+
+
+def atom(M):
+    d = load().get(f"atom {M}")
+    if d:
+        return d
+    e0 = q.scf(q.mol([M], [[0, 0, 0]], 2))[1]
+    mp = q.mol([M], [[0, 0, 0]], 1); mp.charge = 1; mp.spin = 0; mp.build(); ep = q.scf(mp)[1]
+    mm = q.mol([M], [[0, 0, 0]], 1); mm.charge = -1; mm.spin = 0; mm.build(); em = q.scf(mm)[1]
+    d = {"E": e0, "IP_eV": round((ep - e0) * EV, 3), "EA_eV": round((e0 - em) * EV, 3)}
+    save(f"atom {M}", d); return d
+
+
+def dimer(M):
+    d = load().get(f"dimer {M}2")
+    if d:
+        return d
+    best = None
+    for r0 in (2.4, 2.5, 2.6):
+        pass
+    def e2(r):
+        x = np.array([[0, 0, 0], [0, 0, r]]); return q.scf(q.mol([M, M], x, 1))[1] + q.d3bj([M, M], x)
+    rs = np.arange(2.30, 2.81, 0.05); es = [e2(r) for r in rs]; i = int(np.argmin(es))
+    c = np.polyfit(rs[max(0, i - 2):i + 3], es[max(0, i - 2):i + 3], 2); r_eq = -c[1] / (2 * c[0])
+    e_eq = e2(r_eq)
+    d = {"r_eq_A": round(float(r_eq), 3), "De_eV": round((2 * atom(M)["E"] - e_eq) * EV, 3)}
+    save(f"dimer {M}2", d); return d
+
+
+def main():
+    for M in ("Ag", "Au"):
+        print(M, "atom", atom(M), "dimer", dimer(M), flush=True)
+    for name, ref, rule in SYSTEMS:
+        S, X, start = substrate(ref, rule)
+        e_mol = None
+        for M in ("Ag", "Au"):
+            key = f"{name} | {M}"
+            if key in load():
+                continue
+            t0 = time.time()
+            if e_mol is None:
+                mf, e = q.scf(q.mol(S, X, 1)); e_mol = e + q.d3bj(S, X)
+            pos, e_cx, mf, n, gmax = relax(S, X, M, start)
+            eb = (e_mol + atom(M)["E"] - e_cx) * EV
+            dist = sorted((float(np.linalg.norm(X[i] - pos)), S[i]) for i in range(len(S)))[:3]
+            res = {"E_b": round(eb, 3), "q_M_mulliken": round(float(q.mulliken(mf)[-1]), 3),
+                   "nearest": [(s, round(r, 3)) for r, s in dist], "steps": n, "gmax_Ha_per_A": round(gmax, 4),
+                   "seconds": round(time.time() - t0)}
+            save(key, res)
+            open(os.path.join(GEO, f"{name.replace(' ', '_').replace('/', '-')}_{M}.xyz"), "w").write(
+                f"{len(S)+1}\n{name} {M} relaxed, PBE0-D3/def2-SVP, substrate frozen, E_b={eb:.3f}\n" +
+                "".join(f"{s} {x[0]:.6f} {x[1]:.6f} {x[2]:.6f}\n" for s, x in zip(S + [M], np.vstack([X, pos]))))
+            print(key, res, flush=True)
+
+
+def report():
+    d = load()
+    print("| site | E_b Ag | E_b Au | Au/Ag | q(Ag) | q(Au) | nearest Au |")
+    for name, _, _ in SYSTEMS:
+        a, b = d.get(f"{name} | Ag"), d.get(f"{name} | Au")
+        if a and b:
+            print(f"| {name} | {a['E_b']:.2f} | {b['E_b']:.2f} | {b['E_b']/a['E_b']:.2f} | {a['q_M_mulliken']:+.2f} | "
+                  f"{b['q_M_mulliken']:+.2f} | {b['nearest'][0][0]} {b['nearest'][0][1]} |")
+    for M in ("Ag", "Au"):
+        print(M, d.get(f"atom {M}"), d.get(f"dimer {M}2"))
+
+
+if __name__ == "__main__":
+    report() if "--report" in sys.argv else main()
