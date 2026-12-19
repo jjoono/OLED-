@@ -972,6 +972,39 @@
    "max_residual": 0.02471859999898193,
    "all_converged": false,
    "note": "checkpointed block Davidson (188) from 187 cycle-1 vectors"
+  },
+  "neutral": {
+   "states": [
+    {
+     "eV": 2.329,
+     "nm": 532.4,
+     "f": 0.0096
+    },
+    {
+     "eV": 2.735,
+     "nm": 453.3,
+     "f": 0.5756
+    },
+    {
+     "eV": 2.761,
+     "nm": 449.1,
+     "f": 0.5023
+    }
+   ],
+   "first_bright_eV": 2.735,
+   "first_bright_f": 0.5756,
+   "bright_below_3p1": [
+    {
+     "eV": 2.735,
+     "nm": 453.3,
+     "f": 0.5756
+    },
+    {
+     "eV": 2.761,
+     "nm": 449.1,
+     "f": 0.5023
+    }
+   ]
   }
  }
 }
