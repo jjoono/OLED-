@@ -107,7 +107,7 @@ def relax(S, X, M, start):
         e, g, mf = energy_grad(S, X, M, p, cache["dm"]); cache["dm"] = mf.make_rdm1(); cache["mf"] = mf; cache["n"] += 1
         return e, g
     r = minimize(f, np.asarray(start, float), jac=True, method="BFGS",
-                 options={"gtol": 2e-3, "maxiter": 40})   # 2e-3 Ha/A on 3 DOF
+                 options={"gtol": 5e-4, "maxiter": 40})   # 5e-4 Ha/A (0.014 eV/A) on 3 DOF
     return r.x, float(r.fun), cache["mf"], cache["n"], float(np.abs(r.jac).max())
 
 
