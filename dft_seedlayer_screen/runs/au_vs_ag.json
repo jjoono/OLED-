@@ -184,5 +184,37 @@
   "steps": 1,
   "gmax_Ha_per_A": 0.0,
   "seconds": 1168
+ },
+ "Ph3PO P=O | Ag partial": {
+  "pos": [
+   2.223598,
+   -0.303892,
+   4.020004
+  ],
+  "E": -1026.2238284893206,
+  "n": 1
+ },
+ "Ph3PO P=O | Ag": {
+  "E_b": 0.413,
+  "q_M_mulliken": -0.114,
+  "nearest": [
+   [
+    "O",
+    2.5
+   ],
+   [
+    "H",
+    2.959
+   ],
+   [
+    "H",
+    3.207
+   ]
+  ],
+  "steps": 1,
+  "gmax_Ha_per_A": 0.0002,
+  "seconds": 393,
+  "pbe0_atoms": 25,
+  "fragment": true
  }
 }
