@@ -116,15 +116,33 @@ def energy_grad(S, X, M, pos, dm0=None, frag=None):
     return e + r["energy"], g + r["gradient"][-1] / BOHR, mf
 
 
-def relax(S, X, M, start, frag=None, ckey=None):
-    cache = {"dm": None, "mf": None, "n": 0}
+def _hinv_from_hist(hist):
+    """Rebuild the BFGS inverse Hessian from saved (pos, grad) evaluations so a resumed run keeps its curvature."""
+    H = np.eye(3)
+    for (x0, g0), (x1, g1) in zip(hist[:-1], hist[1:]):
+        sk, yk = np.asarray(x1) - np.asarray(x0), np.asarray(g1) - np.asarray(g0)
+        sy = float(sk @ yk)
+        if sy <= 1e-10:
+            continue
+        r = 1.0 / sy; I = np.eye(3)
+        H = (I - r * np.outer(sk, yk)) @ H @ (I - r * np.outer(yk, sk)) + r * np.outer(sk, sk)
+    return H
+
+
+def relax(S, X, M, start, frag=None, ckey=None, prev=None):
+    hist = list((prev or {}).get("hist", []))
+    cache = {"dm": None, "mf": None, "n": (prev or {}).get("n", 0)}
     def f(p):
         e, g, mf = energy_grad(S, X, M, p, cache["dm"], frag); cache["dm"] = mf.make_rdm1(); cache["mf"] = mf; cache["n"] += 1
+        hist.append(([float(v) for v in p], [float(v) for v in g]))
         if ckey:
-            save(ckey, {"pos": [float(v) for v in p], "E": float(e), "n": cache["n"]})
+            save(ckey, {"pos": [float(v) for v in p], "E": float(e), "n": cache["n"], "hist": hist[-12:],
+                        "gmax": float(np.abs(g).max())})
         return e, g
-    r = minimize(f, np.asarray(start, float), jac=True, method="BFGS",
-                 options={"gtol": 5e-4, "maxiter": 40})   # 5e-4 Ha/A (0.014 eV/A) on 3 DOF
+    opts = {"gtol": 5e-4, "maxiter": 40}   # 5e-4 Ha/A (0.014 eV/A) on 3 DOF
+    if len(hist) >= 2:
+        opts["hess_inv0"] = _hinv_from_hist(hist)
+    r = minimize(f, np.asarray(start, float), jac=True, method="BFGS", options=opts)
     return r.x, float(r.fun), cache["mf"], cache["n"], float(np.abs(r.jac).max())
 
 
@@ -180,8 +198,11 @@ def main():
                 mf, e = q.scf(q.mol(frag[0], frag[1], 1)); e_mol = e + q.d3bj(S, X)
                 save(f"{name} | mol", float(e_mol))
             part = load().get(f"{key} partial")
-            st0 = np.array(part["pos"]) if part else start
-            pos, e_cx, mf, n, gmax = relax(S, X, M, st0, frag if len(frag[0]) != len(S) else None, f"{key} partial")
+            if part and part.get("hist"):   # resume from the lowest-energy point seen, with rebuilt curvature
+                st0 = np.array(part["pos"])
+            else:
+                st0 = np.array(part["pos"]) if part else start
+            pos, e_cx, mf, n, gmax = relax(S, X, M, st0, frag if len(frag[0]) != len(S) else None, f"{key} partial", part)
             eb = (e_mol + atom(M)["E"] - e_cx) * EV
             dist = sorted((float(np.linalg.norm(X[i] - pos)), S[i]) for i in range(len(S)))[:3]
             res = {"E_b": round(eb, 3), "q_M_mulliken": round(float(q.mulliken(mf)[-1]), 3),
