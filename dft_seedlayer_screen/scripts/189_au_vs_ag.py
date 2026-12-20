@@ -108,7 +108,7 @@ def frag_of(S, X, start):
 def energy_grad(S, X, M, pos, dm0=None, frag=None):
     FS, FX = frag if frag else (S, X)
     m = q.mol(FS + [M], np.vstack([FX, pos]), 2)   # closed-shell substrate + one s1 metal: doublet
-    mf, e = q.scf(m, dm0=dm0)
+    mf, e = q.scf(m, conv=1e-7, dm0=dm0)   # 1e-7 Ha: energy error << 1 meV, gradients fine
     g = mf.nuc_grad_method().kernel()[-1] / BOHR             # Ha/Angstrom on the metal
     from dftd3.interface import RationalDampingParam, DispersionModel
     mod = DispersionModel(np.array([q.Z[s] for s in S + [M]]), np.vstack([X, pos]) / BOHR)
@@ -175,7 +175,10 @@ def main():
             t0 = time.time()
             frag = frag_of(S, X, start)
             if e_mol is None:
+                e_mol = load().get(f"{name} | mol")
+            if e_mol is None:
                 mf, e = q.scf(q.mol(frag[0], frag[1], 1)); e_mol = e + q.d3bj(S, X)
+                save(f"{name} | mol", float(e_mol))
             part = load().get(f"{key} partial")
             st0 = np.array(part["pos"]) if part else start
             pos, e_cx, mf, n, gmax = relax(S, X, M, st0, frag if len(frag[0]) != len(S) else None, f"{key} partial")
