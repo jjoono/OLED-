@@ -91,8 +91,23 @@ def substrate(ref, rule):
     return S, X, M0
 
 
-def energy_grad(S, X, M, pos, dm0=None):
-    m = q.mol(S + [M], np.vstack([X, pos]), 2)   # closed-shell substrate + one s1 metal: doublet
+FRAG_MAX = int(os.environ.get("FRAG_MAX", "32"))   # larger molecules: 5 A fragment (149) for PBE0, D3 on whole
+
+
+def frag_of(S, X, start):
+    if len(S) <= FRAG_MAX:
+        return S, X
+    import importlib.util
+    os.environ.setdefault("FRAG_RCUT", "5.0")
+    sp = importlib.util.spec_from_file_location("f149", os.path.join(HERE, "149_fragment_pbe0.py"))
+    f149 = importlib.util.module_from_spec(sp); sp.loader.exec_module(f149)
+    FS, FX, _ = f149.fragment(S, X, np.asarray(start, float))
+    return FS, np.asarray(FX, float)
+
+
+def energy_grad(S, X, M, pos, dm0=None, frag=None):
+    FS, FX = frag if frag else (S, X)
+    m = q.mol(FS + [M], np.vstack([FX, pos]), 2)   # closed-shell substrate + one s1 metal: doublet
     mf, e = q.scf(m, dm0=dm0)
     g = mf.nuc_grad_method().kernel()[-1] / BOHR             # Ha/Angstrom on the metal
     from dftd3.interface import RationalDampingParam, DispersionModel
@@ -101,10 +116,12 @@ def energy_grad(S, X, M, pos, dm0=None):
     return e + r["energy"], g + r["gradient"][-1] / BOHR, mf
 
 
-def relax(S, X, M, start):
+def relax(S, X, M, start, frag=None, ckey=None):
     cache = {"dm": None, "mf": None, "n": 0}
     def f(p):
-        e, g, mf = energy_grad(S, X, M, p, cache["dm"]); cache["dm"] = mf.make_rdm1(); cache["mf"] = mf; cache["n"] += 1
+        e, g, mf = energy_grad(S, X, M, p, cache["dm"], frag); cache["dm"] = mf.make_rdm1(); cache["mf"] = mf; cache["n"] += 1
+        if ckey:
+            save(ckey, {"pos": [float(v) for v in p], "E": float(e), "n": cache["n"]})
         return e, g
     r = minimize(f, np.asarray(start, float), jac=True, method="BFGS",
                  options={"gtol": 5e-4, "maxiter": 40})   # 5e-4 Ha/A (0.014 eV/A) on 3 DOF
@@ -156,14 +173,18 @@ def main():
             if key in load():
                 continue
             t0 = time.time()
+            frag = frag_of(S, X, start)
             if e_mol is None:
-                mf, e = q.scf(q.mol(S, X, 1)); e_mol = e + q.d3bj(S, X)
-            pos, e_cx, mf, n, gmax = relax(S, X, M, start)
+                mf, e = q.scf(q.mol(frag[0], frag[1], 1)); e_mol = e + q.d3bj(S, X)
+            part = load().get(f"{key} partial")
+            st0 = np.array(part["pos"]) if part else start
+            pos, e_cx, mf, n, gmax = relax(S, X, M, st0, frag if len(frag[0]) != len(S) else None, f"{key} partial")
             eb = (e_mol + atom(M)["E"] - e_cx) * EV
             dist = sorted((float(np.linalg.norm(X[i] - pos)), S[i]) for i in range(len(S)))[:3]
             res = {"E_b": round(eb, 3), "q_M_mulliken": round(float(q.mulliken(mf)[-1]), 3),
                    "nearest": [(s, round(r, 3)) for r, s in dist], "steps": n, "gmax_Ha_per_A": round(gmax, 4),
-                   "seconds": round(time.time() - t0)}
+                   "seconds": round(time.time() - t0),
+                   "pbe0_atoms": len(frag[0]), "fragment": len(frag[0]) != len(S)}
             save(key, res)
             open(os.path.join(GEO, f"{name.replace(' ', '_').replace('/', '-')}_{M}.xyz"), "w").write(
                 f"{len(S)+1}\n{name} {M} relaxed, PBE0-D3/def2-SVP, substrate frozen, E_b={eb:.3f}\n" +
