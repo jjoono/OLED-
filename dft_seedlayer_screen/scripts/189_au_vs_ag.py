@@ -188,7 +188,10 @@ def dimer(M):
 def main():
     for M in ("Ag", "Au"):
         print(M, "atom", atom(M), "dimer", dimer(M), flush=True)
+    skip = [t.strip() for t in os.environ.get("SKIP_SITES", "").split(",") if t.strip()]   # defer slow secondary sites
     for name, ref, rule in SYSTEMS:
+        if name in skip:
+            print("skipping", name, flush=True); continue
         S, X, start = substrate(ref, rule)
         e_mol = None
         for M in ("Ag", "Au"):
