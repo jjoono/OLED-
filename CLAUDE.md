@@ -50,3 +50,20 @@
 
 - The author writes the text; edits are limited to grammar and to factual agreement with the
   results. Keep the author's wording and sentence structure when proofreading.
+- Exception on 2026-12-20: for `draft_1220/Manuscript_v2.docx` the author asked for provisional
+  sentences so that the draft is complete; these are highlighted in yellow and the author rewrites
+  them. This does not change the working mode for later proofreading.
+
+## Figures (state of 2026-12-20)
+
+- The author redrew Figs. 1–6 in Origin (`draft_1220/Manuscript_v1.docx`). Text and captions follow
+  these figures, not the older images in `figures_oe/`.
+- Fig. 1: (c) is the wavy surface (rms slope 1.0), not the hemispherical MLA; (e) compares the
+  ray-traced light reflected on the first pass with g(1 − B_T) for three structures (it no longer
+  shows the pass-resolved distribution, which overlaps Ref. [22]); (f) has dotted lines for p_mix/p.
+- Fig. 2 (decided 2026-12-17): the former panel (b) (device vs escape interface) is removed.
+  (b) is the gain for complete mixing at the escape interface against N_mix, (c) the gain of the
+  fully randomized model against p − p_mix; the planar interface is off scale in both.
+- Fig. 6 has no layout schematic: (a), (b) angular intensity, (c) total EQE, (d) angular factor.
+- The conclusions concern the angle-integrated efficiency. "Étendue limit" is used only for
+  p ≤ 1/n²; do not use it for a limit on the forward intensity.
