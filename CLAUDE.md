@@ -83,3 +83,16 @@
 - The nine hexagonal MLAs of the library are nine different lenslet designs: optima of the benchmark
   in S5 for the total EQE and for the EQE in polar bands (five hemispherical, four freeform). The
   labels "0-20", "20-40", ... are these target bands, not azimuthal sectors of one structure.
+
+## Fabricated devices: measurement set-up and ray tracing (stated by the author, 2026-12-20)
+
+- The devices were measured with an auxiliary Al reflector of the substrate size behind an air gap
+  of about 70 µm on the device side. The layout ray tracing behind the earlier Fig. 6 did not
+  contain it (light leaving through regions without the Al cathode was lost). Use
+  `labdev/gonio_az_aux.py` (reflector included, approximate) and
+  `figures_oe/fig6_devices_aux_reflector.xlsx`; the Methods must mention the reflector.
+- Green devices: the tooling factor was unreliable at the time, so the organic thicknesses may
+  differ from the targets. The measured bare profile requires B3PyMPM of about 60–70 nm (target
+  42 nm) but does not constrain TAPC; keep TAPC at its target (105 nm). The earlier pair 65/80 nm
+  is superseded. Other thicknesses cannot be computed in a checkout without
+  `selectivity/data/inputs.npz` (optical constants, git-ignored).
