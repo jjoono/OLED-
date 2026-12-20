@@ -473,5 +473,37 @@
   "pbe0_atoms": 30,
   "fragment": false
  },
- "HATCN aza pocket | mol": -1340.2760335884636
+ "HATCN aza pocket | mol": -1340.2760335884636,
+ "HATCN aza pocket | Au partial": {
+  "pos": [
+   -3.7738823614526344,
+   1.657688403968791,
+   -0.5236277714219975
+  ],
+  "E": -1476.0023107018412,
+  "n": 3
+ },
+ "HATCN aza pocket | Au": {
+  "E_b": 0.803,
+  "q_M_mulliken": 0.517,
+  "nearest": [
+   [
+    "N",
+    2.237
+   ],
+   [
+    "N",
+    2.238
+   ],
+   [
+    "C",
+    3.02
+   ]
+  ],
+  "steps": 3,
+  "gmax_Ha_per_A": 0.0004,
+  "seconds": 2848,
+  "pbe0_atoms": 30,
+  "fragment": false
+ }
 }
