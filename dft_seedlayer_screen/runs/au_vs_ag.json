@@ -280,5 +280,37 @@
   "seconds": 405,
   "pbe0_atoms": 9,
   "fragment": false
+ },
+ "Me2S thioether | Au partial": {
+  "pos": [
+   0.8917845185400859,
+   -1.1623091790184936,
+   -2.740287030616102
+  ],
+  "E": -613.3102547704427,
+  "n": 15
+ },
+ "Me2S thioether | Au": {
+  "E_b": 0.656,
+  "q_M_mulliken": -0.227,
+  "nearest": [
+   [
+    "S",
+    2.559
+   ],
+   [
+    "H",
+    3.302
+   ],
+   [
+    "H",
+    3.304
+   ]
+  ],
+  "steps": 15,
+  "gmax_Ha_per_A": 0.0001,
+  "seconds": 358,
+  "pbe0_atoms": 9,
+  "fragment": false
  }
 }
