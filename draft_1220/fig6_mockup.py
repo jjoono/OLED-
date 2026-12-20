@@ -1,5 +1,5 @@
 """Mock-up of the revised Fig. 6: panels (a), (b), (d) redrawn with the ray tracing that contains the auxiliary Al
-reflector (orange: nominal stack; green: B3PyMPM 65 nm, TAPC 105 nm); panel (c) is cut from the figure in the manuscript.
+reflector (orange: nominal stack; green: B3PyMPM 60 nm, EML 30.4 nm, TAPC 105 nm); panel (c) is cut from the figure in the manuscript.
 Lines in (a), (b) are splines through the simulated 10-degree points. Data: ../figures_oe/fig6_devices_aux_reflector.xlsx
 (Python, approximate reflector model). Run from draft_1220/:  python3 fig6_mockup.py"""
 import zipfile, io, numpy as np, openpyxl, matplotlib
@@ -10,7 +10,7 @@ plt.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Liberatio
 wb = openpyxl.load_workbook('../figures_oe/fig6_devices_aux_reflector.xlsx'); P = {}; F = {}
 for r in list(wb['profiles'].iter_rows(values_only=True))[2:]: P[(r[0], r[1], r[2])] = [v for v in r[3:12] if v is not None]
 for r in list(wb['angular_factor'].iter_rows(values_only=True))[1:]: F[(r[0], r[1], r[2])] = r[3]
-SIM = {'orange': 'with reflector (nominal stack)', 'green': 'with reflector (B3PyMPM 65 / TAPC 105)'}; OLD = {'orange': 'no reflector (nominal stack)', 'green': 'no reflector (B3PyMPM 65 / TAPC 80, earlier fit)'}
+SIM = {'orange': 'with reflector (nominal stack)', 'green': 'with reflector (B3PyMPM 60 / EML 30.4 / TAPC 105)'}; OLD = {'orange': 'no reflector (nominal stack)', 'green': 'no reflector (B3PyMPM 65 / TAPC 80, earlier fit)'}
 C = {'bare': '#4d4d4d', 'hemisphere': '#e8413c', 'freeform': '#1f6fd6'}; NM = ('bare', 'hemisphere', 'freeform')
 src = Image.open(io.BytesIO(zipfile.ZipFile('Manuscript_v4_endnote_fmt3.docx').read('word/media/image6.tiff'))).convert('RGBA')
 bg = Image.new('RGBA', src.size, 'white'); bg.alpha_composite(src); src = bg.convert('RGB'); W, H = src.size; dpi = 220

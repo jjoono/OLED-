@@ -94,7 +94,8 @@
 - Green devices: the tooling factor was unreliable at the time, so the organic thicknesses may
   differ from the targets. The measured bare profile requires B3PyMPM of about 60–70 nm (target
   42 nm) but does not constrain TAPC; keep TAPC at its target (105 nm). The earlier pair 65/80 nm
-  is superseded. With the reflector, B3PyMPM 65 nm / TAPC 105 nm reproduces the bare profile best
-  (`labdev/green_thickness_aux.py`); this is the value used for Fig. 6 and Supplement S6.
+  is superseded. Adopted (author, 2026-12-20): one factor for the B3PyMPM deposition, fitted to the
+  bare profile with the reflector included, gives B3PyMPM 60 nm and a co-host EML of 30.4 nm
+  (target 25 nm), TAPC 105 nm (`labdev/green_eml_aux.py`). Fig. 6 and Supplement S6 use this.
 - `selectivity/data/inputs.npz` (optical constants, git-ignored) is rebuilt with
   `selectivity/extract_inputs.py <path to nk_JH_total.mat>`; the author supplies the library file.
