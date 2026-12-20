@@ -61,6 +61,9 @@
 - Fig. 1: (c) is the wavy surface (rms slope 1.0), not the hemispherical MLA; (e) compares the
   ray-traced light reflected on the first pass with g(1 − B_T) for three structures (it no longer
   shows the pass-resolved distribution, which overlaps Ref. [22]); (f) has dotted lines for p_mix/p.
+- The pass-resolved angular distribution (light incident on the hemispherical MLA at pass k) is a
+  figure of the author's preprint, Ref. [22]. Do not use it in the main text or in the Supplement;
+  cite Ref. [22] for the trend instead (confirmed by the author, 2026-12-20).
 - Fig. 2 (decided 2026-12-17): the former panel (b) (device vs escape interface) is removed.
   (b) is the gain for complete mixing at the escape interface against N_mix, (c) the gain of the
   fully randomized model against p − p_mix; the planar interface is off scale in both.
@@ -71,8 +74,8 @@
 ## Supplement (state of 2026-12-20)
 
 - `draft_1220/Supplement_v1_KO.docx` is a Korean draft that follows the redrawn figures; the author
-  writes the English text from it. Sections: S1 model details (with Fig. S1, the pass-resolved
-  angular distribution that left the main text), S2 devices and structures, S3 reduced model
+  writes the English text from it. It has no figures. Sections: S1 model details, S2 devices and
+  structures, S3 reduced model
   (λ_eff is defined only here), S4 further results on the mixing position, S5 étendue limit and
   upper bounds, S6 fabricated devices.
 - Decided by the author: few numbers, no tables of results. Only two tables remain (device stacks,

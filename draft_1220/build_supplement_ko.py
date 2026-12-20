@@ -1,5 +1,6 @@
 """Korean draft of Supplement 1 for the manuscript of 2026-12-20 (draft_1220/Manuscript_v2.docx).
-The text follows the redrawn figures of the main text, keeps only the numbers that the argument needs, and replaces the
+The text follows the redrawn figures of the main text, has no figure of its own (the pass-resolved angular
+distribution is the figure of Ref. [22] and is not reused), keeps only the numbers that the argument needs, and replaces the
 tables of results by two short tables (device stacks, structure library). Numbers are Python results (selectivity/,
 labdev/) and are to be re-checked against the author's recalculation.
 Run from draft_1220/:  python3 build_supplement_ko.py   ->  Supplement_v1_KO.docx
@@ -89,10 +90,6 @@ EQ('*p*_{mix} = Σ_{*θ*} *q* *B*_{T} = (*p* − ⟨*B*_{T}^{2}⟩)/(1 − *p*) 
 P('여기서 ⟨·⟩는 *g*(*θ*)로 가중한 평균이고, *σ*_{*p*}^{2} = ⟨*B*_{T}^{2}⟩ − *p*^{2}을 이용하였다. 완전 혼합에서는 되돌아온 빛이 패스마다 *u* = *q* *R*_{LED}의 분포로 다시 입사한다. 따라서 식 (2)의 급수는 등비급수가 되고, 그 합이 식 (7)이다.')
 P('식 (7)은 완전 혼합의 기준값이며 상한이 아니라는 점에 유의해야 한다. *B*_{T}(*θ*)가 같더라도 식 (4)를 만족하는 반사 행렬은 여러 개 있을 수 있기 때문이다. 실제로 물결 표면 두 개에서는 *η*_{sta}가 *η*_{mix}보다 조금 높았으며, 그 차이는 0.4 pp 이내였다.')
 P('**두 번째 패스.** 균일한 복사휘도와 각도에 무관한 소자 반사율을 가정하면, 38개 구조 모두에서 두 번째 패스의 탈출 확률은 *p*_{mix}와 일치하였다. 실제 소자에서는 기판으로 전달되는 빛의 각도 분포와 *R*_{LED}(*θ*)가 이 가정과 다르므로 두 값이 정확히 같지는 않다. 예를 들어 Al 소자의 반구형 MLA에서 두 번째 패스의 탈출 확률은 0.93*p*이고, *p*_{mix}는 0.90*p*이다.')
-P('**패스에 따른 각도 분포.** 그림 S1은 반구형 MLA에 입사하는 빛의 각도 분포를 패스별로 나타낸 것이다. 첫 패스에서는 빛의 대부분이 *θ* < 60°의 범위에 있지만, 패스가 거듭될수록 빛은 탈출 확률이 낮은 큰 각도에 쌓인다. 이러한 경향은 다른 소자 구조에 대해 본문 참고문헌 [22]에서 보고된 것과 같다.')
-fp = doc.add_paragraph(); fp.alignment = WD_ALIGN_PARAGRAPH.CENTER; fp.paragraph_format.keep_with_next = True
-fp.add_run().add_picture('FigS1_pass_resolved.png', width=Cm(8.0))
-P('**그림 S1.** 반구형 MLA에 입사하는 빛의 패스별 각도 분포(Al 소자, *λ* = 550 nm). 각 곡선은 해당 패스에 입사한 빛의 합이 100%가 되도록 정규화하였다.', size=10)
 P('**수치 검증.** 광선의 수, 구조의 무작위 구현, 슈퍼셀의 크기, 각도 구간의 폭, 그리고 광선 추적으로 얻은 행렬의 대칭화 여부를 바꾸어도 *η*_{sta}의 변화는 0.4 pp 미만이었다. 두 편광을 따로 계산한 경우에도 완전 혼합의 이득은 같은 범위 안에서 일치하였다.')
 
 # ----------------------------------------------------------------------------------------------------------- S2
