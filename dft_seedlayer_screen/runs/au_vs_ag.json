@@ -440,5 +440,37 @@
   "seconds": 3201,
   "pbe0_atoms": 20,
   "fragment": false
+ },
+ "HATCN aza pocket | Ag partial": {
+  "pos": [
+   -3.808611,
+   1.67306,
+   -0.528493
+  ],
+  "E": -1487.266298161777,
+  "n": 1
+ },
+ "HATCN aza pocket | Ag": {
+  "E_b": 1.631,
+  "q_M_mulliken": 0.572,
+  "nearest": [
+   [
+    "N",
+    2.267
+   ],
+   [
+    "N",
+    2.268
+   ],
+   [
+    "C",
+    3.057
+   ]
+  ],
+  "steps": 1,
+  "gmax_Ha_per_A": 0.0002,
+  "seconds": 2892,
+  "pbe0_atoms": 30,
+  "fragment": false
  }
 }
