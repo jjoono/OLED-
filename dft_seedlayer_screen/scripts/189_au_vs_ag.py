@@ -130,7 +130,8 @@ def _hinv_from_hist(hist):
             continue
         r = 1.0 / sy; I = np.eye(3)
         H = (I - r * np.outer(sk, yk)) @ H @ (I - r * np.outer(yk, sk)) + r * np.outer(sk, sk)
-    return H
+    w, v = np.linalg.eigh(0.5 * (H + H.T))   # tiny, noisy steps can wreck conditioning: clamp to a sane range
+    return (v * np.clip(w, 0.2, 50.0)) @ v.T
 
 
 def relax(S, X, M, start, frag=None, ckey=None, prev=None):
