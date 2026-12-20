@@ -116,9 +116,13 @@ def energy_grad(S, X, M, pos, dm0=None, frag=None):
     return e + r["energy"], g + r["gradient"][-1] / BOHR, mf
 
 
+H0 = float(os.environ.get("RELAX_H0", "5.0"))   # initial inverse Hessian, A^2/Ha (k ~ 0.2 Ha/A^2 for M-adsorbate);
+# scipy's default identity gives 0.006 A first steps at 0.006 Ha/A and crawls along soft surface modes
+
+
 def _hinv_from_hist(hist):
     """Rebuild the BFGS inverse Hessian from saved (pos, grad) evaluations so a resumed run keeps its curvature."""
-    H = np.eye(3)
+    H = H0 * np.eye(3)
     for (x0, g0), (x1, g1) in zip(hist[:-1], hist[1:]):
         sk, yk = np.asarray(x1) - np.asarray(x0), np.asarray(g1) - np.asarray(g0)
         sy = float(sk @ yk)
@@ -140,8 +144,7 @@ def relax(S, X, M, start, frag=None, ckey=None, prev=None):
                         "gmax": float(np.abs(g).max())})
         return e, g
     opts = {"gtol": 5e-4, "maxiter": 40}   # 5e-4 Ha/A (0.014 eV/A) on 3 DOF
-    if len(hist) >= 2:
-        opts["hess_inv0"] = _hinv_from_hist(hist)
+    opts["hess_inv0"] = _hinv_from_hist(hist) if len(hist) >= 2 else H0 * np.eye(3)
     r = minimize(f, np.asarray(start, float), jac=True, method="BFGS", options=opts)
     return r.x, float(r.fun), cache["mf"], cache["n"], float(np.abs(r.jac).max())
 
