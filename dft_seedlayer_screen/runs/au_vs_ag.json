@@ -376,5 +376,37 @@
   "seconds": 245,
   "pbe0_atoms": 9,
   "fragment": false
+ },
+ "F4TCNQ nitrile | Ag partial": {
+  "pos": [
+   5.778348,
+   -2.759237,
+   -0.845227
+  ],
+  "E": -1220.5084950812,
+  "n": 1
+ },
+ "F4TCNQ nitrile | Ag": {
+  "E_b": 1.208,
+  "q_M_mulliken": 0.545,
+  "nearest": [
+   [
+    "N",
+    2.095
+   ],
+   [
+    "C",
+    3.094
+   ],
+   [
+    "F",
+    4.294
+   ]
+  ],
+  "steps": 1,
+  "gmax_Ha_per_A": 0.0001,
+  "seconds": 793,
+  "pbe0_atoms": 20,
+  "fragment": false
  }
 }
