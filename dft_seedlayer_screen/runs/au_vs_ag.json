@@ -312,5 +312,37 @@
   "seconds": 358,
   "pbe0_atoms": 9,
   "fragment": false
+ },
+ "thiophene S | Ag partial": {
+  "pos": [
+   1.1253782524070173,
+   4.8154768645380495,
+   -0.7464913031277367
+  ],
+  "E": -699.3875106312063,
+  "n": 8
+ },
+ "thiophene S | Ag": {
+  "E_b": 0.092,
+  "q_M_mulliken": -0.044,
+  "nearest": [
+   [
+    "S",
+    3.24
+   ],
+   [
+    "C",
+    4.612
+   ],
+   [
+    "C",
+    4.612
+   ]
+  ],
+  "steps": 8,
+  "gmax_Ha_per_A": 0.0002,
+  "seconds": 240,
+  "pbe0_atoms": 9,
+  "fragment": false
  }
 }
