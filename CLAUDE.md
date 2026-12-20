@@ -67,3 +67,16 @@
 - Fig. 6 has no layout schematic: (a), (b) angular intensity, (c) total EQE, (d) angular factor.
 - The conclusions concern the angle-integrated efficiency. "Étendue limit" is used only for
   p ≤ 1/n²; do not use it for a limit on the forward intensity.
+
+## Supplement (state of 2026-12-20)
+
+- `draft_1220/Supplement_v1_KO.docx` is a Korean draft that follows the redrawn figures; the author
+  writes the English text from it. Sections: S1 model details (with Fig. S1, the pass-resolved
+  angular distribution that left the main text), S2 devices and structures, S3 reduced model
+  (λ_eff is defined only here), S4 further results on the mixing position, S5 étendue limit and
+  upper bounds, S6 fabricated devices.
+- Decided by the author: few numbers, no tables of results. Only two tables remain (device stacks,
+  structure library); values that a main-text figure already shows are not repeated.
+- The nine hexagonal MLAs of the library are nine different lenslet designs: optima of the benchmark
+  in S5 for the total EQE and for the EQE in polar bands (five hemispherical, four freeform). The
+  labels "0-20", "20-40", ... are these target bands, not azimuthal sectors of one structure.
