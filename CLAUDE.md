@@ -39,7 +39,8 @@
 
 - The author recomputes all results with their own tools and replaces the data behind the
   figures: cavity quantities (P_sub, R_LED, A') with custom MATLAB codes (CPS model and
-  transfer-matrix method), BSDFs with LightTools (at least 5,000,000 rays per incident angle).
+  transfer-matrix method), BSDFs with LightTools. The ray count per incident angle is 50,000 (decided 2026-12-22; the earlier
+  "at least 5,000,000" was a placeholder). State the count that the final runs actually used.
   The Methods section describes these tools.
 - Until the replacement is done, the figures and numbers in the repository still come from the
   Python codes in selectivity/ and labdev/ (written with AI assistance). Do not describe them
