@@ -6,3 +6,6 @@ selectivity/data/
 selectivity/*.log
 multipass_reset/*.log
 labdev/*.log
+
+# generated LightTools element files (rebuilt by lighttools/bsdf_library/make_library_ents.py)
+lighttools/bsdf_library/ent/
