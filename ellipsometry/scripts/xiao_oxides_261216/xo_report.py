@@ -17,16 +17,17 @@ def nk(c, wl):
 
 def main():
     C = json.load(open(Z.OUT + 'mod_check.json')); wl = np.arange(246.0, 1000.1, 2.0)
-    fig, ax = plt.subplots(2, 4, figsize=(20, 8))
-    for j, mat in enumerate(MATS):
-        for c, col in zip([c for c in C if c['mat'] == mat], ('C0', 'C1', 'C2', 'C3', 'C4')):
+    mats = [m for m in MATS if any(c['mat'] == m for c in C)]; cols = ['C%d' % i for i in range(10)] + ['k', '0.5', 'navy', 'olive', 'teal']
+    fig, ax = plt.subplots(2, len(mats), figsize=(5 * len(mats) + 2, 8), squeeze=False)
+    for j, mat in enumerate(mats):
+        for c, col in zip([c for c in C if c['mat'] == mat], cols):
             N = nk(c, wl); lab = '%s: %.1f nm' % (c['name'], c['d_nm']) + (' + %.1f rough' % c['roughness_nm'] if c['roughness_nm'] > 0 else '') + ', MSE %.1f' % c['mse_file']
             ax[0, j].plot(wl, N.real, color=col, label=lab); ax[1, j].plot(wl, N.imag, color=col)
         ax[0, j].set_title(mat + ': n'); ax[1, j].set_title(mat + ': k'); ax[0, j].legend(fontsize=7)
         for a in ax[:, j]: a.set_xlabel('wavelength (nm)'); a.set_xlim(246, 1000); a.grid(alpha=0.3)
     fig.tight_layout(); fig.savefig(W + 'xo_nk.png', dpi=130); plt.close(fig)
-    fig, ax = plt.subplots(2, 4, figsize=(20, 8))
-    for j, mat in enumerate(MATS):
+    fig, ax = plt.subplots(2, len(mats), figsize=(5 * len(mats) + 2, 8), squeeze=False)
+    for j, mat in enumerate(mats):
         c = [c for c in C if c['mat'] == mat][0]; d = L.load(c['name'], F.LO, F.HI, 1); w = d['wl']; psi, dl = P.psidelta(*Z.stack(d, w, nk(c, w), c['d_nm'], c['roughness_nm']))
         for q in range(4):
             ax[0, j].plot(w[::3], d['psi'][::3, q], 'k.', ms=1.5); ax[0, j].plot(w, psi[:, q], color='C%d' % q, lw=1, label='%.0f deg' % d['ang'][q])

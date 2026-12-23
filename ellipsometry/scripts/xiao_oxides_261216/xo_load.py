@@ -7,6 +7,7 @@ import numpy as np
 DIR = _os.environ.get('XO_DIR', '.')
 ANG = np.array([45.0, 55.0, 65.0, 75.0])
 FILMS = tuple(['IZO_3_%d' % i for i in (1, 2, 3)] + ['SiO2_2_%d' % i for i in (1, 2, 3)] + ['Ta2O5_1_%d' % i for i in (1, 2, 3)] + ['largeZrO2_1_%d' % i for i in (1, 2, 3, 4, 5)])
+if _os.environ.get('XO_FILMS'): FILMS = tuple(_os.environ['XO_FILMS'].split(','))      # another list of names (Xiao_<name>.xlsx)
 _C = {}
 
 
