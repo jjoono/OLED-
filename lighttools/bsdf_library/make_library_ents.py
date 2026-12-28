@@ -93,6 +93,19 @@ for name, Hs, S, var in jobs:
 # ---------------------------------------------------------------- wavy surfaces: one file, StretchZ
 for sg in (0.2, 0.4, 0.7, 1.0, 1.5):
     rows.append(['W_slope%s' % sg, 'wavy surface', 'rms slope %s' % sg, 'wavy', 'wavy_P7_slope1.1.ent', 0.1, sg, 'one element of 7 x 7 periods, XSpacing = YSpacing = zone = 8.4 at Scale 0.1'])
+# ---------------------------------------------------------------- resolution test for the supercell grids (2026-12-28)
+# A_shape0.0 (identical lenslets on the regular lattice) traced in LightTools with the 0.05 grid gave N_mix 4.6 where the
+# Python tracing has 7.1: the grid rounds the creases between touching lenslets. Two test elements of the same structure:
+#   A_shape0.0_lenslet  one lenslet with the smooth continuation, for the hexagonal model (no crease in the grid)
+#   A_shape0.0_d025     the supercell tile with half the grid spacing
+name0, Hs0, S0, _ = jobs[0]; f0 = PchipInterpolator(r, Hs0[0]); s0 = float(f0.derivative()(1.0))
+g2 = np.linspace(-1.2138837776006681, 1.2138837776006681, 241); X2, Y2 = np.meshgrid(g2, g2); R2 = np.hypot(X2, Y2)
+write('A_shape0.0_lenslet', g2, g2, np.where(R2 <= 1, f0(np.clip(R2, 0, 1)), -0.25 * np.tanh(abs(s0) * (R2 - 1) / 0.25)))
+rows.append(['A_shape0.0_lenslet', 'random MLA', 'resolution test: single lenslet of A_shape0.0', 'hex', 'A_shape0.0_lenslet.1.ent', 1.0, 1.0, 'as the hexagonal MLAs'])
+DG2 = 0.025; gx2 = np.linspace(-WX / 2 - MG, WX / 2 + MG, int(round((WX + 2 * MG) / DG2)) + 1); gy2 = np.linspace(-WY / 2 - MG, WY / 2 + MG, int(round((WY + 2 * MG) / DG2)) + 1)
+write('A_shape0.0_d025', gx2, gy2, height(Hs0, S0, *np.meshgrid(gx2, gy2)), WX, WY)
+rows.append(['A_shape0.0_d025', 'random MLA', 'resolution test: A_shape0.0 with grid spacing 0.025', 'random', 'A_shape0.0_d025.1.ent', 0.1, 1.0, 'as the random MLAs'])
+chk.append('A_shape0.0_lenslet height %.4f, rim slope %.2f, grid 241 x 241; A_shape0.0_d025 grid %d x %d' % (f0(0.0), s0, len(gx2), len(gy2)))
 with open('structures.csv', 'w', newline='') as fo:
     w = csv.writer(fo); w.writerow(['name', 'class', 'varied', 'group', 'ent_file', 'Scale', 'StretchZ', 'placement']); w.writerows(rows)
 open('structures_check.txt', 'w').write('\n'.join(chk) + '\n'); print('\n'.join(chk)); print(len(rows), 'structures')
