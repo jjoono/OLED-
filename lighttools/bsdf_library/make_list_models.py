@@ -51,5 +51,5 @@ Z = np.where(RR <= r0, np.sqrt(np.clip(1 - RR ** 2, 0, None)), np.where(RR <= 1,
 write('hemisphere_lenslet', g, g, Z)
 SRC = (2 * K * A * SQ3, 3 * K * A)                                   # source: width (zone Y direction) 41.57 = two supercell periods, height (zone X direction) 36 = three periods
 model('list_regular', centres(np.zeros((K, K, 4)) + [0, 0, 1, 0], 1.0), *SRC)           # control: regular lattice, to be run with A_shape0.0_lenslet
-for d in (0.05,):
+for d in (0.05, 0.1, 0.2, 0.3):
     model('C_jitter%s' % d, centres(JOB['C_jitter%s' % d][1], 1.0 + 2 * d + 0.05), *SRC)

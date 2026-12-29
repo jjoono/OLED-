@@ -108,7 +108,8 @@ rows.append(['A_shape0.0_d025', 'random MLA', 'resolution test: A_shape0.0 with 
 chk.append('A_shape0.0_lenslet height %.4f, rim slope %.2f, grid 241 x 241; A_shape0.0_d025 grid %d x %d' % (f0(0.0), s0, len(gx2), len(gy2)))
 # ---------------------------------------------------------------- list-placement models (make_list_models.py): one lenslet at listed positions
 rows.append(['list_regular', 'random MLA', 'control: regular lattice by list placement (should equal A_shape0.0_lenslet)', 'list', 'A_shape0.0_lenslet.1.ent', 1.0, 1.0, 'open lts/bsdf_list_regular.1.lts'])
-rows.append(['C_jitter0.05_list', 'random MLA', 'lenslet position, jitter 0.05, by list placement', 'list', 'hemisphere_lenslet.1.ent', 1.0, 1.0, 'open lts/bsdf_C_jitter0.05.1.lts'])
+for d in (0.05, 0.1, 0.2, 0.3):
+    rows.append(['C_jitter%s_list' % d, 'random MLA', 'lenslet position, jitter %s, by list placement' % d, 'list', 'hemisphere_lenslet.1.ent', 1.0, 1.0, 'open lts/bsdf_C_jitter%s.1.lts' % d])
 with open('structures.csv', 'w', newline='') as fo:
     w = csv.writer(fo); w.writerow(['name', 'class', 'varied', 'group', 'ent_file', 'Scale', 'StretchZ', 'placement']); w.writerows(rows)
 open('structures_check.txt', 'w').write('\n'.join(chk) + '\n'); print('\n'.join(chk)); print(len(rows), 'structures')

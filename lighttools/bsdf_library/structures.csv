@@ -34,3 +34,6 @@ A_shape0.0_lenslet,random MLA,resolution test: single lenslet of A_shape0.0,hex,
 A_shape0.0_d025,random MLA,resolution test: A_shape0.0 with grid spacing 0.025,random,A_shape0.0_d025.1.ent,0.1,1.0,as the random MLAs
 list_regular,random MLA,control: regular lattice by list placement (should equal A_shape0.0_lenslet),list,A_shape0.0_lenslet.1.ent,1.0,1.0,open lts/bsdf_list_regular.1.lts
 C_jitter0.05_list,random MLA,"lenslet position, jitter 0.05, by list placement",list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C_jitter0.05.1.lts
+C_jitter0.1_list,random MLA,"lenslet position, jitter 0.1, by list placement",list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C_jitter0.1.1.lts
+C_jitter0.2_list,random MLA,"lenslet position, jitter 0.2, by list placement",list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C_jitter0.2.1.lts
+C_jitter0.3_list,random MLA,"lenslet position, jitter 0.3, by list placement",list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C_jitter0.3.1.lts
