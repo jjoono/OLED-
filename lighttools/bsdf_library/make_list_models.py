@@ -58,6 +58,33 @@ def model(name, P, src_w, src_h, scale=None, stretch=None):
     d = np.sqrt(((P[:, None, :] - P[None, :400, :]) ** 2).sum(2)); d[d == 0] = 9
     print('%-22s %5d lenslets, nearest-neighbour distance min %.3f, Scale %s, StretchZ %s' % (name, n, d.min(), 'constant' if scale is None else '%.3f..%.3f' % (min(scale), max(scale)), 'constant' if stretch is None else '%.3f..%.3f' % (min(stretch), max(stretch))))
 
+def model_zones(name, zones, src_w, src_h):
+    """Several texture zones on the same face, each with its own list of positions (and, later, its own lenslet element).
+    The zone block of the one-zone template is repeated; the handles assigned inside it get new numbers and the entity,
+    primitive and zone names a suffix, as in a model saved by LightTools with two zones (multi_texture_test.lts)."""
+    L = list(LTS)
+    z0 = next(i for i, l in enumerate(L) if '$ORAPropertyZoneObj create' in l and 'VariableSpacedTexture create' in L[i + 2]); z1 = next(i for i, l in enumerate(L) if 'addPropertyZone:' in l)
+    blk = L[z0:z1 + 1]; handles = sorted(set(re.findall(r'-> (\$\w+_\d+)', '\n'.join(blk))), key=len, reverse=True); out = []
+    for k, P in enumerate(zones):
+        b = list(blk); n = len(P)
+        i0 = next(i for i, l in enumerate(b) if 'ZoneTextureListPlacement create' in l); i1 = next(i for i, l in enumerate(b) if 'setPlacement: $ZoneTextureListPlacement_0' in l)
+        sub = b[i0:i1 + 1]; old = int(re.search(r'setNumCells: (\d+);', '\n'.join(sub)).group(1))
+        a = [i for i, l in enumerate(sub) if l.strip().startswith('setArrCol:')]; cut = next(q for q in range(1, len(a)) if a[q] != a[q - 1] + 1)
+        ch = lambda v: ['\tsetArrCol:  { ' + ' '.join(lt(t) for t in v[q:q + 200]) + '  } ;' for q in range(0, len(v), 200)]
+        sub = sub[:a[0]] + ch(P[:, 0]) + sub[a[cut - 1] + 1:a[cut]] + ch(P[:, 1]) + sub[a[-1] + 1:]
+        b[i0:i1 + 1] = [l.replace('setNumCells: %d;' % old, 'setNumCells: %d;' % n).replace('setYDim: %d;' % old, 'setYDim: %d;' % n).replace('setDim: %d;' % old, 'setDim: %d;' % n) for l in sub]
+        if k:
+            t = '\n'.join(b)
+            for h in handles:
+                base, num = h.rsplit('_', 1); t = re.sub(re.escape(h) + r'(?!\d)', '%s_%d' % (base, 1000 * k + int(num)), t)
+            t = t.replace('setName: "FreeformEntity";', 'setName: "FreeformEntity_%d";' % k).replace('setName: "LensElementPrimitive_1";', 'setName: "LensElementPrimitive_%d";' % (k + 1)).replace('setName: "Texture";', 'setName: "Texture_%d";' % k)
+            b = t.split('\n')
+        out += b
+    L[z0:z1 + 1] = out; t = '\n'.join(L)
+    t, k1 = re.subn(r'restoreRectWidth: [^;]+;', 'restoreRectWidth: %s;' % lt(src_w), t); t, k2 = re.subn(r'restoreRectHeight: [^;]+;', 'restoreRectHeight: %s;' % lt(src_h), t); assert (k1, k2) == (1, 1)
+    assert t.count('addPropertyZone:') == len(zones) and len(set(re.findall(r'create -> (\$\w+_\d+)', t))) == len(re.findall(r'create -> (\$\w+_\d+)', t))
+    open('lts/bsdf_%s.1.lts' % name, 'w', newline='\n').write(t); print('%-22s %d zones with %s lenslets' % (name, len(zones), [len(P) for P in zones]))
+
 # exact hemisphere used by the position-jitter structures; the outer 1 % of the radius is a straight segment to the rim
 g = np.linspace(-1.2138837776006681, 1.2138837776006681, 241); X, Y = np.meshgrid(g, g); RR = np.hypot(X, Y); r0 = 0.99; h0 = np.sqrt(1 - r0 ** 2); sl = h0 / (1 - r0)
 Z = np.where(RR <= r0, np.sqrt(np.clip(1 - RR ** 2, 0, None)), np.where(RR <= 1, h0 * (1 - RR) / (1 - r0), -0.25 * np.tanh(sl * (RR - 1) / 0.25)))
@@ -71,3 +98,6 @@ for d in (0.05, 0.1, 0.2, 0.3):
 for a in (0.2, 0.4, 0.6):                                                               # height spread: StretchZ = lenslet height / radius
     Hs, S = JOB['B_aspect%s' % a]; P, si, sj = centres(S, 1.0)
     model('B_aspect%s' % a, P, *SRC, stretch=Hs[S[si, sj, 3].astype(int), 0])
+# control for several zones on one face: the regular lattice split by rows into two zones with the same lenslet; must equal list_regular
+P, si, sj = centres(np.zeros((K, K, 4)) + [0, 0, 1, 0], 1.0)
+model_zones('zones_regular', [P[sj % 2 == 0], P[sj % 2 == 1]], *SRC)
