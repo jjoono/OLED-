@@ -33,6 +33,13 @@ W_slope1.5,wavy surface,rms slope 1.5,wavy,wavy_P7_slope1.1.ent,0.1,1.5,"one ele
 A_shape0.0_lenslet,random MLA,resolution test: single lenslet of A_shape0.0,hex,A_shape0.0_lenslet.1.ent,1.0,1.0,as the hexagonal MLAs
 A_shape0.0_d025,random MLA,resolution test: A_shape0.0 with grid spacing 0.025,random,A_shape0.0_d025.1.ent,0.1,1.0,as the random MLAs
 list_regular,random MLA,control: regular lattice by list placement (should equal A_shape0.0_lenslet),list,A_shape0.0_lenslet.1.ent,1.0,1.0,open lts/bsdf_list_regular.1.lts
+C2_jitter0.05_r20_list,random MLA,by list placement with per-lenslet Scale / StretchZ,list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C2_jitter0.05_r20.1.lts
+C2_jitter0.1_r20_list,random MLA,by list placement with per-lenslet Scale / StretchZ,list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C2_jitter0.1_r20.1.lts
+C2_jitter0.2_r20_list,random MLA,by list placement with per-lenslet Scale / StretchZ,list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C2_jitter0.2_r20.1.lts
+C2_jitter0.3_r20_list,random MLA,by list placement with per-lenslet Scale / StretchZ,list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C2_jitter0.3_r20.1.lts
+B_aspect0.2_list,random MLA,by list placement with per-lenslet Scale / StretchZ,list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_B_aspect0.2.1.lts
+B_aspect0.4_list,random MLA,by list placement with per-lenslet Scale / StretchZ,list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_B_aspect0.4.1.lts
+B_aspect0.6_list,random MLA,by list placement with per-lenslet Scale / StretchZ,list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_B_aspect0.6.1.lts
 C_jitter0.05_list,random MLA,"lenslet position, jitter 0.05, by list placement",list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C_jitter0.05.1.lts
 C_jitter0.1_list,random MLA,"lenslet position, jitter 0.1, by list placement",list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C_jitter0.1.1.lts
 C_jitter0.2_list,random MLA,"lenslet position, jitter 0.2, by list placement",list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C_jitter0.2.1.lts

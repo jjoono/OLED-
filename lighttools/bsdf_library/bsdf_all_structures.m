@@ -5,6 +5,7 @@
 %   GROUP = 'hex'    : 육각 배치 모델 (hexagonal_half_sphere_MLA_BSDF 계열), 9개
 %   GROUP = 'random' : 사각 배치 모델 (wavysurface_1 계열, 간격 1.2 x 2.07846, 광원 1.2 x 2.07846), 17개
 %   GROUP = 'wavy'   : 사각 배치 모델 (wavysurface_1 계열, 요소 하나, 광원 1.2 x 1.2), 5개
+%   GROUP = 'list'   : 목록 배치 모델. 구조마다 lts\bsdf_<이름>.1.lts 를 직접 열고 ONLY 로 그 구조 하나만 돌린다
 % 그룹 안에서 이 스크립트가 바꾸는 것은 요소 파일, Scale, StretchZ, 굴절률, 입사각뿐이다.
 % 배치 간격, 영역 크기, 광원 크기는 모델에서 미리 맞춰 둔다.
 %
@@ -93,16 +94,20 @@ for k = 1:height(T)
     ltml.LTDbSet(lt, Key, 'Filename', ['"' entPath '"']);
 
     % --- Scale, StretchZ (설정 후 되읽어 확인) ---
-    List = ltml.LTDbList(lt, 'TEXTURE_ZONE_EXTENT[1]', 'TEXTURE_PARAMETER');
-    Key  = ltml.LTListByName(lt, List, 'Scale');
-    ltml.LTDbSet(lt, Key, 'Value', T.Scale(k));
-    vS = ltml.LTDbGet(lt, Key, 'Value');
-    List = ltml.LTDbList(lt, 'TEXTURE_ZONE_EXTENT[1]', 'TEXTURE_PARAMETER');
-    Key  = ltml.LTListByName(lt, List, 'StretchZ');
-    ltml.LTDbSet(lt, Key, 'Value', T.StretchZ(k));
-    vZ = ltml.LTDbGet(lt, Key, 'Value');
-    if ~isfinite(vS) || ~isfinite(vZ) || abs(vS - T.Scale(k)) > TOL_SET || abs(vZ - T.StretchZ(k)) > TOL_SET
-        error('Scale/StretchZ 설정 실패 (읽은 값 %g, %g / 목표 %g, %g)', vS, vZ, T.Scale(k), T.StretchZ(k));
+    %   그룹 'list' 의 모델은 렌즈별 Scale / StretchZ 가 .lts 안에 목록으로 들어 있다. 여기서 상수 값을 넣으면
+    %   그 목록을 덮어쓸 수 있으므로 건드리지 않는다.
+    if ~strcmp(GROUP, 'list')
+        List = ltml.LTDbList(lt, 'TEXTURE_ZONE_EXTENT[1]', 'TEXTURE_PARAMETER');
+        Key  = ltml.LTListByName(lt, List, 'Scale');
+        ltml.LTDbSet(lt, Key, 'Value', T.Scale(k));
+        vS = ltml.LTDbGet(lt, Key, 'Value');
+        List = ltml.LTDbList(lt, 'TEXTURE_ZONE_EXTENT[1]', 'TEXTURE_PARAMETER');
+        Key  = ltml.LTListByName(lt, List, 'StretchZ');
+        ltml.LTDbSet(lt, Key, 'Value', T.StretchZ(k));
+        vZ = ltml.LTDbGet(lt, Key, 'Value');
+        if ~isfinite(vS) || ~isfinite(vZ) || abs(vS - T.Scale(k)) > TOL_SET || abs(vZ - T.StretchZ(k)) > TOL_SET
+            error('Scale/StretchZ 설정 실패 (읽은 값 %g, %g / 목표 %g, %g)', vS, vZ, T.Scale(k), T.StretchZ(k));
+        end
     end
 
     % --- 입사각 루프 (중간 저장분이 있으면 이어서) ---

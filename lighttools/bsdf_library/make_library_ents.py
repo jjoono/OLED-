@@ -108,6 +108,8 @@ rows.append(['A_shape0.0_d025', 'random MLA', 'resolution test: A_shape0.0 with 
 chk.append('A_shape0.0_lenslet height %.4f, rim slope %.2f, grid 241 x 241; A_shape0.0_d025 grid %d x %d' % (f0(0.0), s0, len(gx2), len(gy2)))
 # ---------------------------------------------------------------- list-placement models (make_list_models.py): one lenslet at listed positions
 rows.append(['list_regular', 'random MLA', 'control: regular lattice by list placement (should equal A_shape0.0_lenslet)', 'list', 'A_shape0.0_lenslet.1.ent', 1.0, 1.0, 'open lts/bsdf_list_regular.1.lts'])
+for nm in ['C2_jitter%s_r20' % d for d in (0.05, 0.1, 0.2, 0.3)] + ['B_aspect%s' % a for a in (0.2, 0.4, 0.6)]:
+    rows.append([nm + '_list', 'random MLA', 'by list placement with per-lenslet Scale / StretchZ', 'list', 'hemisphere_lenslet.1.ent', 1.0, 1.0, 'open lts/bsdf_%s.1.lts' % nm])
 for d in (0.05, 0.1, 0.2, 0.3):
     rows.append(['C_jitter%s_list' % d, 'random MLA', 'lenslet position, jitter %s, by list placement' % d, 'list', 'hemisphere_lenslet.1.ent', 1.0, 1.0, 'open lts/bsdf_C_jitter%s.1.lts' % d])
 with open('structures.csv', 'w', newline='') as fo:

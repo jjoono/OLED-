@@ -5,8 +5,9 @@ A_shape0.0 where the single-lenslet element and the Python tracing both give 7.0
 Template: lts_template/hex_list_template.lts, the author's hexagonal BSDF model saved with the placement switched to
 "List" (ZoneTextureListPlacement: two arrays X, Y in chunks of 200 values). Replaced: the two position arrays and their
 sizes, and the size of the rectangular source (several supercells, so that the 36 lenslets are sampled evenly).
-The list holds positions only; Scale and StretchZ stay texture-wide constants, so only structures whose lenslets are
-identical can be built this way (position jitter). Lens centres use the coordinates of the Python tracing
+Scale and StretchZ can also be given per lenslet (texture parameters of the type "List", one value per list entry;
+template lts_template/hex_list_param_template.lts), which covers the radius spread and the height spread. Lenslets with
+different profiles (shape spread) cannot be built this way. Lens centres use the coordinates of the Python tracing
 (multipass_reset/hftrace_gen._surf_lens): (i A + j A/2 + jx, j A sqrt(3)/2 + jy), A = 2, site (i mod 6, j mod 6).
 
 Output: lts/bsdf_<name>.1.lts and ent/hemisphere_lenslet.1.ent. Run from lighttools/bsdf_library/: python3 make_list_models.py"""
@@ -16,6 +17,7 @@ exec(src[:src.index('# ---------------------------------------------------------
 exec(src[src.index('# ---------------------------------------------------------------- random MLAs'):src.index('WX, WY, DG, MG')])   # jobs (same random sequence)
 JOB = {n: (Hs, S) for n, Hs, S, _ in jobs}
 LTS = open('lts_template/hex_list_template.lts').read().split('\n')
+LTSP = open('lts_template/hex_list_param_template.lts').read().split('\n')    # the same model saved with Scale and StretchZ of the type 'List'
 ZX, ZY = 346.4101615137755 / 2, 100.0                                 # half size of the texture zone in the template
 
 def lt(v):
@@ -27,11 +29,13 @@ def centres(S, margin):
     for jj in range(-80, 81):
         for ii in range(-140, 141):
             jx, jy, rad, _ = S[ii % K, jj % K]; x = ii * A + jj * A / 2 + jx; y = jj * A * SQ3 / 2 + jy
-            if abs(x) <= ZX - margin and abs(y) <= ZY - margin: out.append((x, y))
-    return np.array(out)
+            if abs(x) <= ZX - margin and abs(y) <= ZY - margin: out.append((x, y, ii % K, jj % K))
+    out = np.array(out); return out[:, :2], out[:, 2].astype(int), out[:, 3].astype(int)
 
-def model(name, P, src_w, src_h):
-    L = list(LTS); n = len(P)
+def model(name, P, src_w, src_h, scale=None, stretch=None):
+    """scale, stretch: per-lenslet Scale and StretchZ in list order (texture parameters of the type 'List'); None = constant 1."""
+    par = scale is not None or stretch is not None
+    L = list(LTSP if par else LTS); n = len(P)
     i0 = next(i for i, l in enumerate(L) if 'ZoneTextureListPlacement create' in l); i1 = next(i for i, l in enumerate(L) if 'setPlacement: $ZoneTextureListPlacement_0' in l)
     blk = L[i0:i1 + 1]; old = int(re.search(r'setNumCells: (\d+);', '\n'.join(blk)).group(1))
     a = [i for i, l in enumerate(blk) if l.strip().startswith('setArrCol:')]; cut = next(k for k in range(1, len(a)) if a[k] != a[k - 1] + 1)
@@ -39,17 +43,31 @@ def model(name, P, src_w, src_h):
     def chunks(v): return ['\tsetArrCol:  { ' + ' '.join(lt(t) for t in v[k:k + 200]) + '  } ;' for k in range(0, len(v), 200)]
     new = blk[:xs[0]] + chunks(P[:, 0]) + blk[xs[1] + 1:ys[0]] + chunks(P[:, 1]) + blk[ys[1] + 1:]
     new = [l.replace('setNumCells: %d;' % old, 'setNumCells: %d;' % n).replace('setYDim: %d;' % old, 'setYDim: %d;' % n).replace('setDim: %d;' % old, 'setDim: %d;' % n) for l in new]
-    L[i0:i1 + 1] = new; t = '\n'.join(L)
-    assert t.count('setDim: %d;' % n) == 2 and t.count('setNumCells: %d;' % n) == 1
+    L[i0:i1 + 1] = new
+    if par:                                                          # one "setNextValue" line per lenslet, in list order
+        for pname, v in (('Scale', scale), ('StretchZ', stretch)):
+            v = np.ones(n) if v is None else np.asarray(v, float); assert len(v) == n
+            j0 = next(i for i, l in enumerate(L) if 'setParameterName: "%s";' % pname in l and 'ZoneTextureListParameter' in ''.join(L[i - 4:i]))
+            j1 = next(i for i in range(j0, len(L)) if 'set%sParameter: $ZoneTextureListParameter' % pname in L[i])
+            ind = L[j0][:len(L[j0]) - len(L[j0].lstrip())]; assert all('setNextValue' in l for l in L[j0 + 1:j1])
+            L[j0 + 1:j1] = [ind + 'setNextValue: %s;' % lt(t) for t in v]
+    t = '\n'.join(L)
+    assert t.count('setDim: %d;' % n) == 2 and t.count('setNumCells: %d;' % n) == 1 and (not par or t.count('setNextValue:') == 2 * n)
     t, k1 = re.subn(r'restoreRectWidth: [^;]+;', 'restoreRectWidth: %s;' % lt(src_w), t); t, k2 = re.subn(r'restoreRectHeight: [^;]+;', 'restoreRectHeight: %s;' % lt(src_h), t); assert (k1, k2) == (1, 1)
     open('lts/bsdf_%s.1.lts' % name, 'w', newline='\n').write(t)
-    d = np.sqrt(((P[:, None, :] - P[None, :400, :]) ** 2).sum(2)); d[d == 0] = 9; print('%-22s %5d lenslets, nearest-neighbour distance min %.3f (2 = touching), source %g x %g' % (name, n, d.min(), src_w, src_h))
+    d = np.sqrt(((P[:, None, :] - P[None, :400, :]) ** 2).sum(2)); d[d == 0] = 9
+    print('%-22s %5d lenslets, nearest-neighbour distance min %.3f, Scale %s, StretchZ %s' % (name, n, d.min(), 'constant' if scale is None else '%.3f..%.3f' % (min(scale), max(scale)), 'constant' if stretch is None else '%.3f..%.3f' % (min(stretch), max(stretch))))
 
 # exact hemisphere used by the position-jitter structures; the outer 1 % of the radius is a straight segment to the rim
 g = np.linspace(-1.2138837776006681, 1.2138837776006681, 241); X, Y = np.meshgrid(g, g); RR = np.hypot(X, Y); r0 = 0.99; h0 = np.sqrt(1 - r0 ** 2); sl = h0 / (1 - r0)
 Z = np.where(RR <= r0, np.sqrt(np.clip(1 - RR ** 2, 0, None)), np.where(RR <= 1, h0 * (1 - RR) / (1 - r0), -0.25 * np.tanh(sl * (RR - 1) / 0.25)))
 write('hemisphere_lenslet', g, g, Z)
 SRC = (2 * K * A * SQ3, 3 * K * A)                                   # source: width (zone Y direction) 41.57 = two supercell periods, height (zone X direction) 36 = three periods
-model('list_regular', centres(np.zeros((K, K, 4)) + [0, 0, 1, 0], 1.0), *SRC)           # control: regular lattice, to be run with A_shape0.0_lenslet
+model('list_regular', centres(np.zeros((K, K, 4)) + [0, 0, 1, 0], 1.0)[0], *SRC)        # control: regular lattice, to be run with A_shape0.0_lenslet
 for d in (0.05, 0.1, 0.2, 0.3):
-    model('C_jitter%s' % d, centres(JOB['C_jitter%s' % d][1], 1.0 + 2 * d + 0.05), *SRC)
+    model('C_jitter%s' % d, centres(JOB['C_jitter%s' % d][1], 1.0 + 2 * d + 0.05)[0], *SRC)
+    S = JOB['C2_jitter%s_r20' % d][1]; P, si, sj = centres(S, 1.2 + 2 * d + 0.05)        # radius spread: Scale = lenslet radius (the height scales with it)
+    model('C2_jitter%s_r20' % d, P, *SRC, scale=S[si, sj, 2])
+for a in (0.2, 0.4, 0.6):                                                               # height spread: StretchZ = lenslet height / radius
+    Hs, S = JOB['B_aspect%s' % a]; P, si, sj = centres(S, 1.0)
+    model('B_aspect%s' % a, P, *SRC, stretch=Hs[S[si, sj, 3].astype(int), 0])
