@@ -135,7 +135,16 @@ def origins(vx, vy, ext_x, ext_y):
     return np.array([(x, y) for x, y in out if -ZX + 1 <= x and x + ext_x <= ZX - 1 and -ZY + 1 <= y and y + ext_y <= ZY - 1])
 
 gu = np.linspace(-1.2138837776006681, 1.2138837776006681, 141); XU, YU = np.meshgrid(gu, gu); RU = np.hypot(XU, YU)
-def lens_grid(h):                                                     # h: profile table on r (height / radius), smooth continuation outside the aperture
+def lens_grid(h, fix=False):
+    """h: profile table on r (height / radius); smooth continuation outside the aperture.
+    fix (shape-spread lenslets; LightTools crashed on loading A_shape1.0 built from the raw tables): (1) the profile is
+    smoothed over 0.012 of the radius, so that the near-vertical walls (slope up to 58) span more than one grid cell and
+    the interpolated surface does not undershoot; (2) the height is kept above 0.01 (1 - rho^2), so that the lenslet
+    surface nowhere lies in the base plane (seven profiles of A_shape1.0 are zero over part of the radius)."""
+    if fix:
+        from scipy.ndimage import gaussian_filter1d
+        e = np.concatenate([h[:0:-1], h, -h[-2::-1]]); h = gaussian_filter1d(e, 0.012 / (r[1] - r[0]), mode='nearest')[len(h) - 1:2 * len(h) - 1]   # even at the centre, odd at the rim
+        h = np.maximum(h, 0.01 * (1 - r ** 2))
     sl = abs(float((h[-1] - h[-9]) / (r[-1] - r[-9]))); return np.where(RU <= 1, np.interp(np.clip(RU, 0, 1), r, h), -0.25 * np.tanh(sl * (RU - 1) / 0.25))
 H00 = JOB['A_shape0.0'][0][0]
 union_ent('union2_regular', [(0.0, 0.0, lens_grid(H00)), (1.0, SQ3, lens_grid(H00))], gu)                     # control 1: the form LightTools saved
@@ -143,5 +152,5 @@ model('union2_regular', origins((2.0, 0.0), (0.0, 2 * SQ3), 1.0 + 1, SQ3 + 1), *
 site = [(i, j) for j in range(K) for i in range(K)]; VX, VY = (K * A, 0.0), (K * A / 2, K * A * SQ3 / 2); EXT = ((K - 1) * A + (K - 1) * A / 2 + 1, (K - 1) * A * SQ3 / 2 + 1)
 for nm in ('A_shape0.0', 'A_shape0.1', 'A_shape0.2', 'A_shape0.4', 'A_shape0.7', 'A_shape1.0'):                                # control 2 (36 identical lenslets, nested unions) and the first real structure
     Hs, S = JOB[nm]
-    union_ent(nm + '_union', [(i * A + j * A / 2, j * A * SQ3 / 2, lens_grid(Hs[int(S[i, j, 3])])) for i, j in site], gu)
+    union_ent(nm + '_union', [(i * A + j * A / 2, j * A * SQ3 / 2, lens_grid(Hs[int(S[i, j, 3])], fix=nm != 'A_shape0.0')) for i, j in site], gu)
     model(nm + '_union', origins(VX, VY, *EXT), *SRC)
