@@ -111,7 +111,8 @@ def union_ent(name, items, g):
     """items: (x, y, Z) per lenslet, Z = height grid on g x g (circular aperture of radius 1)."""
     prim = []
     for k, (x, y, Z) in enumerate(items):
-        write('_tmp', g, g, Z); a = open('ent/_tmp.1.ent').read().split('\n')
+        write('_tmp', g, g, Z, tbase=1.0); a = open('ent/_tmp.1.ent').read().split('\n')   # rear plane at z = -1: with steep lenslet walls the interpolated surface
+                                                                                          # undershoots and crossed the plane at -0.3 (invalid solid, A_shape1.0)
         i0 = next(i for i, l in enumerate(a) if 'CSGLensElementPrimitive create' in l); i1 = next(i for i, l in enumerate(a) if 'restoreRootNode' in l)
         b = '\n'.join(a[i0:i1]); hs = sorted(set(re.findall(r'-> (\$\w+_\d+)', b)), key=len, reverse=True)
         for h in hs:
