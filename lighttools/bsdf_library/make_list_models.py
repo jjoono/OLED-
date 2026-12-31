@@ -117,6 +117,7 @@ def union_ent(name, items, g):
         for h in hs:
             base, num = h.rsplit('_', 1); b = re.sub(re.escape(h) + r'(?!\d)', '%s_%d' % (base, 10 * k + int(num)), b)
         b = b.replace('setPosition:  { 0. 0. 0.  } ;', 'setPosition:  { %s %s 0.  } ;' % (lt(x), lt(y)), 1).replace('setName: "LensElementPrimitive_1";', 'setName: "LensElementPrimitive_%d";' % (k + 1))
+        if k: b = re.sub(r'setSurfaceName: "(\w+)";', r'setSurfaceName: "\g<1>_%d";' % k, b)       # as LightTools names the faces of the further lenslets
         prim.append((b.split('\n'), '$CSGLensElementPrimitive_%d' % (10 * k))); head, tail = a[:i0], a[i1 + 1:]
     cnt = [0]
     def node(lst):                                                    # balanced binary tree of unions
