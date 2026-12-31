@@ -30,6 +30,7 @@ OUT_DIR = [LIB_DIR 'result\'];
 N_SUB   = 1.51;                                    % 기판(=구조) 굴절률. [] 이면 모델 값을 그대로 둔다
 RAYS    = [];                                      % 입사각당 광선 수. [] 이면 모델 값을 그대로 둔다 (최종 계산은 5e6)
 ONLY    = {};                                      % 예: {'hemi_total','free_total'}. 비우면 그룹 전체
+SKIP_ELEMENT = false;                              % true: 요소 파일을 바꾸지 않는다 (요소를 화면에서 직접 불러와 저장해 둔 모델용)
 TOL_SET = 1e-9;
 
 if ~exist(OUT_DIR, 'dir'), mkdir(OUT_DIR); end
@@ -89,7 +90,7 @@ for k = 1:height(T)
 
     % --- 요소 파일 ---
     %   그룹 'zones' 의 모델은 영역마다 요소가 다르고 모두 .lts 안에 들어 있으므로 요소 파일을 바꾸지 않는다.
-    if ~strcmp(GROUP, 'zones')
+    if ~strcmp(GROUP, 'zones') && ~SKIP_ELEMENT
         entPath = [ENT_DIR char(T.ent_file(k))];
         if ~exist(entPath, 'file'), error('요소 파일이 없습니다: %s', entPath); end
         List = ltml.LTDbList(lt, 'LENS_MANAGER[1]', 'LIBRARY_ELEMENT_UNIT_CELL');
