@@ -140,7 +140,7 @@ H00 = JOB['A_shape0.0'][0][0]
 union_ent('union2_regular', [(0.0, 0.0, lens_grid(H00)), (1.0, SQ3, lens_grid(H00))], gu)                     # control 1: the form LightTools saved
 model('union2_regular', origins((2.0, 0.0), (0.0, 2 * SQ3), 1.0 + 1, SQ3 + 1), *SRC)
 site = [(i, j) for j in range(K) for i in range(K)]; VX, VY = (K * A, 0.0), (K * A / 2, K * A * SQ3 / 2); EXT = ((K - 1) * A + (K - 1) * A / 2 + 1, (K - 1) * A * SQ3 / 2 + 1)
-for nm in ('A_shape0.0', 'A_shape1.0'):                                # control 2 (36 identical lenslets, nested unions) and the first real structure
+for nm in ('A_shape0.0', 'A_shape0.1', 'A_shape0.2', 'A_shape0.4', 'A_shape0.7', 'A_shape1.0'):                                # control 2 (36 identical lenslets, nested unions) and the first real structure
     Hs, S = JOB[nm]
     union_ent(nm + '_union', [(i * A + j * A / 2, j * A * SQ3 / 2, lens_grid(Hs[int(S[i, j, 3])])) for i, j in site], gu)
     model(nm + '_union', origins(VX, VY, *EXT), *SRC)

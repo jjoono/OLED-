@@ -36,6 +36,10 @@ list_regular,random MLA,control: regular lattice by list placement (should equal
 union2_regular,random MLA,"control: two lenslets united into one element, regular lattice (should equal list_regular)",list,union2_regular.1.ent,1.0,1.0,open lts/bsdf_union2_regular.1.lts
 A_shape0.0_union,random MLA,control: 36 identical lenslets united into one element (should equal list_regular),list,A_shape0.0_union.1.ent,1.0,1.0,open lts/bsdf_A_shape0.0_union.1.lts
 A_shape1.0_union,random MLA,"lenslet shape, spread 1.0, 36 lenslets united into one element",list,A_shape1.0_union.1.ent,1.0,1.0,open lts/bsdf_A_shape1.0_union.1.lts
+A_shape0.1_union,random MLA,"lenslet shape, spread 0.1, 36 lenslets united into one element",list,A_shape0.1_union.1.ent,1.0,1.0,open lts/bsdf_A_shape0.1_union.1.lts
+A_shape0.2_union,random MLA,"lenslet shape, spread 0.2, 36 lenslets united into one element",list,A_shape0.2_union.1.ent,1.0,1.0,open lts/bsdf_A_shape0.2_union.1.lts
+A_shape0.4_union,random MLA,"lenslet shape, spread 0.4, 36 lenslets united into one element",list,A_shape0.4_union.1.ent,1.0,1.0,open lts/bsdf_A_shape0.4_union.1.lts
+A_shape0.7_union,random MLA,"lenslet shape, spread 0.7, 36 lenslets united into one element",list,A_shape0.7_union.1.ent,1.0,1.0,open lts/bsdf_A_shape0.7_union.1.lts
 zones_regular,random MLA,control: regular lattice split into two texture zones (should equal list_regular),zones,A_shape0.0_lenslet.1.ent,1.0,1.0,open lts/bsdf_zones_regular.1.lts
 C2_jitter0.05_r20_list,random MLA,by list placement with per-lenslet Scale / StretchZ,list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C2_jitter0.05_r20.1.lts
 C2_jitter0.1_r20_list,random MLA,by list placement with per-lenslet Scale / StretchZ,list,hemisphere_lenslet.1.ent,1.0,1.0,open lts/bsdf_C2_jitter0.1_r20.1.lts
