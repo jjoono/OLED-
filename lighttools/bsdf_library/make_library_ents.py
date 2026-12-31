@@ -108,6 +108,8 @@ rows.append(['A_shape0.0_d025', 'random MLA', 'resolution test: A_shape0.0 with 
 chk.append('A_shape0.0_lenslet height %.4f, rim slope %.2f, grid 241 x 241; A_shape0.0_d025 grid %d x %d' % (f0(0.0), s0, len(gx2), len(gy2)))
 # ---------------------------------------------------------------- list-placement models (make_list_models.py): one lenslet at listed positions
 rows.append(['list_regular', 'random MLA', 'control: regular lattice by list placement (should equal A_shape0.0_lenslet)', 'list', 'A_shape0.0_lenslet.1.ent', 1.0, 1.0, 'open lts/bsdf_list_regular.1.lts'])
+for nm, txt in (('union2_regular', 'control: two lenslets united into one element, regular lattice (should equal list_regular)'), ('A_shape0.0_union', 'control: 36 identical lenslets united into one element (should equal list_regular)'), ('A_shape1.0_union', 'lenslet shape, spread 1.0, 36 lenslets united into one element')):
+    rows.append([nm, 'random MLA', txt, 'list', nm + '.1.ent', 1.0, 1.0, 'open lts/bsdf_%s.1.lts' % nm])
 rows.append(['zones_regular', 'random MLA', 'control: regular lattice split into two texture zones (should equal list_regular)', 'zones', 'A_shape0.0_lenslet.1.ent', 1.0, 1.0, 'open lts/bsdf_zones_regular.1.lts'])
 for nm in ['C2_jitter%s_r20' % d for d in (0.05, 0.1, 0.2, 0.3)] + ['B_aspect%s' % a for a in (0.2, 0.4, 0.6)]:
     rows.append([nm + '_list', 'random MLA', 'by list placement with per-lenslet Scale / StretchZ', 'list', 'hemisphere_lenslet.1.ent', 1.0, 1.0, 'open lts/bsdf_%s.1.lts' % nm])

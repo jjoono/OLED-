@@ -101,3 +101,45 @@ for a in (0.2, 0.4, 0.6):                                                       
 # control for several zones on one face: the regular lattice split by rows into two zones with the same lenslet; must equal list_regular
 P, si, sj = centres(np.zeros((K, K, 4)) + [0, 0, 1, 0], 1.0)
 model_zones('zones_regular', [P[sj % 2 == 0], P[sj % 2 == 1]], *SRC)
+
+# ---------------------------------------------------------------- several lenslets united into ONE library element (2026-12-31)
+# Two texture zones on one face are not traced together (control zones_regular: p 0.30 instead of 0.42), so lenslets with
+# different profiles are put into one element instead: a CSG union of lenslet primitives, in the form LightTools saves
+# when two lenslets are united and stored as a library element (ORACSGUnionOperatorObj with setLeftChild / setRightChild).
+# The element holds one cell (2 lenslets) or one supercell (36 lenslets); the list placement gives the cell origins.
+def union_ent(name, items, g):
+    """items: (x, y, Z) per lenslet, Z = height grid on g x g (circular aperture of radius 1)."""
+    prim = []
+    for k, (x, y, Z) in enumerate(items):
+        write('_tmp', g, g, Z); a = open('ent/_tmp.1.ent').read().split('\n')
+        i0 = next(i for i, l in enumerate(a) if 'CSGLensElementPrimitive create' in l); i1 = next(i for i, l in enumerate(a) if 'restoreRootNode' in l)
+        b = '\n'.join(a[i0:i1]); hs = sorted(set(re.findall(r'-> (\$\w+_\d+)', b)), key=len, reverse=True)
+        for h in hs:
+            base, num = h.rsplit('_', 1); b = re.sub(re.escape(h) + r'(?!\d)', '%s_%d' % (base, 10 * k + int(num)), b)
+        b = b.replace('setPosition:  { 0. 0. 0.  } ;', 'setPosition:  { %s %s 0.  } ;' % (lt(x), lt(y)), 1).replace('setName: "LensElementPrimitive_1";', 'setName: "LensElementPrimitive_%d";' % (k + 1))
+        prim.append((b.split('\n'), '$CSGLensElementPrimitive_%d' % (10 * k))); head, tail = a[:i0], a[i1 + 1:]
+    cnt = [0]
+    def node(lst):                                                    # balanced binary tree of unions
+        if len(lst) == 1: return lst[0]
+        h = '$ORACSGUnionOperatorObj_%d' % cnt[0]; cnt[0] += 1; m = len(lst) // 2
+        (bl, hl), (br, hr) = node(lst[:m]), node(lst[m:])
+        return ['$ORACSGUnionOperatorObj create -> %s' % h, '{'] + bl + ['} setLeftChild: %s;' % hl] + br + ['} setRightChild: %s;' % hr], h
+    body, h = node(prim); import os; os.remove('ent/_tmp.1.ent')
+    open('ent/%s.1.ent' % name, 'w', newline='\n').write('\n'.join(head + body + ['} restoreRootNode: %s;' % h] + tail))
+    print('%-22s %d lenslets in one element, %d unions, %.1f MB' % (name, len(items), cnt[0], os.path.getsize('ent/%s.1.ent' % name) / 1e6))
+
+def origins(vx, vy, ext_x, ext_y):
+    out = [(a * vx[0] + b * vy[0], a * vx[1] + b * vy[1]) for b in range(-60, 61) for a in range(-200, 201)]
+    return np.array([(x, y) for x, y in out if -ZX + 1 <= x and x + ext_x <= ZX - 1 and -ZY + 1 <= y and y + ext_y <= ZY - 1])
+
+gu = np.linspace(-1.2138837776006681, 1.2138837776006681, 141); XU, YU = np.meshgrid(gu, gu); RU = np.hypot(XU, YU)
+def lens_grid(h):                                                     # h: profile table on r (height / radius), smooth continuation outside the aperture
+    sl = abs(float((h[-1] - h[-9]) / (r[-1] - r[-9]))); return np.where(RU <= 1, np.interp(np.clip(RU, 0, 1), r, h), -0.25 * np.tanh(sl * (RU - 1) / 0.25))
+H00 = JOB['A_shape0.0'][0][0]
+union_ent('union2_regular', [(0.0, 0.0, lens_grid(H00)), (1.0, SQ3, lens_grid(H00))], gu)                     # control 1: the form LightTools saved
+model('union2_regular', origins((2.0, 0.0), (0.0, 2 * SQ3), 1.0 + 1, SQ3 + 1), *SRC)
+site = [(i, j) for j in range(K) for i in range(K)]; VX, VY = (K * A, 0.0), (K * A / 2, K * A * SQ3 / 2); EXT = ((K - 1) * A + (K - 1) * A / 2 + 1, (K - 1) * A * SQ3 / 2 + 1)
+for nm in ('A_shape0.0', 'A_shape1.0'):                                # control 2 (36 identical lenslets, nested unions) and the first real structure
+    Hs, S = JOB[nm]
+    union_ent(nm + '_union', [(i * A + j * A / 2, j * A * SQ3 / 2, lens_grid(Hs[int(S[i, j, 3])])) for i, j in site], gu)
+    model(nm + '_union', origins(VX, VY, *EXT), *SRC)
