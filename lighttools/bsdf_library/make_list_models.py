@@ -107,11 +107,11 @@ model_zones('zones_regular', [P[sj % 2 == 0], P[sj % 2 == 1]], *SRC)
 # different profiles are put into one element instead: a CSG union of lenslet primitives, in the form LightTools saves
 # when two lenslets are united and stored as a library element (ORACSGUnionOperatorObj with setLeftChild / setRightChild).
 # The element holds one cell (2 lenslets) or one supercell (36 lenslets); the list placement gives the cell origins.
-def union_ent(name, items, g):
+def union_ent(name, items, g, tbase=1.05):
     """items: (x, y, Z) per lenslet, Z = height grid on g x g (circular aperture of radius 1)."""
     prim = []
     for k, (x, y, Z) in enumerate(items):
-        write('_tmp', g, g, Z, tbase=1.05); a = open('ent/_tmp.1.ent').read().split('\n')   # rear plane at z = -1.05: with steep lenslet walls the interpolated surface
+        write('_tmp', g, g, Z, tbase=tbase); a = open('ent/_tmp.1.ent').read().split('\n')   # rear plane at z = -1.05: with steep lenslet walls the interpolated surface
                                                                                           # undershoots and crossed the plane at -0.3 (invalid solid, A_shape1.0)
         i0 = next(i for i, l in enumerate(a) if 'CSGLensElementPrimitive create' in l); i1 = next(i for i, l in enumerate(a) if 'restoreRootNode' in l)
         b = '\n'.join(a[i0:i1]); hs = sorted(set(re.findall(r'-> (\$\w+_\d+)', b)), key=len, reverse=True)
